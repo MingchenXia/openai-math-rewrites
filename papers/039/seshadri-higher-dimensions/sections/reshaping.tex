@@ -1,168 +1,157 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
 \section{Reshaping two intercepts}\label{sec:reshaping}
 
-We now change two intercepts of a simplex while preserving its volume, the cardinality of every exponent set, and the graded inclusion.  The replacement will also preserve the implication from monomial jet surjectivity back to the original spaces.  The important freedom is that the new small intercept can be prescribed as a real number; the argument can therefore be iterated even when the preceding step has produced irrational intercepts.
-
-The node, diagonal compression, and primitive-direction choice adapt the corresponding constructions of \textcite[Propositions~3.2 and~3.4 and Lemma~4.3]{OpenAI2026Surfaces}. Here they are applied directly to polynomial spaces in two variables, with the remaining exponents retained as labels.  We give the argument in full.
+This section proves the main technical step: two intercepts $A,B$ of a simplex can be replaced by $w$ and $AB/w$, for any sufficiently small real number $w>0$, without changing the number of exponents in any degree, their additivity, or the transfer of jet separation. Because $w$ is an arbitrary real number, the step can be iterated even after it has produced irrational intercepts.
 
 \begin{proposition}\label{prop:reshape}
-Let $n\ge2$, let $A,B,a_3,\ldots,a_n$ be positive real numbers, and let $(S_k)_{k\ge1}$ be finite exponent sets satisfying
-\[
- S_k\subset k\Delta(A,B,a_3,\ldots,a_n)\cap\mathbb{Z}^n,
- \qquad S_k+S_l\subset S_{k+l}\quad(k,l\ge1).
-\]
-Set $H=AB$ and $d=\max(3/A,2/B)$.  For every real number $w>0$ with $dw<1/16$, there are finite sets $(S'_k)_{k\ge1}$ such that
-\begin{align}
- S'_k&\subset k\Delta(w,H/w,a_3,\ldots,a_n)\cap\mathbb{Z}^n,
-                                                        \label{eq:reshape-bound}\\
- \#S'_k&=\#S_k,
- \qquad S'_k+S'_l\subset S'_{k+l}.                       \label{eq:reshape-graded}
-\end{align}
-Moreover, for every $k\ge1$, $m\ge0$, and $r\ge1$, if $\mathcal{M}(S'_k)$ surjects onto jets through degree $m$ at some $r$ distinct points of $\mathbb{T}^n$, then $\mathcal{M}(S_k)$ does so at some $r$ distinct points of $\mathbb{T}^n$.
+Let $n\ge2$, let $A,B,a_3,\ldots,a_n$ be positive real numbers, and let $(S_k)$ be a graded support family with $S_k\subset k\Delta(A,B,a_3,\ldots,a_n)$ for all $k$. Put $H=AB$ and $d=\max(3/A,2/B)$. For every real number $w>0$ with $dw<1/16$, there is a graded support family $(S'_k)$ such that, for all $k\ge1$,
+\begin{equation}\label{eq:reshape-bound}
+ S'_k\subset k\Delta(w,H/w,a_3,\ldots,a_n),
+ \qquad
+ \#S'_k=\#S_k,
+\end{equation}
+and such that, for all $r\ge1$ and $m\ge0$, $S_k$ is $(r,m)$-separating whenever $S'_k$ is.
 \end{proposition}
 
-\input{figures/reshaping}
+The construction adapts the node, the diagonal compression and the choice of a primitive direction in \textcite[Propositions~3.2 and~3.4 and Lemma~4.3]{OpenAI2026Surfaces}. Here they act on polynomials in the first two variables, while the remaining exponents are carried along as labels. The idea is as follows. The nodal cubic $y^2=x^2(1+x)$ has two analytic branches at the origin. Valuing a polynomial by its least exponent in branch coordinates, with weights $1$ and $t$, replaces the triangle $\Delta(A,B)$ by a quadrilateral of the same area whose shape varies continuously with $t$ (\cref{lem:node}). A compression along the diagonal turns this quadrilateral into a triangle. Compressing that triangle along a suitable primitive lattice direction, and then along a coordinate axis, yields $\Delta(w,H/w)$ (\cref{fig:node-compression,fig:final-compressions}). The continuous parameter $t$ is what allows the discrete lattice direction to produce the prescribed real intercept $w$.
+
+\subsection{Planar bounds}
+
+Throughout this section we fix $n\ge2$ and positive reals $a_3,\ldots,a_n$, and we write elements of $\mathbb{Z}^n$ as $(\alpha,\gamma)$, with \emph{pair exponent} $\alpha\in\mathbb{Z}^2$ and \emph{label} $\gamma\in\mathbb{Z}^{n-2}$. For a compact convex set $K\subset\mathbb{R}^2$ put
+\[
+ \widehat K=\Bigl\{(\alpha,\gamma)\in\mathbb{R}^2\times\mathbb{R}^{n-2}_{\geq0}:
+ \sum_{i=3}^n\frac{\gamma_i}{a_i}\le1,\
+ \alpha\in\Bigl(1-\sum_{i=3}^n\frac{\gamma_i}{a_i}\Bigr)K\Bigr\}.
+\]
+Thus $(\alpha,\gamma)\in k\widehat K$ if and only if $\gamma\ge0$, the \emph{residual degree} $\kappa=k-\sum_{i\ge3}\gamma_i/a_i$ is nonnegative, and $\alpha\in\kappa K$. For instance, $\widehat{\Delta(A,B)}=\Delta(A,B,a_3,\ldots,a_n)$. When $n=2$ there are no labels, $\kappa=k$ and $\widehat K=K$.
+
+For $i\in\{1,2\}$, let $\operatorname{sh}_iK$ be the set obtained from $K$ by translating each slice of $K$ parallel to the $i$th axis along that axis until it starts on the other axis. Thus
+\[
+ \operatorname{sh}_1K=\{(h,y):0\le h\le\ell(y)\},
+\]
+where $\ell(y)$ is the length of the slice $\{x:(x,y)\in K\}$, and $y$ ranges over the heights at which this slice is nonempty. Both $K\mapsto MK$, for a linear map $M$, and $K\mapsto\operatorname{sh}_iK$ commute with dilations.
+
+\begin{lemma}\label{lem:planar-moves}
+Let $K\subset\mathbb{R}^2$ be compact and convex, and let $(S_k)$ be a graded support family with $S_k\subset k\widehat K$ for all $k$.
+\begin{enumerate}
+\item For $M\in\GL_2(\mathbb{Z})$, the sets $S'_k=\{(M\alpha,\gamma):(\alpha,\gamma)\in S_k\}$ satisfy $S'_k\subset k\widehat{MK}$.
+\item For $i\in\{1,2\}$, the compressions $S'_k=\mathcal{C}_i(S_k)$ in the $i$th coordinate satisfy $S'_k\subset k\widehat{\operatorname{sh}_iK}$.
+\end{enumerate}
+In both cases $(S'_k)$ is a graded support family, $\#S'_k=\#S_k$, and $S_k$ is $(r,m)$-separating whenever $S'_k$ is.
+\end{lemma}
 
 \begin{proof}
-Fix the target $w$.  We first use a node to replace the triangular bound $\Delta(A,B)$ by a quadrilateral of the same area.  A diagonal compression then produces a triangle with a variable shape.  We choose that shape and a primitive lattice direction together so that two further compressions give exactly $\Delta(w,H/w)$.
+The last sentence is \cref{lem:unimodular,lem:compression}. Neither operation changes labels, so $\gamma$ and $\kappa$ are unchanged, and (1) is clear. For (2), consider a row of $S_k$: its elements share the label $\gamma$ and the pair coordinate other than the $i$th. If $\kappa=0$, the row is $\{(0,\gamma)\}$ and compression leaves it unchanged. If $\kappa>0$, the pair exponents of the row lie in a slice of $\kappa K$ parallel to the $i$th axis, so by \cref{lem:compression} the compressed row lies in the corresponding slice of $\operatorname{sh}_i(\kappa K)=\kappa\operatorname{sh}_iK$.
+\end{proof}
 
-Throughout, write $\gamma=(\gamma_3,\ldots,\gamma_n)$ for an exponent in the unchanged coordinates.  For a label occurring in degree $k$, the pair exponents with this label lie in
-\begin{equation}\label{eq:residual-degree}
- \kappa\Delta(A,B),\qquad
- \kappa=k-\sum_{i=3}^n\frac{\gamma_i}{a_i}\ge0.
+\subsection{The node}
+
+Fix $A,B>0$ and put
+\begin{equation}\label{eq:node-constants}
+ H=AB,\qquad
+ d=\max\Bigl(\frac3A,\frac2B\Bigr),\qquad
+ N=dH=\max(2A,3B),\qquad
+ c=\frac1d.
 \end{equation}
-For $n=2$ the label is empty and $\kappa=k$.  Each operation below acts on these two-coordinate spaces, carrying the common monomial with exponent $\gamma$ along unchanged.  In particular, a planar bound by $\kappa K$ will hold simultaneously for every label.  If $\kappa=0$, the only possible pair exponent is zero and it stays zero throughout; hence the geometric calculations may be made with $\kappa>0$.
+For a real parameter $t>0$, define
+\begin{equation}\label{eq:node-intercepts}
+ a=\frac{Nt}{1+t},\qquad b=\frac{N}{1+t},\qquad
+ Q_t=\conv\{(0,0),(a,0),(c,c),(0,b)\}.
+\end{equation}
 
-\paragraph{The node and its exponent bound.}
-In pair variables $x,y$, consider
+\begin{lemma}\label{lem:node}
+Let $(S_k)$ be a graded support family with $S_k\subset k\widehat{\Delta(A,B)}$ for all $k$, and let $t>0$. There is a graded support family $(S'_k)$ with $S'_k\subset k\widehat{Q_t}$ and $\#S'_k=\#S_k$ for all $k$, such that $S_k$ is $(r,m)$-separating whenever $S'_k$ is.
+\end{lemma}
+
+\begin{proof}
+\emph{The node and its branches.} In the pair variables $x,y$ consider
 \begin{equation}\label{eq:node-polynomial}
  g(x,y)=y^2-x^2(1+x).
 \end{equation}
-This polynomial is irreducible, since $1+x$ is not a square in $\mathbb{C}(x)$. Its curve has the parametrization
+This polynomial is irreducible, since $1+x$ is not a square in $\mathbb{C}(x)$. Its zero curve is the image of the parametrization
 \begin{equation}\label{eq:node-parametrization}
  x=v^2-1,\qquad y=v(v^2-1),
 \end{equation}
-which covers the part where $x\ne0$.  Near the origin choose the analytic square root with value $1$ and set
+under which the origin corresponds to $v=\pm1$. Near the origin let $\sqrt{1+x}$ denote the branch with value $1$, and set
 \begin{equation}\label{eq:node-coordinates}
  \xi=y+x\sqrt{1+x},\qquad
  \eta=y-x\sqrt{1+x}.
 \end{equation}
-These are local coordinates and $g=\xi\eta$.
+These are local coordinates at the origin, and $g=\xi\eta$. Near $v=1$ the chosen square root equals $v$, so along the parametrization $\eta=0$ and $\xi=2v(v^2-1)$, which vanishes simply at $v=1$. Near $v=-1$ it equals $-v$, so $\xi=0$ and $\eta=2v(v^2-1)$, which vanishes simply at $v=-1$. Let $\Omega$ be an open polydisc about $0$ in the $(\xi,\eta)$-plane on which $x$ and $y$ are holomorphic functions of $(\xi,\eta)$ and $(\xi,\eta)\mapsto(x,y)$ is injective.
 
-For now fix a real parameter $t>0$, and order the Taylor exponents $(\alpha,\beta)$ in $\xi,\eta$ by lexicographic comparison of $(\alpha+t\beta,\beta)$, and denote the least exponent by $\nu_t$. This is a multiplicative well-order: only finitely many nonnegative integer exponents have weight below any given bound.  The node gives two controls on these exponents: its two branches bound the least weight after factors of $g$ have been removed, while each extracted factor translates the least exponent by $(1,1)$.
+\emph{The order.} Order the exponents $(\alpha,\beta)\in\mathbb{Z}^2_{\ge0}$ of $\xi^\alpha\eta^\beta$ by lexicographic comparison of $(\alpha+t\beta,\beta)$, and call $\alpha+t\beta$ the \emph{weight}. This is a monomial order: it is total and additive, and it is a well-order because only finitely many exponents have weight below any bound. Write $\nu_t$ for the least exponent in this order.
 
-Let $f\ne0$ be supported in $\kappa\Delta(A,B)$, and write $f=g^j f_0$, where $j\ge0$ and $g$ does not divide $f_0$. The weighted polynomial degree with weights $(1/A,1/B)$ is additive on nonzero products, since highest-weight forms multiply nontrivially.  As $g$ has weighted degree $d$, the weighted degree of $f_0$ is at most $\kappa-jd$, which is nonnegative.  Under \eqref{eq:node-parametrization}, its restriction is a nonzero polynomial in $v$: otherwise $f_0$ would vanish on the irreducible curve $g=0$. Define
-\begin{equation}\label{eq:normalization-degree-constant}
- W=\max(2A,3B)=dH.
-\end{equation}
-The monomial inequality
-\[
- 2i+3i'\le W\left(\frac{i}{A}+\frac{i'}{B}\right)
-\]
-shows that the restriction polynomial has degree at most
-\begin{equation}\label{eq:restriction-degree}
- (\kappa-jd)W.
-\end{equation}
+\emph{The new family.} For $k\ge1$ and $\gamma\in\mathbb{Z}^{n-2}$, let $W_{k,\gamma}$ be the span of the monomials $x^iy^{i'}$ with $((i,i'),\gamma)\in S_k$, regarded as holomorphic functions on $\Omega$. Since $(S_k)$ is graded, $W_{k,\gamma}W_{l,\gamma'}\subset W_{k+l,\gamma+\gamma'}$. Let $S'_k$ be the sets given by \cref{lem:degeneration} for the order $\nu_t$. They form a graded support family with $\#S'_k=\dim W_k=\#S_k$.
 
-Let $\mu$ be the weight of $\nu_t(f_0)$.  At $v=1$, the branch is $\eta=0$ and $\xi$ vanishes simply.  At $v=-1$, the branch is $\xi=0$ and $\eta$ vanishes simply.  Indeed, the chosen square root becomes $v$ near $1$ and $-v$ near $-1$, and the nonzero branch coordinate in either case is $2v(v^2-1)$.  Every nonzero pure $\xi$ term in $f_0$ has exponent at least $\mu$, and every nonzero pure $\eta$ term has exponent at least $\mu/t$.  The restriction polynomial therefore has orders at least $\mu$ and $\mu/t$ at these two distinct points.  Comparing their sum with \eqref{eq:restriction-degree} gives
+\emph{Transfer of jets.} Fix $k$ and let $E$ be the finite union of the sets $\nu_t(W_{k,\gamma}\setminus\{0\})$. Let $\delta>0$ be smaller than every positive difference between the weight of an exponent in $\mathbb{Z}^2_{\geq0}$ and the weight of an element of $E$; such $\delta$ exists because the weights below any bound form a finite set. Choose $t'\in(t,t+\delta/(1+\max_{(\alpha,\beta)\in E}\beta))$. We claim that $\lambda=(1,t')$ exposes $E$. Let $(\alpha_0,\beta_0)\in E$ precede $(\alpha,\beta)$. If the two weights are equal, then $\beta>\beta_0$, and the $\lambda$-values differ by $(t'-t)(\beta-\beta_0)>0$. Otherwise the weight of $(\alpha,\beta)$ is larger by at least $\delta$, and the $\lambda$-values differ by at least $\delta-(t'-t)\beta_0>0$. Now suppose that $S'_k$ is $(r,m)$-separating. By \cref{lem:degeneration}(2), the space $W_k=\bigoplus_\gamma W_{k,\gamma}U^\gamma$ separates jets through degree $m$ at $r$ distinct points of $\Omega\times\mathbb{T}^{n-2}$ outside the closed nowhere dense set $\{xy=0\}$. The map $(\xi,\eta,U)\mapsto(x,y,U)$ is biholomorphic onto its image and pulls $\mathcal{M}(S_k)$ back to $W_k$. Hence $\mathcal{M}(S_k)$ separates these jets at $r$ distinct points of $\mathbb{T}^n$.
+
+\emph{The bound $S'_k\subset k\widehat{Q_t}$.} Let $\gamma$ be a label in degree $k$ with residual degree $\kappa\ge0$, and let $0\ne f\in W_{k,\gamma}$. Thus $f$ is a polynomial in $x,y$ supported in $\kappa\Delta(A,B)$, and we must show that $\nu_t(f)\in\kappa Q_t$. Write $f=g^jf_0$ with $j\ge0$ and $g\nmid f_0$. The two branches will bound $\nu_t(f_0)$, while each factor $g=\xi\eta$ contributes $(1,1)$.
+
+The weighted degree with weights $(1/A,1/B)$ is additive on products of nonzero polynomials, since the highest-weight parts multiply to a nonzero polynomial, and $g$ has weighted degree $d$. Hence $f_0$ has weighted degree at most $\kappa-jd$, which is therefore nonnegative. The parametrization turns a monomial $x^iy^{i'}$ into a polynomial in $v$ of degree $2i+3i'\le N(i/A+i'/B)$. Consequently $f_0(v^2-1,v(v^2-1))$ is a polynomial of degree at most $(\kappa-jd)N$. It is nonzero, because $f_0$ does not vanish identically on the irreducible curve $g=0$.
+
+Let $(\alpha,\beta)=\nu_t(f_0)$ and let $\mu=\alpha+t\beta$ be its weight. Every pure power $\xi^{\alpha'}$ occurring in the expansion of $f_0$ has $\alpha'\ge\mu$, and every pure power $\eta^{\beta'}$ has $t\beta'\ge\mu$. On the branch through $v=1$ only the pure powers of $\xi$ survive, and $\xi$ vanishes simply there; so the polynomial above vanishes to order at least $\mu$ at $v=1$. Likewise it vanishes to order at least $\mu/t$ at $v=-1$. Comparing with its degree gives
 \begin{equation}\label{eq:two-branch-bound}
- \left(1+\frac1t\right)\mu\le(\kappa-jd)W.
+ \Bigl(1+\frac1t\Bigr)(\alpha+t\beta)\le(\kappa-jd)N,
+ \qquad\text{that is,}\qquad
+ \frac{\alpha}{a}+\frac{\beta}{b}\le\kappa-jd.
 \end{equation}
-To express this bound as a triangle, define its intercepts
-\begin{equation}\label{eq:node-intercepts}
- a=\frac{Wt}{1+t},\qquad b=\frac{W}{1+t}.
-\end{equation}
-For $\nu_t(f_0)=(\alpha,\beta)$, inequality~\eqref{eq:two-branch-bound} is exactly $\alpha/a+\beta/b\le\kappa-jd$.  Hence $\nu_t(f_0)\in(\kappa-jd)\Delta(a,b)$.
-
-The extracted factors account for the rest of the degree bound.  Set $c=1/d$, so their contribution is $\nu_t(g^j)=(j,j)=jd(c,c)$.  The coefficients $\kappa-jd$ and $jd$ sum to $\kappa$, and therefore
-\begin{equation}\label{eq:node-envelope}
- \begin{split}
- \nu_t(f)&\in(\kappa-jd)\Delta(a,b)+jd\{(c,c)\}\subset\kappa Q,\\
- Q&=\conv\{(0,0),(a,0),(c,c),(0,b)\}.
- \end{split}
-\end{equation}
-Thus the axis triangle comes from the two branch orders, and the diagonal point comes from powers of the node equation.
-
-From this point on, restrict the free parameter to $t>T$, where
-\begin{equation}\label{eq:node-parameters}
- T=d^2H=\max(9B/A,4A/B)\ge6.
-\end{equation}
-The inequality
+So $\nu_t(f_0)\in(\kappa-jd)\Delta(a,b)$. By \cref{lem:least-terms}, $\nu_t(f)=j(1,1)+\nu_t(f_0)$, and $j(1,1)=jd\,(c,c)$. Since $\kappa-jd$ and $jd$ are nonnegative with sum $\kappa$,
 \[
- \frac ca+\frac cb=\frac{(1+t)^2}{Tt}>1
+ \nu_t(f)\in(\kappa-jd)\Delta(a,b)+jd\,(c,c)\subset\kappa Q_t.
+ \qedhere
 \]
-shows that $Q$ is a quadrilateral with the vertices in the stated order. Its area is
-\begin{equation}\label{eq:node-area}
- \operatorname{area}(Q)=\frac{c(a+b)}2=\frac H2.
+\end{proof}
+
+\input{figures/reshaping}
+
+\subsection{Proof of \texorpdfstring{\cref{prop:reshape}}{the reshaping proposition}}
+
+Let $H,d,N,c$ be as in \eqref{eq:node-constants}, and put
+\[
+ R=\frac Hw,\qquad
+ T=dN=d^2H=\max\Bigl(\frac{9B}{A},\frac{4A}{B}\Bigr)\ge6,
+\]
+where $T\ge6$ because the two quantities in the maximum have product $36$. We first fix the parameter $t$ and a lattice direction, and then perform one node step and five planar moves.
+
+\emph{Choice of $t$ and of a primitive direction.} As $t$ increases through $(T,\infty)$, the intercept $a=Nt/(1+t)$ increases through $(a_0,N)$, where $a_0=NT/(1+T)$. Since $16dw<1$, we have $8N=8dH<R/2$. Hence the open interval
+\begin{equation}\label{eq:primitive-interval}
+ \bigl(d(R-8N),\ d(R-8a_0)\bigr)
 \end{equation}
-The identity $W=dH$ is what makes this area equal to that of the input triangle $\Delta(A,B)$.  The parameter $t$ remains free to change the shape of $Q$ for the later lattice-direction choice. For each label, replace its pair support by the possible values of $\nu_t$ on its polynomial span.  The product of the spaces in degrees $k,l$ with labels $\gamma,\gamma'$ lies in the space of degree $k+l$ with label $\gamma+\gamma'$, by the original support inclusion. \Cref{lem:least-terms,lem:row-valuation} preserve cardinality and the graded inclusion, and \eqref{eq:node-envelope} supplies the bound $\kappa Q$.
+has a positive left endpoint, and its length is $8d(N-a_0)=8dN/(1+T)=8T/(1+T)>2$. Choose an odd integer $i$ in this interval, and let $t>T$ be the parameter for which $a=(R-i/d)/8$; this value lies in $(a_0,N)$. Then $u=(i,8)$ is a primitive vector, and since $a+b=N$,
+\begin{equation}\label{eq:tuned-intercept}
+ \frac id+8a=R,
+ \qquad
+ \frac id-8b=R-8N>0.
+\end{equation}
 
-We also need the jet implication for this change.  At each fixed degree, choose a basis with distinct least exponents in each nonempty label space. One sufficiently small $e>0$ makes weights $(1,t+e)$ select all these least terms strictly.  To see this, choose $M$ larger than all the selected $(1,t)$-weights.  Among the finitely many exponents of weight at most $M$, a small positive perturbation preserves strict comparisons and realizes the tie-break by the second exponent.  Make $e$ smaller still so that all selected weights remain below $M$; exponents originally above $M$ cannot interfere, because a positive perturbation only increases their weights. \Cref{lem:weighted-limit,lem:rank-transfer} apply under $(\xi,\eta)=(sX,s^{t+e}Y)$, with the other variables unchanged. Their inverse images are torus points.  In fact, for each of the finitely many test points with $X,Y\ne0$, one has $\eta/\xi\to0$, while
+\emph{The node.} By \cref{lem:node} we may replace $(S_k)$ by a family with $S_k\subset k\widehat{Q}$, where $Q=Q_t$. As $t>T$,
 \[
- x=\frac{\xi-\eta}{2}+O\bigl((\xi-\eta)^2\bigr),
- \qquad y=\frac{\xi+\eta}{2}.
+ \frac ca+\frac cb=\frac{(1+t)^2}{Tt}>1,
 \]
-Thus $x,y\ne0$ for all sufficiently small positive $s$.  The local coordinate map is injective on a common neighborhood, so it also preserves distinctness of the test points.
+so $(c,c)$ lies outside $\Delta(a,b)$, and $Q$ is a quadrilateral with vertices in the stated order. Its area is $c(a+b)/2=cN/2=H/2$, the area of $\Delta(A,B)$; the choice $N=dH$ in the degree bound is what makes these areas equal.
 
-\paragraph{From the quadrilateral to a triangle.}
-Apply the integral shear
-\[
- (\alpha,\beta)\longmapsto(\alpha-\beta,\beta)
-\]
-and then compress in the second coordinate.  The transformed quadrilateral has vertices $(0,0),(a,0),(0,c),(-b,b)$.  For first coordinate $q$ in $[-b,0]$, its lower boundary is $-q$ and its upper boundary is $c+(c-b)q/b$; their difference is $c(1+q/b)$.  For $q\in[0,a]$, the vertical slice length is $c(1-q/a)$.  Compression therefore gives the triangle
+\emph{Diagonal compression.} The shear $(\alpha,\beta)\mapsto(\alpha-\beta,\beta)$ maps $Q$ to the quadrilateral with vertices $(0,0),(a,0),(0,c),(-b,b)$. Over a first coordinate $q\in[-b,0]$, its vertical slice runs from $-q$ to $c+(c-b)q/b$ and has length $c(1+q/b)$; over $q\in[0,a]$, it has length $c(1-q/a)$. Compression in the second coordinate therefore produces the triangle
 \begin{equation}\label{eq:compressed-triangle}
  P=\conv\{(-b,0),(a,0),(0,c)\},\qquad
- \operatorname{area}(P)=\frac H2.
+ \operatorname{area}(P)=\frac H2,
 \end{equation}
-\cref{fig:node-compression} displays these slice lengths geometrically. \Cref{lem:unimodular,lem:compression} show that the exponent sets remain graded, retain their cardinalities, admit backward jet transfer, and are bounded, label by label, by $\kappa P$.
+as shown in \cref{fig:node-compression}.
 
 \ReshapingNodeFigure
 
-The area is now correct, but we have not yet obtained the prescribed intercept $w$.  We choose a primitive integral direction whose transverse range is exactly $H/w$.  In the resulting coordinates, the longest horizontal slice will have length $w$; compression will turn that length into the horizontal intercept.
-
-\paragraph{Choosing the primitive direction.}
-Put $R=H/w$ and $a_0=WT/(1+T)$.  As $t$ ranges over $(T,\infty)$, the intercept $a$ ranges over $(a_0,W)$.  Choose $j$ to be the largest power of two not exceeding
-\[
- \frac{R}{2W}=\frac{1}{2dw}.
-\]
-Then
-\begin{equation}\label{eq:primitive-j}
- j>\frac{1}{4dw}>4,
- \qquad R-jW\ge\frac R2>0.
-\end{equation}
-The open interval
-\begin{equation}\label{eq:primitive-interval}
- \bigl(d(R-jW),\ d(R-ja_0)\bigr)
-\end{equation}
-has length
-\[
- \frac{djW}{1+T}=\frac{jT}{1+T}>2.
-\]
-It therefore contains an odd integer $i$.  This is the point of choosing $j$ to be a power of two: the vector $u=(i,j)$ is automatically primitive. Choose the unique $t>T$ for which
-\begin{equation}\label{eq:tuned-intercept}
- a=\frac{R-i/d}{j}.
-\end{equation}
-The interval \eqref{eq:primitive-interval} ensures that this value lies in $(a_0,W)$.
-
-At the three vertices $(-b,0),(a,0),(0,c)$ of $P$, the functional $z\mapsto\det(u,z)$ takes values $jb,-ja,i/d$, respectively.  They are distinct and ordered as
+\emph{Compression along $u$.} Complete $u$ to a basis $(u,u')$ of $\mathbb{Z}^2$ with $\det(u,u')=1$, and use coordinates with respect to this basis; the second coordinate of a vector $z$ is then $\det(u,z)$. At the vertices $(-b,0)$, $(a,0)$, $(0,c)$ of $P$ this functional takes the values $8b$, $-8a$, $i/d$. By \eqref{eq:tuned-intercept} they satisfy
 \begin{equation}\label{eq:vertex-heights}
- -ja<jb<i/d,
- \qquad i/d-jb=R-jW>0.
+ q_0=-8a<q_1=8b<q_2=\frac id,
+ \qquad
+ q_2-q_0=R.
 \end{equation}
-Their range is exactly $i/d+ja=R$.  This choice used only inequalities between real numbers; in particular, no rationality of the intercepts was required.  We now fix this $t$ and this primitive vector for all degrees.
-
-\paragraph{The two final compressions.}
-Complete $u$ to an integral basis $(u,u')$ with determinant $1$, and use the coefficients in that basis as new exponent coordinates.  The second coordinate of a vector $z$ is $\det(u,z)$.  Thus the transformed triangle still has area $H/2$, and its three vertex heights, say $q_0<q_1<q_2$, satisfy $q_2-q_0=R$.
-
-Its horizontal slice length is zero at $q_0$, increases linearly up to $q_1$, and decreases linearly to zero at $q_2$.  If the maximum slice length is $h_{\max}$, integration of this tent gives area $Rh_{\max}/2$.  Hence $h_{\max}=H/R=w$.  Compressing in the first coordinate therefore gives
+In the new coordinates $P$ is a triangle of area $H/2$ with vertices at heights $q_0<q_1<q_2$. The length of its horizontal slice grows linearly from $0$ at $q_0$ to its maximum $h$ at $q_1$ and decreases linearly to $0$ at $q_2$, so the area is $Rh/2$ and $h=H/R=w$. Compression in the first coordinate therefore gives
 \begin{equation}\label{eq:tent-triangle}
  \conv\{(0,q_0),(w,q_1),(0,q_2)\}.
 \end{equation}
-Its vertical slice at first coordinate $h\in[0,w]$ has length $R(1-h/w)$.  A final compression in the second coordinate produces $\Delta(w,R)$, as illustrated in \cref{fig:final-compressions}.
+
+\emph{Final compression.} The vertical slice of \eqref{eq:tent-triangle} at first coordinate $h'\in[0,w]$ has length $R(1-h'/w)$. Compression in the second coordinate therefore gives $\Delta(w,R)$; see \cref{fig:final-compressions}.
 
 \ReshapingCompressionFigure
 
-All these changes satisfy \cref{lem:unimodular,lem:compression}.  They commute with scaling of the bounding shapes, so for the label $\gamma$ the final pair exponents lie in $\kappa\Delta(w,R)$.  Substituting \eqref{eq:residual-degree} gives \eqref{eq:reshape-bound}.  Cardinality, the graded inclusion, and the backward jet implication hold at every stage, proving all the assertions.
-
-For clarity, the sets in every degree are defined by the fixed exact order $\nu_t$, the fixed integral maps, and exact orders of vanishing at $1$. The perturbation $e$ and the small scaling parameters only witness jet-rank implications at a specified degree.  They may depend on that degree and on the test tuple without changing the sets or their graded inclusion.
-\end{proof}
+By \cref{lem:planar-moves}, the shear, the change of basis and the three compressions each preserve cardinalities and gradedness and transfer $(r,m)$-separation backward; so does the node step, by \cref{lem:node}. The final family satisfies $S'_k\subset k\widehat{\Delta(w,R)}=k\Delta(w,H/w,a_3,\ldots,a_n)$, which proves \cref{prop:reshape}.

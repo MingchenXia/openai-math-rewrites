@@ -2,27 +2,25 @@
 \section{Interior lattice points and interpolation}
 \label{sec:saturation}
 
-Reshaping gives the right number of exponents but leaves their exact positions unknown. We need an entire simplex of exponents for interpolation. The next lemma obtains interior lattice points from additivity and asymptotically full density. It is a direct argument in the setting of the more general semigroup approximation theorem of \textcite[Theorem~1.6]{KK12}.
+Reshaping produces the right number of exponents in the right simplex, but leaves their exact positions unknown, whereas interpolation needs every lattice point of a smaller simplex. Additivity bridges this gap in the interior: a lattice point deep inside $kP$ is a sum of lattice points of two smaller dilates in about $k^n$ ways, too many for all of them to involve one of the $o(k^n)$ missing exponents. The following lemma is a direct instance of the semigroup approximation theorem of \textcite[Theorem~1.6]{KK12}.
 
 \begin{lemma}
 \label{lem:interior-saturation}
-Let $n\ge1$ be an integer, let $P\subset\mathbb{R}^n$ be a compact convex set with nonempty interior, and let $F_k\subset kP\cap\mathbb{Z}^n$ for every integer $k\ge1$. Suppose that
+Let $n\ge1$, let $P\subset\mathbb{R}^n$ be a compact convex set with nonempty interior, and let $(F_k)$ be a graded support family with $F_k\subset kP$ and
 \[
- F_k+F_l\subset F_{k+l}\quad(k,l\ge1),
- \qquad
  \#F_k=\vol(P)k^n+o(k^n).
 \]
-For every compact set $K\subset\operatorname{int}P$, there is an integer $k_K$ such that
+For every compact set $K\subset\operatorname{int}P$ there is an integer $k_K$ such that
 \[
  kK\cap\mathbb{Z}^n\subset F_k\qquad(k\ge k_K).
 \]
 \end{lemma}
 
 \begin{proof}
-The number of lattice points of $kP$ missing from $F_k$ is $o(k^n)$, by the lattice-point asymptotic for convex bodies. Put $k_1=\lfloor k/2\rfloor$ and $k_2=k-k_1$. If $y\in kK\cap\mathbb Z^n$, the region $k_1P\cap(y-k_2P)$ contains the ball of radius $\delta k_1$ about $k_1y/k$, with $\delta>0$ chosen so that $K+\delta\overline B(0,1)\subset P$. This ball contains at least $ck^n$ lattice points for large $k$, uniformly in its center, as is seen by inscribing a cube. Only $o(k^n)$ of these points are missing from $F_{k_1}$ or have their translates $y-y_1$ missing from $F_{k_2}$. Thus $y\in F_{k_1}+F_{k_2}\subset F_k$.
+By the lattice-point asymptotic for convex bodies, only $o(k^n)$ lattice points of $kP$ are missing from $F_k$. Choose $\delta>0$ with $K+\delta\overline B(0,1)\subset P$, and put $k_1=\lfloor k/2\rfloor$ and $k_2=k-k_1$. Let $y\in kK\cap\mathbb Z^n$. The ball of radius $\delta k_1$ about $k_1y/k$ is contained in $k_1P\cap(y-k_2P)$, since $y/k+\delta\overline B(0,1)\subset P$ and $k_1\le k_2$. For large $k$ this ball contains at least $c_0k^n$ lattice points, for a constant $c_0>0$ independent of its centre, as one sees by inscribing a cube. Only $o(k^n)$ of these points $y_1$ are missing from $F_{k_1}$ or have $y-y_1$ missing from $F_{k_2}$. For large $k$ some $y_1$ therefore satisfies $y_1\in F_{k_1}$ and $y-y_1\in F_{k_2}$, and $y\in F_{k_1}+F_{k_2}\subset F_k$.
 \end{proof}
 
-In the stretched simplex below, each transverse monomial leaves exactly enough degrees in the last coordinate to interpolate its coefficient independently.
+The monomials in a stretched simplex interpolate jets at points on a line: each transverse monomial leaves exactly enough powers of the last variable to interpolate its coefficient independently.
 
 \begin{lemma}
 \label{lem:simplex-interpolation}
@@ -40,46 +38,34 @@ is an isomorphism from $\mathcal{M}(E_{r,m})$ to the direct sum of the jet space
 \end{lemma}
 
 \begin{proof}
-Write the torus coordinates as $(x',Y)=(x_1,\ldots,x_{n-1},Y)$ and put $X=x'-(1,\ldots,1)$. Translation from $x'$ to $X$ preserves the space of polynomials with the indicated support. In fact, the coefficient space of $Y^b$ consists of the polynomials of total degree less than $m+1-b/r$ in the first $n-1$ variables. Consequently every element of the space has a unique expression
+Write the torus coordinates as $(x',Y)=(x_1,\ldots,x_{n-1},Y)$ and put $X=x'-(1,\ldots,1)$. The coefficient of $Y^b$ in an element of $\mathcal{M}(E_{r,m})$ is an arbitrary polynomial in $x'$ of total degree less than $m+1-b/r$, and the translation from $x'$ to $X$ preserves total degrees. Consequently every element of $\mathcal{M}(E_{r,m})$ has a unique expression
 \[
  \sum_{|\alpha|\le m}X^\alpha f_\alpha(Y),
  \qquad
- \deg f_\alpha<r(m+1-|\alpha|).
+ \deg f_\alpha<r(m+1-|\alpha|),
 \]
-At $q_i$ the local parameters are $X$ and $Y-c_i$. For each $\alpha$ the jet records the remainder of $f_\alpha$ modulo $(Y-c_i)^{m+1-|\alpha|}$. As $i$ varies, these powers are pairwise comaximal. The Chinese remainder theorem gives a bijection between the simultaneous remainders and the polynomials of degree less than the degree $r(m+1-|\alpha|)$ of their product. Taking this bijection for each $\alpha$ proves the assertion.
+and every such expression occurs. At $q_i$ the local parameters are $X$ and $Y-c_i$, so the jet through degree $m$ records, for each $\alpha$, the remainder of $f_\alpha$ modulo $(Y-c_i)^{m+1-|\alpha|}$. For fixed $\alpha$, these $r$ moduli are pairwise coprime, and their product has degree $r(m+1-|\alpha|)$. By the Chinese remainder theorem, $f_\alpha$ is determined by, and can be chosen to have, any prescribed remainders. Doing this for each $\alpha$ proves the lemma.
 \end{proof}
 
-The two lemmas now convert asymptotically full additive supports into simultaneous jet surjectivity. Translating a slightly smaller simplex into the interior avoids any assertion about exponents on the boundary.
+Combining the two lemmas converts asymptotically full additive supports into simultaneous jet separation. Translating a slightly shrunken simplex into the interior avoids any assertion about exponents on the boundary.
 
 \begin{proposition}
 \label{prop:asymptotic-jets}
-Let $n\ge2$ and $r\ge1$ be integers, let $w>0$, and set
+Let $n\ge2$ and $r\ge1$ be integers, let $w>0$, and put
 \[
- P=\Delta(w,\ldots,w,rw).
+ P_*=\Delta(w,\ldots,w,rw).
 \]
-Suppose that finite sets $F_k\subset kP\cap\mathbb{Z}^n$, indexed by all integers $k\ge1$, satisfy
-\[
- F_k+F_l\subset F_{k+l},
- \qquad
- \#F_k=\vol(P)k^n+o(k^n).
-\]
-For every $0<\theta<w$ and every choice of distinct $c_1,\ldots,c_r\in\mathbb{C}^*$, the space $\mathcal{M}(F_k)$ surjects onto jets through degree $\lfloor k\theta\rfloor$ at $(1,\ldots,1,c_i)$ for all sufficiently large $k$.
+Let $(F_k)$ be a graded support family with $F_k\subset kP_*$ and $\#F_k=\vol(P_*)k^n+o(k^n)$. For every $0<\theta<w$ and every choice of distinct $c_1,\ldots,c_r\in\mathbb{C}^*$, the space $\mathcal{M}(F_k)$ separates jets through degree $\lfloor k\theta\rfloor$ at the points $(1,\ldots,1,c_i)$ for all sufficiently large $k$. In particular, $F_k$ is then $(r,\lfloor k\theta\rfloor)$-separating.
 \end{proposition}
 
 \begin{proof}
-Choose $\theta/w<\lambda<1$. There is a vector $a$ with strictly positive coordinates such that $a+\lambda P\subset\operatorname{int}P$: it suffices to require
+Choose $\theta/w<\tau<1$, and choose $v\in\mathbb{R}^n_{>0}$ with
 \[
- \frac{a_1+\cdots+a_{n-1}}w+\frac{a_n}{rw}<1-\lambda.
+ \frac{v_1+\cdots+v_{n-1}}w+\frac{v_n}{rw}<1-\tau.
 \]
-Choose $a_k\in k^{-1}\mathbb{Z}^n$ with $a_k\to a$. For all sufficiently large $k$, the translated simplices $a_k+\lambda P$ lie in a single compact subset $K$ of $\operatorname{int}P$. \Cref{lem:interior-saturation} therefore gives
+Then $v+\tau P_*\subset\operatorname{int}P_*$. Choose $v_k\in k^{-1}\mathbb{Z}^n$ with $v_k\to v$. For all sufficiently large $k$, the translates $v_k+\tau P_*$ lie in a fixed compact subset $K$ of $\operatorname{int}P_*$, so \cref{lem:interior-saturation} gives
 \[
- ka_k+(k\lambda P\cap\mathbb{Z}^n)\subset F_k.
+ kv_k+(k\tau P_*\cap\mathbb{Z}^n)\subset F_k.
 \]
-Consequently $\mathcal{M}(F_k)$ contains the monomial space for $k\lambda P\cap\mathbb{Z}^n$, multiplied by the monomial with exponent $ka_k$. Multiplication by this monomial is an isomorphism on each jet algebra at a torus point, since the monomial is a unit there.
-
-Put $m=\lfloor k\theta\rfloor$. For all sufficiently large $k$, $m+1\le k\lambda w$, and hence
-\[
- E_{r,m}\subset k\lambda P\cap\mathbb{Z}^n.
-\]
-\cref{lem:simplex-interpolation} supplies jet surjectivity for this subspace. The monomial translation preserves surjectivity and proves the claim.
+Put $m=\lfloor k\theta\rfloor$. For large $k$ we have $m+1\le k\tau w$, and hence $E_{r,m}\subset k\tau P_*$. Thus $\mathcal{M}(F_k)$ contains $x^{kv_k}\mathcal{M}(E_{r,m})$, which separates jets through degree $m$ at the points $(1,\ldots,1,c_i)$ by \cref{lem:simplex-interpolation}, because the monomial $x^{kv_k}$ is a unit near every torus point.
 \end{proof}

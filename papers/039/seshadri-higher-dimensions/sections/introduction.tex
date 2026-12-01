@@ -1,22 +1,20 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
 \section{Introduction}\label{sec:introduction}
 
-Let $X$ be a smooth integral complex projective variety of dimension $n\ge3$, and let $L$ be an ample line bundle. Put $V=L^n$. For a tuple $\mathbf{p}=(p_1,\ldots,p_r)$ of distinct points, the ordinary multipoint Seshadri constant is
+Let $X$ be a smooth integral complex projective variety of dimension $n$, let $L$ be an ample line bundle on $X$, and put $V=L^n$. For a tuple $\mathbf{p}=(p_1,\ldots,p_r)$ of distinct points of $X$, the multipoint Seshadri constant is
 \begin{equation}\label{eq:seshadri-definition}
  \varepsilon(X,L;\mathbf{p})
  =\inf_C\frac{L\cdot C}{\sum_{i=1}^r\mult_{p_i}C},
 \end{equation}
-where $C$ ranges over integral curves meeting at least one of the marked points, and the multiplicity is zero at points outside $C$. The volume bound is
+where $C$ ranges over the integral curves through at least one of the points, and $\mult_{p_i}C=0$ when $p_i\notin C$. Every tuple satisfies the volume bound
 \begin{equation}\label{eq:volume-bound}
- \varepsilon(X,L;\mathbf{p})\le (V/r)^{1/n}.
+ \varepsilon(X,L;\mathbf{p})\le (V/r)^{1/n},
 \end{equation}
-
-
-Write
+which we recall in \cref{sec:upper-bound}. Put
 \[
  U_r(X)=\{(p_1,\ldots,p_r)\in X^r:p_i\ne p_j\text{ when }i\ne j\}.
 \]
-A property holds at \emph{very general} tuples if the exceptional tuples are contained in a countable union of proper Zariski-closed subsets of $U_r(X)$.
+A property holds at \emph{very general} tuples if the exceptional tuples are contained in a countable union of proper Zariski-closed subsets of $U_r(X)$. Our main result is that the volume bound is attained at very general tuples once $r$ is large.
 
 \begin{maintheorem}\label{thm:main}
 Let $X$ be a smooth integral complex projective variety of dimension $n\ge3$, and let $L$ be an ample line bundle on $X$. There is an integer $r_0=r_0(X,L)\ge1$ such that for every integer $r\ge r_0$ there is a countable union $Z_r$ of proper Zariski-closed subsets of $U_r(X)$, with nonempty complement, for which
@@ -26,17 +24,17 @@ Let $X$ be a smooth integral complex projective variety of dimension $n\ge3$, an
 \]
 \end{maintheorem}
 
-This exposition follows the proof in \cite{OpenAIMathSource}.
+Equivalently, on the blow-up $\pi\colon Y\to X$ at such a tuple, with exceptional divisors $E_1,\ldots,E_r$, the real divisor class $\pi^*L-(V/r)^{1/n}\sum_{i=1}^rE_i$ is nef and has top self-intersection zero (\cref{sec:upper-bound}).
 
-Equivalently, on the blow-up $\pi:Y\to X$ at such a tuple, with exceptional divisors $E_1,\ldots,E_r$, the real divisor class
-\[
- \pi^*L-(V/r)^{1/n}\sum_{i=1}^rE_i
-\]
-is nef and has top self-intersection zero.
+\Cref{thm:main} is the qualitative Nagata--Biran--Szemberg assertion for the curve-defined Seshadri constant \cite[Conjecture~1.3 and Remark~1.4]{RoeRoss2009}. The surface companion \cite{OpenAI2026Surfaces} uses injective tests on finite subgroups. Here we produce surjective jet evaluations instead; these bound the Seshadri constant from below by an elementary local argument (\cref{lem:jets-curves}).
 
+\subsection*{Strategy}
+Fix a large $r$ and put $w=(V/r)^{1/n}$. By \cref{lem:jets-curves} and a Baire category argument, it suffices to show that for every $0<\theta<w$ and all large $k$ the space $H^0(X,kL)$ separates jets through degree $\lfloor k\theta\rfloor$ at some $r$ distinct points. We reduce this to a statement about monomials in three steps. Write $\Delta(a_1,\ldots,a_n)$ for the simplex with intercepts $a_1,\ldots,a_n$ on the positive coordinate axes; its volume is $a_1\cdots a_n/n!$.
 
-This is the qualitative Nagata--Biran--Szemberg assertion for the curve-defined Seshadri constant \cite[Conjecture~1.3 and Remark~1.4]{RoeRoss2009}. The surface companion \cite{OpenAI2026Surfaces} uses injective tests on finite subgroups. Here the argument uses surjective jet evaluations, which give lower bounds against every integral curve by \cref{lem:jets-curves}.
+\emph{A simplex of exponents} (\cref{sec:flag}). Choose $D$ with $DL$ very ample. The lexicographically least exponents of germs of sections at a point of a complete-intersection flag cut out by sections of $DL$ form finite sets $S_k\subset k\Delta(1/D,\ldots,1/D,D^{n-1}V)$ with $\#S_k=h^0(X,kL)$ and $S_k+S_l\subset S_{k+l}$. Degenerating sections to their least monomials shows that if the monomials with exponents in $S_k$ separate jets at $r$ points of the torus, then $H^0(X,kL)$ separates jets at $r$ points of $X$. The simplex has volume $V/n!$, the leading coefficient of $h^0(X,kL)/k^n$, so the sets $S_k$ asymptotically fill it; but we do not know which lattice points they contain.
 
-Fix $r$ and set $w=(V/r)^{1/n}$. The goal is to prescribe jets through degree $\lfloor k\theta\rfloor$ in $H^0(X,kL)$ for every fixed $0<\theta<w$ in sufficiently large degree. A complete-intersection flag encodes the sections by finite sets of leading exponents in dilates of a simplex of volume $V/n!$ (\cref{sec:flag}). The sets add under multiplication, and a finite-degree degeneration transfers jet surjectivity from their monomials to the sections (\cref{sec:transfers}).
+\emph{Reshaping} (\cref{sec:reshaping}). Interpolation at $r$ points requires instead the simplex $\Delta(w,\ldots,w,rw)$, which has the same volume. We replace two intercepts $A,B$ by $w$ and $AB/w$. Apart from lattice automorphisms, each operation we use replaces an exponent set by the least exponents of the span of its monomials for a new valuation: either the order of vanishing at $1$ in one variable (a \emph{compression}) or a weighted order along the two branches of a nodal cubic. Each operation preserves the cardinalities and the additivity of the sets, and jet separation transfers back through it (\cref{sec:transfers}). The node turns the triangle $\Delta(A,B)$ into a quadrilateral of the same area whose shape depends on a continuous parameter. For a suitable choice of this parameter and of a primitive lattice direction, three compressions then produce exactly $\Delta(w,AB/w)$, even when the intercepts are irrational. After $n-1$ such steps we obtain additive sets $F_k\subset k\Delta(w,\ldots,w,rw)$ with $\#F_k=h^0(X,kL)$.
 
-The main operation replaces two simplex intercepts $A,B$ by $w,AB/w$. It preserves the number of exponents in each degree, their graded addition law, and the direction of jet transfer (\cref{sec:reshaping}). For large $r$, iteration leaves a simplex with intercepts $w,\ldots,w,rw$. Its volume still matches the leading term of the section count. Each lattice point in a fixed compact interior region has on the order of $k^n$ decompositions into two smaller degrees, while only $o(k^n)$ such decompositions can meet a missing exponent. This gives all lattice points in that region in large degree. Interpolation along the last coordinate now supplies the $r$ jet evaluations (\cref{sec:saturation}). We take their common very-general locus and let $\theta$ increase to $w$ in \cref{sec:conclusion}.
+\emph{Saturation and interpolation} (\cref{sec:saturation}). For a fixed compact subset $K$ of the interior of $\Delta(w,\ldots,w,rw)$, a lattice point of $kK$ is a sum of lattice points of two smaller dilates in about $k^n$ ways, and only $o(k^n)$ of these decompositions can involve a missing exponent. Hence $F_k$ contains all lattice points of a translate of a slightly shrunken copy of $k\Delta(w,\ldots,w,rw)$. Monomials in such a stretched simplex interpolate jets at $r$ points on a line parallel to the last coordinate axis, by the Chinese remainder theorem.
+
+\Cref{sec:conclusion} assembles these steps, passes to a common very general locus, and proves \cref{lem:jets-curves} and the volume bound. This exposition follows the proof in \cite{OpenAIMathSource}.
