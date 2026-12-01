@@ -1,37 +1,49 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
 \section{Introduction}\label{sec:introduction}
 
-Let $K\subset\mathbb{R}^n$ be an origin-symmetric convex body: a compact convex set with nonempty interior and $K=-K$. Its polar is
+Let $K\subset\mathbb{R}^n$ be an origin-symmetric convex body, that is, a compact convex set with nonempty interior such that $K=-K$. Its polar body is
 \[
  K^\circ=\{p\in\mathbb{R}^n:\pairing{q}{p}\le1\text{ for every }q\in K\}.
 \]
-We place $K$ in the position coordinates and $K^\circ$ in the conjugate momentum coordinates of $(\mathbb{R}^n_q\times\mathbb{R}^n_p,\omega_0)$, where
+We place $K$ in position space and $K^\circ$ in momentum space: on $\mathbb{R}^{2n}=\mathbb{R}^n_q\times\mathbb{R}^n_p$ with its standard symplectic form $\omega_0=\sum_{j=1}^n\rd q_j\wedge\rd p_j$ we consider the open polar product
 \[
- \omega_0=\sum_{j=1}^n dq_j\wedge dp_j,
- \qquad U_K=\operatorname{int} K\times\operatorname{int} K^\circ.
+ U_K=\inter K\times\inter K^\circ.
 \]
-For $c>0$, write
-\[
- B^{2n}(c)=\{(q,p):\pi(|q|^2+|p|^2)<c\}.
-\]
-The Gromov width $c_G(U)$ of an open set $U\subset\mathbb{R}^{2n}$ is the supremum of the capacities $c$ for which there is a smooth embedding $e:B^{2n}(c)\to U$ satisfying $e^*\omega_0=\omega_0$.
+For $c>0$ let $B^{2n}(c)=\{(q,p):\pi(|q|^2+|p|^2)<c\}$ be the open ball of capacity $c$. A \emph{symplectic embedding} is a smooth embedding $E$ with $E^*\omega_0=\omega_0$, and the Gromov width $c_G(U)$ of an open set $U\subset\mathbb{R}^{2n}$ is the supremum of the capacities $c$ for which $B^{2n}(c)$ admits a symplectic embedding into $U$.
 
 \begin{maintheorem}\label{thm:main}
 For every integer $n\ge2$ and every origin-symmetric convex body $K\subset\mathbb{R}^n$,
 \[
  c_G(U_K)=4.
 \]
-More precisely, for every $0<c<4$ there is a smooth symplectic embedding $B^{2n}(c)\hookrightarrow U_K$.
+More precisely, for every $0<c<4$ there is a symplectic embedding $B^{2n}(c)\hookrightarrow U_K$.
 \end{maintheorem}
 
-This exposition follows the proof in \cite{OpenAIMathSource}.
+The upper bound $c_G(U_K)\le4$ is a short consequence of Gromov's nonsqueezing theorem: a supporting slab of $K$ and the dual slab of $K^\circ$ place $U_K$ in a symplectic cylinder over a square of area $4$. The content of \cref{thm:main} is the lower bound.
 
-Volume preservation gives the symmetric Mahler inequality, since $\operatorname{vol}_{2n}(B^{2n}(c))=c^n/n!$ (\cref{cor:mahler}). In dimensions $n\geq3$, the construction also transfers the ball packings of \cref{cor:polar-packings} into $U_K$.
+Symplectic embeddings preserve volume, and $\vol_{2n}(B^{2n}(c))=c^n/n!$. Letting $c\uparrow4$, \cref{thm:main} therefore yields the symmetric Mahler inequality
+\[
+ \vol_n(K)\,\vol_n(K^\circ)\ge\frac{4^n}{n!},
+\]
+with equality for the cube (\cref{cor:mahler,rem:cube-volume-product}). The connection between symplectic capacities of $K\times K^\circ$ and the Mahler conjecture goes back to Artstein-Avidan, Karasev, and Ostrover \cite{AAKO2014}. In dimensions $n\ge3$, \cref{thm:main} also transfers ball packings of $B^{2n}(c)$ into $U_K$ (\cref{cor:polar-packings}).
 
-\subsection{The ball and the polar bound}
+\subsection{Strategy of the proof}
+We first reduce the lower bound to polytopes of a special form and then, for these, construct the balls in a complex model and transport them into $U_K$.
 
-First suppose $K$ is cut out by finitely many strip inequalities $|\langle b_j,q\rangle|\leq1$. Let $g$ be the inverse of a conformal map from the disk to a lens with tips at $\pm\ii$. For a positive integer $k$, set $f_j(z)=g(\langle b_j,z\rangle)^k$ where all linear coordinates lie in the lens. The $f_j$ have a common zero of order at least $k$ at $0$ and compact joint sublevels below $1$. The holomorphic ball construction uses a radial regularization and a compactly supported Moser deformation to embed every ball of capacity less than $\pi k$ into the joint sublevel with its K\"ahler form (\cref{sec:ball}).
+\emph{Reduction to strip bodies.} Approximating $K^\circ$ from inside by symmetric polytopes reduces the lower bound to bodies $K=\{x:|\pairing{b_j}{x}|\le1,\ 1\le j\le m\}$ cut out by finitely many strips (\cref{sec:approximation}).
 
-A phase-space map sends the imaginary coordinate to position and integrates the K\"ahler density horizontally to obtain momentum. The planar estimate in \cref{sec:planar} bounds these horizontal integrals uniformly, including for slices approaching the lens tips. On the joint sublevel the resulting momentum belongs to $S_k\operatorname{int}K^\circ$, with $S_k/k\to\pi/4$. The map is injective by strict monotonicity in the remaining coordinate (\cref{sec:realization}). Rescaling the momentum and source ball gives capacities approaching $4$.
+\emph{Balls from a zero of high order.} Let $f$ be a holomorphic map on an open set $\Omega\subset\mathbb{C}^n$ whose only zero is at the origin, of order at least $k$, and whose sublevel sets $\{|f|^2\le s\}$, $s<1$, are compact. Then the sublevel set $\{|f|^2<1\}$ with the K\"ahler form $\ddc(|z|^2+|f|^2)$ contains standard balls of every capacity below $\pi k$ (\cref{thm:holomorphic-ball}). The reason is that near the origin, after a convex reparametrization, the potential $|f|^2$ can be traded for a regularized logarithmic pole $\mu\log(|z|^2+\delta)$ with $\mu<k$. The trade changes the K\"ahler form only on a compact set, so by Moser's method it does not change the symplectic type. For the radial potential $|z|^2+\mu\log(|z|^2+\delta)$, the Euclidean ball of radius $r$ is symplectomorphic to a standard ball of capacity $\pi(r^2+\mu r^2/(r^2+\delta))$, which is close to $\pi\mu$ when $\delta\ll r^2\ll1$. Thus a logarithmic pole of weight $\mu$ hides a ball of capacity almost $\pi\mu$ in an arbitrarily small neighborhood of its center.
 
-Approximating the polar by inner polytopes transfers the lower bound to arbitrary $K$. For the upper bound a supporting pair places $U_K$ inside a symplectic cylinder with cross-sectional area $4$, and nonsqueezing bounds its width (\cref{sec:approximation}). The supporting-slab argument is also used by Artstein-Avidan, Karasev, and Ostrover \cite[Remark~4.2]{AAKO2014}.
+\emph{A lens and a phase-space map.} For a strip body we take $f_j(z)=g(\pairing{b_j}{z})^k$, where $g:D\to\mathbb{D}$ is the inverse of an explicit conformal map $F$ from the unit disk onto a lens $D$ with tips at $\pm i$ (\cref{sec:planar}). Writing $z=u+ix$ and $\tau=\sum_j|f_j|^2$, the form $\ddc(|z|^2+\tau)$ is the pullback of $\omega_0$ under
+\[
+ q=x,\qquad p=-u-\sum_{j=1}^m J_k\bigl(\pairing{b_j}{u},\pairing{b_j}{x}\bigr)\,b_j,
+\]
+where $J_k(v,t)$ integrates the density $|(g^k)'|^2$ along the horizontal segment from $it$ to $v+it$. For fixed $x$, the map $u\mapsto-p$ has a symmetric Jacobian bounded below by the identity, so it is injective. The positions lie in $\inter K$ because $D$ lies in the strip $|\Im\zeta|<1$. The momenta are controlled by the key estimate (\cref{prop:uniform-slice})
+\[
+ \frac{|J_k|}{k}\le\frac{\pi}{4}\,|g|^{2k}+o(1)\qquad\text{uniformly on }D\text{ as }k\to\infty,
+\]
+which places the momenta of points of $\{\tau<1\}$ in $(1+o(1))\,(\pi k/4)\inter K^\circ$ (\cref{sec:realization}). Shrinking the momenta by the factor $4/(\pi k)$ turns the balls of capacity almost $\pi k$ into balls of capacity almost $4$ in $U_K$.
+
+The constant $\pi/4$ is where the choice of the lens matters. In terms of the disk radius $r=|g|$, the density of $J_k/k$ along a horizontal slice is $kr^{2k-1}/\Re(wF'(w))$ with $w=g(\zeta)$, and for our $F$ the real part $\Re(wF'(w))$ is less than $2/\pi$ on the right half-disk and tends to $2/\pi$ at every point of the open right semicircle $\{e^{i\theta}:|\theta|<\pi/2\}$. As $k\to\infty$ the weight $kr^{2k-1}$ concentrates at $r=1$, so $J_k/k\approx\frac\pi2\int_0^{|g|}kr^{2k-1}\,\rd r=\frac\pi4|g|^{2k}$. The work in \cref{sec:planar} is to make this approximation uniform near the tips of the lens, where the convergence of $\Re(wF'(w))$ is not uniform.
+
+\emph{Organization.} \Cref{sec:ball} proves the ball theorem, \cref{sec:planar} constructs the lens and proves the slice estimate, \cref{sec:realization} treats strip bodies, and \cref{sec:approximation} completes the proof of \cref{thm:main} and derives the corollaries. This exposition follows the proof in \cite{OpenAIMathSource}.

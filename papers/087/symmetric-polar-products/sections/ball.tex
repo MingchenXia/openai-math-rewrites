@@ -2,41 +2,112 @@
 \section{Balls from holomorphic vanishing}
 \label{sec:ball}
 
-The aim of this section is to turn the order of a holomorphic zero into the capacity of an embedded ball. We first fix the differential-form normalization, then smooth a logarithmic singularity and transport the resulting radial ball by Moser's deformation method.
+This section shows that a holomorphic zero of order $k$ produces symplectic balls of every capacity below $\pi k$ (\cref{thm:holomorphic-ball}). Near the zero we replace the potential by a regularized logarithmic pole, whose K\"ahler form is a standard ball in explicit coordinates (\cref{lem:radial-model}). The replacement is made by a regularized maximum (\cref{lem:gluing}) and is undone symplectically by Moser's method (\cref{lem:moser}).
 
-Identify $\mathbb{C}^n$ with $\mathbb{R}^{2n}$ by writing $z=u+ix$.  For a smooth real function $\phi$, use the convention
+Throughout, $z=u+ix\in\mathbb{C}^n$ with $u,x\in\mathbb{R}^n$, and $B_r=\{z\in\mathbb{C}^n:|z|<r\}$. For a smooth real function $\phi$ we use the normalization
 \[
- \dc\phi(X)=-\frac14\,\rd \phi(\ii X),
- \qquad \ddc\phi=d(\dc\phi).
+ \dc\phi(X)=-\frac14\,\rd\phi(iX),
+ \qquad \ddc\phi=\rd(\dc\phi),
 \]
-In particular, the standard primitive and symplectic form are
+for which
 \begin{equation}
  \lambda_0=\dc|z|^2
    =\frac12\sum_{j=1}^n(u_j\,\rd x_j-x_j\,\rd u_j),
  \qquad
- \omega_0=\ddc|z|^2=\sum_{j=1}^n du_j\wedge dx_j.
+ \omega_0=\ddc|z|^2=\sum_{j=1}^n\rd u_j\wedge\rd x_j.
  \label{eq:ball-normalization}
 \end{equation}
-For every real tangent vector $X$, one has
-\[
+Under $(q,p)=(u,x)$ this is the standard form of the introduction, and $B^{2n}(c)=B_{\sqrt{c/\pi}}$. For every real tangent vector $X$,
+\begin{equation}\label{eq:ddc-laplacian}
  \ddc\phi(X,iX)
- =\frac14\left.\Delta_{\zeta}\phi(z+\zeta X)\right|_{\zeta=0},
+ =\frac14\,\Delta_{\zeta}\phi(z+\zeta X)\big|_{\zeta=0},
  \qquad \zeta\in\mathbb{C}.
+\end{equation}
+Thus $\phi$ is plurisubharmonic (psh) precisely when these quantities are nonnegative, and then
+\[
+ \omega_\phi=\ddc\bigl(|z|^2+\phi\bigr)
 \]
-Thus a smooth function $\phi$ is plurisubharmonic precisely when these quantities are nonnegative.  In that case $\ddc(|z|^2+\phi)$ is symplectic: it is closed and its value on $(X,iX)$ is at least $|X|^2$.
+is a symplectic form: it is closed and $\omega_\phi(X,iX)\ge|X|^2$. For $\phi=0$ this is $\omega_0$.
 
-We will also use that a smooth convex, coordinatewise nondecreasing function of plurisubharmonic functions is plurisubharmonic.  Indeed, on each complex line the ordinary chain rule gives
+Two facts produce psh functions. First, for a holomorphic map $f=(f_1,\ldots,f_m)$, differentiation along complex lines gives
+\begin{align}
+ \ddc|f|^2(X,iX)&=|\rd f(X)|^2,\notag\\
+ \ddc\log|f|^2(X,iX)
+ &=\frac{|f|^2|\rd f(X)|^2
+       -\bigl|\sum_{j=1}^m\overline{f_j}\,\rd f_j(X)\bigr|^2}{|f|^4}
+ \quad\text{where }f\ne0.
+ \label{eq:ball-log-levi}
+\end{align}
+Both expressions are nonnegative, the second by Cauchy--Schwarz. Hence $|f|^2$ is psh, and so is $\log|f|^2$ away from the zeros of $f$. Second, if $h_1,\ldots,h_N$ are smooth psh functions and $\Gamma$ is smooth, convex, and nondecreasing in each variable, then $\Gamma(h_1,\ldots,h_N)$ is psh, because on each complex line
 \[
  \Delta\Gamma(h_1,\ldots,h_N)
  =\sum_{j=1}^N\Gamma_j\Delta h_j
    +\sum_{i,j=1}^N\Gamma_{ij}
         \pairing{\nabla h_i}{\nabla h_j}\ge0.
 \]
-The first sum is nonnegative by monotonicity, and the second is nonnegative because the Hessian of $\Gamma$ is positive semidefinite.
+
+\begin{lemma}[Radial model]\label{lem:radial-model}
+Let $\mu,\delta,r>0$, let $\Psi(t)=t+\mu\log(t+\delta)$ for $t\ge0$, and define
+\[
+ \mathcal{R}(z)=\sqrt{\Psi'(|z|^2)}\,z
+     =\Bigl(1+\frac{\mu}{|z|^2+\delta}\Bigr)^{1/2}z.
+\]
+Then $\mathcal{R}$ is a diffeomorphism from $B_r$ onto $B^{2n}(\pi Q)$, where $Q=r^2+\mu r^2/(r^2+\delta)$, and
+\[
+ \mathcal{R}^*\omega_0=\ddc\Psi(|z|^2)=\ddc\bigl(|z|^2+\mu\log(|z|^2+\delta)\bigr).
+\]
+If $0<a<\mu$ and $\delta\le r^2(\mu-a)/a$, then $Q>a$.
+\end{lemma}
+
+\begin{proof}
+This is the radial case of the construction in \cite[proof of Theorem~1.1, Equation~(23)]{LoiZuddas2008}. For a map $z\mapsto\varrho(z)z$ with $\varrho$ smooth and real, the terms containing $\rd\varrho$ cancel in the pullback of $\lambda_0$, which is therefore $\varrho^2\lambda_0$. Hence
+\[
+ \mathcal{R}^*\lambda_0=\Psi'(|z|^2)\lambda_0=\dc\Psi(|z|^2),
+\]
+and applying $\rd$ gives the formula for $\mathcal{R}^*\omega_0$. The function $\log(|z|^2+\delta)$ is psh by \eqref{eq:ball-log-levi}, applied to the zero-free tuple $(\sqrt\delta,z_1,\ldots,z_n)$, so $\mathcal{R}^*\omega_0$ is symplectic and $\mathcal{R}$ is a local diffeomorphism. The map $\mathcal{R}$ sends the sphere $|z|^2=t$ onto the sphere of squared radius $t\Psi'(t)=t+\mu t/(t+\delta)$ by a homothety, and $t\mapsto t\Psi'(t)$ increases strictly from $0$, since its derivative is $1+\mu\delta/(t+\delta)^2$. Hence $\mathcal{R}$ is a bijection from $B_r$ onto the ball of squared radius $Q$, which is $B^{2n}(\pi Q)$, and so a diffeomorphism. Finally, $\delta\le r^2(\mu-a)/a$ means $r^2+\delta\le\mu r^2/a$, so $Q>\mu r^2/(r^2+\delta)\ge a$.
+\end{proof}
+
+\begin{lemma}[Regularized maximum]\label{lem:gluing}
+Let $O\subset\mathbb{C}^n$ be open, and let $0<r_1<r_2$ with $\overline B_{r_2}\subset O$. Let $H$ be smooth and psh on $O\setminus\{0\}$, and let $P$ be smooth and psh on $O$, with
+\[
+ P>H+1\ \text{ on }B_{r_1}\setminus\{0\},
+ \qquad
+ P<H-1\ \text{ on }\partial B_{r_2}.
+\]
+Then there is a smooth psh function $\widetilde H$ on $O$ such that $\widetilde H=P$ on $B_{r_1}$ and $\widetilde H=H$ on $O\setminus B_{r_2}$.
+\end{lemma}
+
+\begin{proof}
+We use the regularized maximum, the standard gluing device of Richberg's smoothing method; see \cite[Section~2]{HarveyLawsonPlis2020}, and \cite[Proposition~3.3]{WittNystrom2018} for a related replacement of K\"ahler potentials in a projective setting. Let $\vartheta\in C_c^\infty((-1,1))$ be nonnegative and even with $\int_{\mathbb{R}}\vartheta=1$, and set
+\[
+ \alpha(s)=\int_{\mathbb{R}}|s-y|\,\vartheta(y)\,\rd y,
+ \qquad
+ \rmax(h,p)=\frac{h+p+\alpha(h-p)}2.
+\]
+The function $\alpha$ is smooth and convex, with $|\alpha'|\le1$, and equals $|s|$ for $|s|\ge1$. Thus $\rmax$ is smooth, convex, nondecreasing in both arguments, and equal to $\max(h,p)$ when $|h-p|\ge1$. Let $\widetilde H$ be $P$ on $B_{r_1}$, $\rmax(H,P)$ on $B_{r_2}\setminus\{0\}$, and $H$ on $O\setminus B_{r_2}$. The first two definitions agree on $B_{r_1}\setminus\{0\}$, where $P>H+1$. By continuity and compactness, $P<H-1$ on a neighborhood of $\partial B_{r_2}$, where therefore $\rmax(H,P)=H$. So every point of $O$ has a neighborhood on which $\widetilde H$ is one of the smooth psh functions $P$, $\rmax(H,P)$, $H$; the middle one is psh by the composition rule above.
+\end{proof}
+
+\begin{lemma}[Moser deformation]\label{lem:moser}
+Let $O\subset\mathbb{C}^n$ be open, and let $\phi_0,\phi_1$ be smooth psh functions on $O$ such that $\phi_1-\phi_0$ vanishes outside a compact set $\Sigma\subset O$. Then there is a diffeomorphism $\varphi$ of $O$, equal to the identity outside $\Sigma$, such that $\varphi^*\omega_{\phi_1}=\omega_{\phi_0}$.
+\end{lemma}
+
+\begin{proof}
+This is Moser's argument \cite[Section~4]{Moser1965}; the compact support makes the flow complete. For $0\le s\le1$ the function $\phi_s=(1-s)\phi_0+s\phi_1$ is psh, so $\omega_{\phi_s}$ is symplectic, and
+\[
+ \frac{\rd}{\rd s}\omega_{\phi_s}=\rd\gamma,
+ \qquad \gamma=\dc(\phi_1-\phi_0).
+\]
+Define the time-dependent vector field $Y_s$ by $\iota_{Y_s}\omega_{\phi_s}=-\gamma$. It depends smoothly on $(s,z)$ and vanishes outside $\Sigma$, so its extension by zero is a smooth, compactly supported, time-dependent vector field on $\mathbb{C}^n$. Its flow $\varphi_s$ therefore exists for $0\le s\le1$. Each $\varphi_s$ fixes $\mathbb{C}^n\setminus\Sigma$ pointwise, hence maps $\Sigma$ and $O$ onto themselves. Since $\omega_{\phi_s}$ is closed, Cartan's formula gives
+\[
+ \frac{\rd}{\rd s}\varphi_s^*\omega_{\phi_s}
+ =\varphi_s^*\bigl(\rd\iota_{Y_s}\omega_{\phi_s}+\rd\gamma\bigr)=0,
+\]
+so $\varphi=\varphi_1$ satisfies $\varphi^*\omega_{\phi_1}=\omega_{\phi_0}$.
+\end{proof}
 
 \begin{theorem}
 \label{thm:holomorphic-ball}
-Let $n,m\ge1$, let $\Omega\subset\mathbb{C}^n$ be an open set containing $0$, and let $f=(f_1,\ldots,f_m):\Omega\to\mathbb{C}^m$ be holomorphic.  Suppose that, for some integer $k\ge1$,
+Let $n,m\ge1$, let $\Omega\subset\mathbb{C}^n$ be an open set containing $0$, and let $f=(f_1,\ldots,f_m):\Omega\to\mathbb{C}^m$ be holomorphic. Suppose that, for some integer $k\ge1$,
 \begin{enumerate}[label=\textup{(\roman*)}]
  \item $f^{-1}(0)=\{0\}$ and $|f(z)|=O(|z|^k)$ as $z\to0$;
  \item for every $0<s<1$, the set
@@ -44,46 +115,36 @@ Let $n,m\ge1$, let $\Omega\subset\mathbb{C}^n$ be an open set containing $0$, an
 \end{enumerate}
 Set
 \[
- \tau=|f|^2,\qquad V=\{z\in\Omega:\tau(z)<1\},
- \qquad \omega=\ddc(|z|^2+\tau).
+ \tau=|f|^2,\qquad W=\{z\in\Omega:\tau(z)<1\},
+ \qquad \omega=\omega_\tau=\ddc(|z|^2+\tau).
 \]
 For every $0<c<\pi k$, there is a smooth symplectic embedding
 \[
- \bigl(B^{2n}(c),\omega_0\bigr)\longrightarrow(V,\omega).
+ \bigl(B^{2n}(c),\omega_0\bigr)\longrightarrow(W,\omega).
 \]
 \end{theorem}
 
 \begin{proof}
-\noindent\emph{A logarithmic potential.} For a holomorphic tuple, differentiation along a complex line gives
-\begin{align}
- \ddc\tau(X,iX)&=|df(X)|^2,\notag\\
- \ddc\log\tau(X,iX)
- &=\frac{|f|^2|df(X)|^2
-       -\left|\sum_{j=1}^m\overline{f_j}\,\rd f_j(X)\right|^2}{|f|^4}
- \quad\text{on }\Omega\setminus\{0\}.
- \label{eq:ball-log-levi}
-\end{align}
-The second expression is nonnegative by Cauchy--Schwarz.  Hence $\tau$ and, away from its zero, $\log\tau$ are plurisubharmonic.
-
-Fix $0<a<k$; we will embed the ball of capacity $\pi a$.  Choose
+Fix $0<a<k$; we embed $B^{2n}(\pi a)$. Choose numbers $b$ and $\mu$ with
 \[
  \frac ak<b<1,\qquad a<\mu<bk.
 \]
-Choose numbers $\log b<t_-<t_+<0$ and a smooth nondecreasing cutoff $\beta:\mathbb{R}\to[0,1]$ which is $0$ for $t\le t_-$ and $1$ for $t\ge t_+$. Define $\chi$ on $(-\infty,0)$ by
+We shall replace $\tau$ near the origin by the potential $\mu\log(|z|^2+\delta)$ of \cref{lem:radial-model}, leaving $\tau$ unchanged near the boundary of $W$. This is possible because $\log\tau\le k\log|z|^2+O(1)$ near the origin while $\mu<k$.
+
+\smallskip
+\noindent\emph{A logarithmic potential.} We first construct a psh function $H$ on $W\setminus\{0\}$ that equals $\tau$ where $\tau$ is not small and behaves like $b\log\tau$ near the origin. Choose numbers $\log b<t_-<t_+<0$ and a smooth nondecreasing function $\beta:\mathbb{R}\to[0,1]$ that vanishes on $(-\infty,t_-]$ and equals $1$ on $[t_+,\infty)$. Let $\chi$ be the function with
 \[
- \chi'(t)=b+\beta(t)(\ee^t-b),
+ \chi'(t)=b+\beta(t)(\ee^t-b),\qquad \chi(0)=1.
 \]
-choosing its additive constant so that $\chi(t)=\ee^t$ for $t\ge t_+$. This is possible since $\chi'=\ee^t$ there.  Moreover, $\chi'>0$ and
+Then $\chi(t)=\ee^t$ for $t\ge t_+$, and $\chi$ is affine with slope $b$ on $(-\infty,t_-]$. Moreover $\chi'>0$, and
 \[
  \chi''(t)=\beta'(t)(\ee^t-b)+\beta(t)\ee^t\ge0,
 \]
-because the transition occurs where $\ee^t>b$.  For $t\le t_-$, the function $\chi$ is affine with slope $b$.
-
-It follows that
+because $\beta'$ vanishes outside $[t_-,t_+]$, where $\ee^t>b$. By (i), $\tau>0$ on $W\setminus\{0\}$, so
 \[
  H=\chi(\log\tau)
 \]
-is smooth and plurisubharmonic on $V\setminus\{0\}$ and satisfies $H=\tau$ wherever $\tau\ge s_0:=\ee^{t_+}$.  The vanishing assumption gives $\tau(z)\le C_0|z|^{2k}$ near zero.  Since $\chi$ is eventually affine, there is a constant $C_1$ such that
+is smooth and psh there, and $H=\tau$ on $\{\tau\ge s_0\}$, where $s_0=\ee^{t_+}<1$. Also by (i), $\tau(z)\le C|z|^{2k}$ near $0$ for some constant $C$; since $\chi$ is affine with slope $b$ on $(-\infty,t_-]$, there is a constant $C_1$ such that
 \begin{equation}
  H(z)\le bk\log|z|^2+C_1
  \quad\text{for all sufficiently small }z\ne0.
@@ -91,106 +152,33 @@ is smooth and plurisubharmonic on $V\setminus\{0\}$ and satisfies $H=\tau$ where
 \end{equation}
 
 \smallskip
-\noindent\emph{Smoothing near the origin.} The strict inequality $\mu<bk$ lets a smooth radial logarithm dominate $H$ close to zero while remaining below it on an outer sphere. Write $B_r=\{z\in\mathbb{C}^n:|z|<r\}$, and choose $r_2>0$ with $\overline{B}_{r_2}\subset V$.  For $0<\delta\le1$, consider
+\noindent\emph{Inserting the pole.} Next we glue in $P_\delta=\mu\log(|z|^2+\delta)-M$, with constants chosen so that the gluing region does not depend on $\delta$. Fix $r_2>0$ with $\overline B_{r_2}\subset W$. The minimum of $H$ on $\partial B_{r_2}$ is finite because $f$ has no zero there, and we choose
 \[
- P_\delta(z)=\mu\log(|z|^2+\delta)-M.
+ M>\mu\log(r_2^2+1)-\min_{\partial B_{r_2}}H+1.
 \]
-For each fixed $r>0$, the radial calculation below identifies $(B_r,\ddc(|z|^2+P_\delta))$ with a standard ball whose squared radius is $r^2+\mu r^2/(r^2+\delta)$. Since $\mu>a$, this exceeds $a$ for all sufficiently small $\delta$. We will therefore arrange that the modified potential agrees with $P_\delta$ on a ball whose radius is fixed before $\delta$ is chosen.
-
-The functions $P_\delta$ are plurisubharmonic by \eqref{eq:ball-log-levi}, applied to the nowhere-zero holomorphic tuple $(\sqrt\delta,z_1,\ldots,z_n)$.  Choose $M$ so that
+Then $P_\delta<H-1$ on $\partial B_{r_2}$ for every $0<\delta\le1$. On the other hand, $P_\delta\ge\mu\log|z|^2-M$, so \eqref{eq:ball-singularity} gives
 \[
- M>\mu\log(r_2^2+1)-\min_{|z|=r_2}H(z)+2.
+ P_\delta(z)-H(z)\ge(\mu-bk)\log|z|^2-M-C_1
 \]
-The minimum is finite because $f$ has no zero on this sphere.  Then $P_\delta<H-2$ on $|z|=r_2$ for every $0<\delta\le1$. On the other hand, \eqref{eq:ball-singularity} gives
-\[
- P_\delta(z)-H(z)
- \ge(\mu-bk)\log|z|^2-M-C_1.
-\]
-As $z\to0$, this lower bound tends to $+\infty$, uniformly in $\delta$. We may therefore fix $0<r_1<r_2$, independently of $\delta$, such that
+for small $z\ne0$. Since $\mu<bk$, the right side tends to $+\infty$ as $z\to0$. Hence there is $r_1\in(0,r_2)$, independent of $\delta$, such that $P_\delta>H+1$ on $B_{r_1}\setminus\{0\}$ for every $0<\delta\le1$. Now fix
 \begin{equation}
- P_\delta>H+2\quad\text{on }0<|z|\le r_1
- \quad\text{for every }0<\delta\le1.
- \label{eq:ball-inner-domination}
-\end{equation}
-Fix from now on one positive $\delta$ satisfying
-\begin{equation}
- 0<\delta<\min\left\{1,\ r_1^2\left(\frac\mu a-1\right)\right\}.
+ 0<\delta\le\min\Bigl\{1,\ r_1^2\,\frac{\mu-a}{a}\Bigr\}.
  \label{eq:ball-delta-choice}
 \end{equation}
-The upper bound is positive because $\mu>a$.
-
-We next replace the singularity of $H$ by $P_\delta$ using a regularized maximum, the standard gluing device in Richberg's smoothing method; see \cite[Section~2]{HarveyLawsonPlis2020}. A related replacement of K\"ahler potentials appears in \cite[Proposition~3.3]{WittNystrom2018} in a projective setting. We give the elementary two-function construction explicitly. Let $\vartheta\in C_c^\infty((-1,1))$ be nonnegative and even, with $\int_{\mathbb{R}}\vartheta=1$, and set
-\[
- \rho(s)=\int_{\mathbb{R}}|s-t|\vartheta(t)\,\rd t,
- \qquad
- \operatorname{rmax}(h,p)=\frac{h+p+\rho(h-p)}2.
-\]
-The function $\rho$ is smooth and convex, with $|\rho'|\le1$, and equals $|s|$ for $|s|\ge1$.  Thus $\operatorname{rmax}$ is smooth, convex, nondecreasing in both arguments, and equals $\max(h,p)$ when $|h-p|\ge1$.  Define $\widetilde H$ to be $\operatorname{rmax}(H,P_\delta)$ on $B_{r_2}\setminus\{0\}$, to be $H$ outside $B_{r_2}$, and to take the value $P_\delta(0)$ at zero. The outer comparison gives equality with $H$ in a neighborhood of $\partial B_{r_2}$, and \eqref{eq:ball-inner-domination} gives equality with $P_\delta$ on $B_{r_1}$.  Consequently $\widetilde H$ is smooth and plurisubharmonic on all of $V$.
-
-The difference $\widetilde H-\tau$ has compact support in $V$. Indeed, set $s_2=\max_{\overline B_{r_2}}\tau<1$, choose $\max(s_0,s_2)<\sigma<1$, and put
-\begin{equation}
- C=\{z\in\Omega:\tau(z)\le\sigma\}.
- \label{eq:ball-support}
-\end{equation}
-This is a compact subset of $V$ by hypothesis.  Outside $C$ a point lies outside $\overline B_{r_2}$ and has $H=\tau$, so that $\widetilde H-\tau$ vanishes there.
+The function $P_\delta$ is psh by \eqref{eq:ball-log-levi}, as in the proof of \cref{lem:radial-model}. \Cref{lem:gluing}, applied on $O=W$, yields a smooth psh function $\widetilde H$ on $W$ with $\widetilde H=P_\delta$ on $B_{r_1}$ and $\widetilde H=H$ on $W\setminus B_{r_2}$.
 
 \smallskip
-\noindent\emph{Moser's deformation.} The support estimate gives a complete flow for Moser's deformation \cite[Section~4]{Moser1965}. Use the symplectic forms
+\noindent\emph{Undoing the change.} The function $\widetilde H-\tau$ vanishes outside a compact subset of $W$. Indeed, let $s_2=\max_{\overline B_{r_2}}\tau<1$, choose $\max\{s_0,s_2\}<\sigma<1$, and let
 \[
- \omega_s=\ddc\bigl(|z|^2+(1-s)\tau+s\widetilde H\bigr),
- \qquad 0\le s\le1,
+ \Sigma=\{z\in\Omega:\tau(z)\le\sigma\},
 \]
-and write $\widetilde\omega=\omega_1$.  Each form is symplectic because the two non-Euclidean potentials are plurisubharmonic.  Define the smooth time-dependent vector field $Y_s$ by
-\[
- \iota_{Y_s}\omega_s=-\gamma,
- \qquad \gamma=\dc(\widetilde H-\tau).
-\]
-Both $\gamma$ and every $Y_s$ are supported in the fixed compact set $C$.  Extending $Y_s$ by zero outside $V$ gives a smooth vector field on $\mathbb{C}^n$, with its coefficients and first derivatives bounded uniformly for $s\in[0,1]$.  The ordinary differential equation for this field has a flow $\varphi_s$ throughout this time interval. The ambient flow fixes $\mathbb{C}^n\setminus V$ pointwise and hence restricts to diffeomorphisms of $V$.  This argument applies even if $V$ is disconnected and places no regularity assumption on its boundary.
-
-Since $d\omega_s=0$, differentiation of pullbacks gives
-\[
- \frac{d}{ds}\varphi_s^*\omega_s
- =\varphi_s^*\bigl(d\gamma+d\iota_{Y_s}\omega_s\bigr)=0.
-\]
-Therefore
-\begin{equation}
- \varphi_1^*\widetilde\omega=\omega,
- \qquad
- \varphi_1^{-1}:(V,\widetilde\omega)\longrightarrow(V,\omega)
- \text{ is symplectic}.
- \label{eq:ball-moser}
-\end{equation}
+a compact subset of $W$ by (ii). A point of $W\setminus\Sigma$ lies outside $\overline B_{r_2}$, where $\widetilde H=H$, and in $\{\tau\ge s_0\}$, where $H=\tau$. \Cref{lem:moser}, applied with $\phi_0=\tau$ and $\phi_1=\widetilde H$, gives a diffeomorphism $\varphi$ of $W$ with $\varphi^*\omega_{\widetilde H}=\omega$.
 
 \smallskip
-\noindent\emph{The ball in the radial metric.} The deformation has reduced the problem to an explicit radial form. On $B_{r_1}$ the new potential, up to the additive constant $-M$, is $\Psi(|z|^2)$, where
+\noindent\emph{The ball.} On $B_{r_1}$ we have $\omega_{\widetilde H}=\ddc\bigl(|z|^2+\mu\log(|z|^2+\delta)\bigr)$, since the constant $M$ does not affect $\ddc$. By \cref{lem:radial-model} and \eqref{eq:ball-delta-choice}, the map $\mathcal{R}$ is a diffeomorphism from $B_{r_1}$ onto $B^{2n}(\pi Q)$ with $Q>a$ and $\mathcal{R}^*\omega_0=\omega_{\widetilde H}$ on $B_{r_1}$. Therefore
 \[
- \Psi(t)=t+\mu\log(t+\delta).
+ E=\varphi^{-1}\circ\mathcal{R}^{-1}\big|_{B^{2n}(\pi a)}:
+ B^{2n}(\pi a)\longrightarrow W
 \]
-Define the radial map
-\[
- R(z)=\sqrt{\Psi'(|z|^2)}\,z
-     =\sqrt{1+\frac\mu{|z|^2+\delta}}\,z.
-\]
-This is the radial case of the symplectic-coordinate construction in \cite[proof of Theorem~1.1, Equation~(23)]{LoiZuddas2008}. In the pullback of $\lambda_0$ from \eqref{eq:ball-normalization}, the terms differentiating the radial factor cancel.  Hence
-\[
- R^*\lambda_0=\Psi'(|z|^2)\lambda_0=\dc\Psi(|z|^2),
- \qquad R^*\omega_0=\widetilde\omega\big|_{B_{r_1}}.
-\]
-The squared radial coordinate is strictly increasing, because
-\[
- \frac{d}{dt}\bigl(t\Psi'(t)\bigr)
- =\frac{d}{dt}\left(t+\frac{\mu t}{t+\delta}\right)
- =1+\frac{\mu\delta}{(t+\delta)^2}>0.
-\]
-At zero the map is smooth and has derivative $DR(0)=\sqrt{1+\mu/\delta}\,I$, so its inverse is smooth there as well.  Thus $R$ is a diffeomorphism from $B_{r_1}$ onto the standard ball $B^{2n}(\pi Q_\delta)$, where
-\[
- Q_\delta=r_1^2+\frac{\mu r_1^2}{r_1^2+\delta}>a
-\]
-by \eqref{eq:ball-delta-choice}.  If $\iota:B_{r_1}\hookrightarrow V$ denotes inclusion, the map
-\[
- \varphi_1^{-1}\circ\iota\circ
-       R^{-1}\big|_{B^{2n}(\pi a)}:
- B^{2n}(\pi a)\longrightarrow V
-\]
-is a smooth embedding, and its pullback of $\omega$ is $\omega_0$ by \eqref{eq:ball-moser} and the radial pullback identity. Since $a$ was arbitrary in $(0,k)$, the theorem follows.
+is a smooth embedding with $E^*\omega=(\mathcal{R}^{-1})^*\omega_{\widetilde H}=\omega_0$. Since $a\in(0,k)$ was arbitrary, the theorem follows.
 \end{proof}
