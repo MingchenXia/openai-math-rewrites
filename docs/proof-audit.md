@@ -1,12 +1,14 @@
 # Proof review
 
-The audit compares the revised manuscripts with the second edition and with the pinned OpenAI Math sources. Each entry records which arguments were traced, what changed, and any dependencies that remain.
+The audit compares the revised manuscripts with the second edition and with the pinned OpenAI Math sources. Each entry records which arguments were traced, what changed, and any dependencies that remain. A later readability revision restructured every manuscript and simplified several proofs without changing any result; the final paragraph of each entry describes it.
 
 ## 038 Fujita
 
 All four argument files read. Reconstructed the lattice equality and exceptional-restriction case, normalized minimizer compactness on a fixed SNC resolution, threshold specialization, tangent variation and slice-growth inequalities with the order m → ∞ followed by l → ∞, rational polytope support, ideal-order minimum and strictness, and the two adjoint lifts.
 
 Gave the threshold-ideal localization proof using the truncated monomial basis in the completed local ring, and verified explicitly why the adapted basis preserves the minimum. Uses log-resolution, threshold semicontinuity, and Kawamata–Viehweg as external results.
+
+Readability revision. The two Kawamata–Viehweg liftings and the descent lemma are merged into one lifting lemma, and both applications were rechecked. The equality case of the ordinary-order gap uses the explicit exponents g(1 + n e_ℓ), so that on each chart of the exceptional divisor one generator is a monomial with all exponents g and threshold 1/g. The tangential perturbation gives the fibre parameters weight zero: it is a monomial valuation along a component of {x = y = 0} lying over y, and the first-variation formula becomes exact. Monomial valuations and strata are defined once, and the parameter-order table is removed. Results and external citations are unchanged.
 
 ## 039 Nagata
 
@@ -54,6 +56,8 @@ Read the preparation, localization, window induction, quotient, group and compac
 
 Made uniform seed membership at a moving center explicit before the matrix square root in the recentering ratio. The compact special abelianity and log abundance theorems are independent research inputs; their proofs are not part of this paper. Several cited analytic preparations remain a dependency audit rather than a reproof.
 
+Readability revision. The introduction states Theorem A, a new Corollary B (Remmert reduction, Stein and quasi-projective criteria) and a five-step proof sketch, and names the external inputs once. The window, localization, incidence and cutoff proofs are split into stated steps. The duplicated tower lemma is removed; its unused Kobayashi-completeness claim is kept as a remark. The Remmert-reduction statement no longer depends on the chosen decomposition, because the fibres of the projection are exactly the maximal compact connected analytic subsets. Corrected the introduction, which attributed the finite-étale abelian-cover statement to the classification alone; it also needs Claudon–Höring–Kollár and log abundance. Compact special abelianity remains a cited research input.
+
 ## 087 general Mahler
 
 Reconstructed the projection normalization, Gaussian covariance and entropy bounds, the spectral threshold identity, the weighted commutator estimates and the strictness argument. Traced the quantitative inputs to the analytic interpolation, tail bounds, and width cases in the two scalar sections. Checked the distinction between a positive-length segment and a coincident endpoint in the equality argument.
@@ -97,6 +101,7 @@ Readability revision. The introduction states the theorem first, explains why on
 ## Reproducible checks
 
 - All twelve LaTeX projects were built with pdfLaTeX and Biber, with resolved references and citations and zero errors from the house TeX checker.
+- After the readability revision, all twelve projects were rebuilt from a clean directory with TeX Live 2023 and Biber 2.19, with no errors, no undefined or multiply defined references, and no overfull boxes. The style file is unchanged, no bibliography entries were removed, and the committed PDFs match fresh builds. The family 039 interpolation checks were rerun and pass.
 - The ten general Mahler programs were run in a fresh directory with Python assertions enabled and SymPy 1.14.0. The archive contains the programs, their input hashes, and instructions.
 - The interpolation implementation was checked on 132 finite-field jet examples and 90 horizontal-row examples. These are spot checks of the interpolation formulas.
 - Where upstream Lean entries were available, the review compared the theorem statements and solution entry points. This review did not execute the upstream Lean checks.

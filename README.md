@@ -4,12 +4,12 @@ An independent rewrite of twelve manuscripts from families 038, 039, 058, 087, 0
 
 | Family | Manuscript | Files |
 | --- | --- | --- |
-| 038 | Fujita’s freeness conjecture | [PDF (19 pp.)](papers/038/fujita-freeness/038-Fujita-freeness.pdf) · [LaTeX](papers/038/fujita-freeness/main.tex) |
+| 038 | Fujita’s freeness conjecture | [PDF (17 pp.)](papers/038/fujita-freeness/038-Fujita-freeness.pdf) · [LaTeX](papers/038/fujita-freeness/main.tex) |
 | 039 | Nagata’s conjecture for plane curves | [PDF (15 pp.)](papers/039/nagata-plane-curves/039-Nagata-plane-curves.pdf) · [LaTeX](papers/039/nagata-plane-curves/main.tex) |
 | 039 | Maximal Seshadri constants on arbitrary polarized surfaces | [PDF (12 pp.)](papers/039/seshadri-surfaces/039-Seshadri-surfaces.pdf) · [LaTeX](papers/039/seshadri-surfaces/main.tex) |
 | 039 | Maximal multipoint Seshadri constants in higher dimensions | [PDF (13 pp.)](papers/039/seshadri-higher-dimensions/039-Seshadri-higher-dimensions.pdf) · [LaTeX](papers/039/seshadri-higher-dimensions/main.tex) |
 | 039 | Maximal multipoint Seshadri constants in positive characteristic | [PDF (12 pp.)](papers/039/seshadri-positive-characteristic/039-Seshadri-positive-characteristic.pdf) · [LaTeX](papers/039/seshadri-positive-characteristic/main.tex) |
-| 058 | Semialgebraic universal covers of normal projective varieties | [PDF (52 pp.)](papers/058/semialgebraic-universal-covers/058-Semialgebraic-universal-covers.pdf) · [LaTeX](papers/058/semialgebraic-universal-covers/main.tex) |
+| 058 | Semialgebraic universal covers of normal projective varieties | [PDF (49 pp.)](papers/058/semialgebraic-universal-covers/058-Semialgebraic-universal-covers.pdf) · [LaTeX](papers/058/semialgebraic-universal-covers/main.tex) |
 | 058 | Symmetry of semialgebraic bounded domains with compact quotient | [PDF (14 pp.)](papers/058/symmetry-bounded-domains/058-Symmetry-bounded-domains.pdf) · [LaTeX](papers/058/symmetry-bounded-domains/main.tex) |
 | 087 | The symmetric Mahler conjecture and its equality cases | [PDF (16 pp.)](papers/087/symmetric-mahler/087-Symmetric-Mahler.pdf) · [LaTeX](papers/087/symmetric-mahler/main.tex) |
 | 087 | The Mahler conjecture for general convex bodies | [PDF (59 pp.)](papers/087/general-mahler/087-General-Mahler.pdf) · [LaTeX](papers/087/general-mahler/main.tex) |
@@ -19,7 +19,7 @@ An independent rewrite of twelve manuscripts from families 038, 039, 058, 087, 0
 
 ## Build a manuscript
 
-The projects are self-contained LaTeX directories. Use TeX Live with `latexmk`, pdfLaTeX, and Biber. The reviewed edition was built with TeX Live 2026 and Biber 2.22. This command builds the Fujita manuscript from the repository root.
+The projects are self-contained LaTeX directories. Use TeX Live with `latexmk`, pdfLaTeX, and Biber. The current PDFs were built with TeX Live 2023 and Biber 2.19; the earlier reviewed edition used TeX Live 2026 and Biber 2.22. This command builds the Fujita manuscript from the repository root.
 
 ```sh
 cd papers/038/fujita-freeness
