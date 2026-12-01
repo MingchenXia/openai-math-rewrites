@@ -2,8 +2,11 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
 
 \usepackage{cgeometry}
+\newtheorem{maincorollary}[maintheorem]{Corollary}
 \crefname{maintheorem}{Theorem}{Theorems}
 \Crefname{maintheorem}{Theorem}{Theorems}
+\crefname{maincorollary}{Corollary}{Corollaries}
+\Crefname{maincorollary}{Corollary}{Corollaries}
 
 \addbibresource{ComplexGeometry.bib}
 \defbibheading{bibliography}[\refname]{\section*{#1}}
@@ -37,12 +40,13 @@ We prove that every origin-symmetric convex body in $\mathbb{R}^n$ has volume pr
 
 \input{sections/introduction}
 \input{sections/convex-preliminaries}
-\input{sections/lens}
 \input{sections/holomorphic-mass}
 \input{sections/feasibility}
+\input{sections/lens}
 \input{sections/simplex}
 \input{sections/zero-deficit}
 \input{sections/median}
+\input{sections/functional}
 
 \printbibliography
 

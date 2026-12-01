@@ -2,145 +2,114 @@
 \section{Mass at an isolated holomorphic zero}
 \label{sec:holomorphic-mass}
 
-The next estimate turns the order of a holomorphic zero into an integral bound for its Jacobian minors. Its application will use high powers of the inverse planar map. In complex dimension $d$, the mass bound grows as the $d$th power of their exponent, matching the radial rescaling that will produce boundary feasibility probabilities in \cref{sec:feasibility}. The estimate is a special case of the sublevel-mass and comparison formulas for generalized Lelong numbers; see Demailly~\cite[Sections~3 and~5]{Demailly1993}. We give a direct Stokes proof in the normalization used here.
+This section proves the analytic estimate behind the inequality: a holomorphic map whose zero at the origin is isolated and of order $k$ carries Monge--Amp\`ere mass at least $(\pi k)^d$ on its sublevel set $\{|f|<1\}$ (\cref{lem:holomorphic-mass}). This is a special case of the comparison theorem for generalized Lelong numbers; see Demailly~\cite[Sections~3 and~5]{Demailly1993}. We give a direct Stokes proof in the normalization used here. In \cref{sec:feasibility} the estimate is applied to high powers of an inverse Riemann map, and the growth $k^d$ is exactly what survives a radial rescaling.
 
-On $\mathbb{C}^d$, write $z_j=x_j+iy_j$ and use the complex orientation
-\[
-dV=dx_1\wedge dy_1\wedge\cdots\wedge dx_d\wedge dy_d.
-\]
-For a smooth real function $v$, our convention is
+\paragraph{Conventions.}
+On $\mathbb{C}^d$ write $z_j=x_j+\ii y_j$, use the complex orientation $\rd V=\rd x_1\wedge\rd y_1\wedge\cdots\wedge\rd x_d\wedge\rd y_d$, and put
 \begin{equation}\label{eq:mass-dc-convention}
-d^c=\frac{i}{4}(\bar\partial-\partial),
-\qquad dd^c=\frac{i}{2}\partial\bar\partial.
+\dc=\frac{\ii}{4}(\bar\partial-\partial),
+\qquad \ddc=\rd\dc=\frac{\ii}{2}\partial\bar\partial.
 \end{equation}
-Thus $d^cv(\xi)=-\tfrac14dv(i\xi)$ for a real tangent vector $\xi$, and
+Thus $\dc v(\xi)=-\tfrac14\rd v(\ii\xi)$ for a smooth real function $v$ and a real tangent vector $\xi$. Expanding the exterior product, or diagonalizing the complex Hessian by a unitary change of coordinates, gives
 \begin{equation}\label{eq:mass-volume-normalization}
-dd^c|z|^2=\sum_{j=1}^d dx_j\wedge dy_j,
+\ddc|z|^2=\sum_{j=1}^d \rd x_j\wedge \rd y_j,
 \qquad
-(dd^cv)^d=d!\det(v_{\bar z_i z_j})\,\rd V.
+(\ddc v)^d=d!\det\Bigl(\frac{\partial^2v}{\partial z_i\partial\bar z_j}\Bigr)\,\rd V.
 \end{equation}
-The second identity follows by expanding the exterior product, or by a unitary diagonalization of the Hermitian Hessian.
+Let $\mathbb{S}=\{z\in\mathbb{C}^d:|z|=1\}$, oriented as the boundary of the unit ball.
 
-\Needspace{8\baselineskip}
+\begin{lemma}[Homogeneous flux]\label{lem:homogeneous-flux}
+Let $H:\mathbb{C}^d\to\mathbb{C}^N$ be a polynomial map whose components are homogeneous of degree $k\ge1$, with $H(z)\ne0$ for $z\ne0$. Then $\alpha=\dc\log|H|^2\big|_{\mathbb{S}}$ satisfies
+\[
+ \int_{\mathbb{S}}\alpha\wedge(\rd\alpha)^{d-1}=(\pi k)^d.
+\]
+\end{lemma}
+
+\begin{proof}
+The idea is to deform $\log|H|^2$ into $k\log|z|^2$, for which the flux is computed by Stokes' theorem, and to show that the flux does not change along the deformation. Put $\varphi=\log|H|^2-k\log|z|^2$. Homogeneity gives $|H(r\zeta z)|^2=r^{2k}|H(z)|^2$ for $r>0$ and $|\zeta|=1$, so $\varphi$ is invariant under all maps $z\mapsto r\zeta z$. On $\mathbb{S}$ put
+\[
+\alpha_0=\dc\log|z|^2\big|_{\mathbb{S}},
+\qquad
+\beta=\dc\varphi\big|_{\mathbb{S}},
+\qquad
+\alpha_t=k\alpha_0+t\beta\quad(0\leq t\leq1),
+\]
+so that $\alpha_1=\alpha$. The vector field $V(z)=\ii z$ is tangent to $\mathbb{S}$, vanishes nowhere, and generates the rotations $z\mapsto\ee^{\ii s}z$. By \eqref{eq:mass-dc-convention}, $\dc v(V)=\frac14\rd v(z)$ is a quarter of the radial derivative of $v$; hence $\alpha_0(V)=1/2$, and $\beta(V)=0$ because $\varphi$ is constant along rays. The rotations are unitary and preserve $\log|z|^2$ and $\varphi$, so every $\alpha_t$ is invariant under the flow of $V$, and $\alpha_t(V)=k/2$ is constant. Cartan's formula therefore gives
+\[
+\iota_V\rd\alpha_t
+ =\mathcal{L}_V\alpha_t-\rd\bigl(\alpha_t(V)\bigr)=0,
+\]
+where $\iota_V$ denotes contraction and $\mathcal{L}_V$ the Lie derivative. Consequently the top-degree form $\beta\wedge(\rd\alpha_t)^{d-1}$ on the $(2d-1)$-dimensional sphere has zero contraction with the nonvanishing field $V$, and so it vanishes. Differentiating in $t$ and integrating by parts on the closed manifold $\mathbb{S}$,
+\[
+\frac{\rd}{\rd t}\int_{\mathbb{S}}\alpha_t\wedge(\rd\alpha_t)^{d-1}
+ =d\,\int_{\mathbb{S}}\beta\wedge(\rd\alpha_t)^{d-1}=0.
+\]
+Finally, on $\mathbb{S}$ the forms $\alpha_0$ and $\rd\alpha_0$ are the restrictions of $\dc|z|^2$ and $\ddc|z|^2$. Stokes' theorem and \eqref{eq:mass-volume-normalization} give
+\[
+\int_{\mathbb{S}}\alpha\wedge(\rd\alpha)^{d-1}
+ =k^d\int_{\{|z|<1\}}(\ddc|z|^2)^d
+ =k^d d!\,\operatorname{vol}_{2d}(\{|z|<1\})
+ =(\pi k)^d.
+\qedhere
+\]
+\end{proof}
+
 \begin{lemma}\label{lem:holomorphic-mass}
-Let $d\geq1$, $N\geq d$, and let $\mathcal{U}\subset\mathbb{C}^d$ be open and contain $0$. Suppose that $f=(f_1,\ldots,f_N):\mathcal{U}\to\mathbb{C}^N$ is holomorphic and has the following properties:
+Let $d\geq1$, $N\geq d$, and let $\mathcal{U}\subset\mathbb{C}^d$ be an open neighborhood of $0$. Suppose that $f=(f_1,\ldots,f_N):\mathcal{U}\to\mathbb{C}^N$ is holomorphic and
 \begin{enumerate}
 \item $f^{-1}(0)=\{0\}$;
-\item for an integer $k\geq1$,
-\[
-f(z)=H(z)+O(|z|^{k+1})\quad\text{near }0,
-\]
-where each component of $H$ is a homogeneous polynomial of degree $k$ and $H(z)\ne0$ whenever $z\ne0$;
+\item $f(z)=H(z)+O(|z|^{k+1})$ near $0$ for some $k\ge1$, where $H$ is as in \cref{lem:homogeneous-flux};
 \item for every $0<s<1$, the set
-$\{z\in\mathcal{U}:|f(z)|^2\leq s\}$ is compact in $\mathcal{U}$.
+$\{z\in\mathcal{U}:|f(z)|^2\leq s\}$ is compact.
 \end{enumerate}
-Then, with $\tau=|f|^2$,
+Then, with $\tau=|f|^2$ and Euclidean norms,
 \begin{equation}\label{eq:holomorphic-minor-mass}
 \int_{\{\tau<1\}}
  \sum_{\substack{I\subset\{1,\ldots,N\}\\|I|=d}}
  \left|\det\left(\frac{\partial f_i}{\partial z_j}\right)_{
                        i\in I,\ 1\leq j\leq d}\right|^2\,\rd V
-\geq \frac{(\pi k)^d}{d!}.
+\geq \frac{(\pi k)^d}{d!},
 \end{equation}
-All norms are Euclidean. Rows in each determinant are in increasing index order.
+where the rows of each determinant are taken in increasing index order.
 \end{lemma}
 
 \begin{proof}
-We first bound the integral of $(dd^c\tau)^d$. The conversion to Jacobian minors will then follow from Cauchy--Binet. Both $\tau$ and $\log\tau$ away from $0$ have positive semidefinite complex Hessians. Indeed, if $Z$ is the complex derivative matrix of $f$, the Hessian of $\tau$ is $Z^*Z$. For a complex direction $\xi$, the Hessian of $\log\tau$ evaluates to
+\emph{Reduction to Monge--Amp\`ere mass.} Let $Z$ be the $N\times d$ complex Jacobian matrix of $f$. The complex Hessian of $\tau$ is $Z^*Z$, up to transposition. Hence, by \eqref{eq:mass-volume-normalization} and the Cauchy--Binet formula,
 \[
-\frac{|f|^2|df(\xi)|^2
-       -|\langle df(\xi),f\rangle|^2}{|f|^4}\geq0
+(\ddc\tau)^d
+ =d!\det(Z^*Z)\,\rd V=d!\sum_{|I|=d}|\det Z_I|^2\,\rd V,
 \]
-by Cauchy--Schwarz. Their top exterior powers are therefore nonnegative.
+and \eqref{eq:holomorphic-minor-mass} is equivalent to $\int_{\{\tau<1\}}(\ddc\tau)^d\ge(\pi k)^d$. On $\mathcal{U}\setminus\{0\}$, the function $\log\tau$ is plurisubharmonic as well: in a complex direction $\xi$ its complex Hessian is
+\[
+\frac{|f|^2|Z\xi|^2-|\langle Z\xi,f\rangle|^2}{|f|^4}\geq0
+\]
+by Cauchy--Schwarz. In particular $(\ddc\log\tau)^d\ge0$.
 
-\paragraph{Comparison with a small sphere.}
-Fix a regular value $s\in(0,1)$ of $\tau$ and set $E_s=\{z\in\mathcal{U}:\tau(z)<s\}$. By compactness of the sublevel and the regular-value theorem, $\overline{E_s}$ is a compact smooth manifold with boundary $\{\tau=s\}$. Stokes' theorem gives
+\emph{Comparison with a small sphere.}
+Fix a regular value $s\in(0,1)$ of $\tau$ and set $E_s=\{\tau<s\}$. By hypothesis~(3), $\overline{E_s}$ is a compact manifold with smooth boundary $\{\tau=s\}$. Put $\gamma=\dc\log\tau=\tau^{-1}\dc\tau$ on $\mathcal{U}\setminus\{0\}$. Since
 \[
-\int_{E_s}(dd^c\tau)^d
- =\int_{\partial E_s}d^c\tau\wedge(dd^c\tau)^{d-1}.
+\rd\gamma=\tau^{-1}\ddc\tau-\tau^{-2}\rd\tau\wedge\dc\tau
 \]
-Put $\gamma=d^c\log\tau$ on $\mathcal{U}\setminus\{0\}$. The identities
+and $\rd\tau$ restricts to zero on $\partial E_s$, Stokes' theorem gives
 \[
-d^c\log\tau=\tau^{-1}d^c\tau,
-\qquad
-dd^c\log\tau=\tau^{-1}dd^c\tau
-                 -\tau^{-2}d\tau\wedge d^c\tau
+s^{-d}\int_{E_s}(\ddc\tau)^d
+ =s^{-d}\int_{\partial E_s}\dc\tau\wedge(\ddc\tau)^{d-1}
+ =\int_{\partial E_s}\gamma\wedge(\rd\gamma)^{d-1}.
 \]
-and the vanishing of the pullback of $d\tau$ to $\partial E_s$ imply
-\begin{equation}\label{eq:mass-level-flux}
-s^{-d}\int_{E_s}(dd^c\tau)^d
- =\int_{\partial E_s}\gamma\wedge(d\gamma)^{d-1}.
-\end{equation}
-
-For sufficiently small $\varepsilon>0$, the closed Euclidean ball $\overline{B_\varepsilon}$ is contained in $E_s$. Orient $S_\varepsilon=\partial B_\varepsilon$ outward from this ball. Applying Stokes on $E_s\setminus\overline{B_\varepsilon}$ gives
+For small $\varepsilon>0$ the closed ball $\overline{B_\varepsilon}$ lies in $E_s$. Stokes' theorem on $E_s\setminus\overline{B_\varepsilon}$ and the positivity of $(\rd\gamma)^d=(\ddc\log\tau)^d$ give
 \begin{equation}\label{eq:mass-punctured-flux}
-s^{-d}\int_{E_s}(dd^c\tau)^d
- -\int_{S_\varepsilon}\gamma\wedge(d\gamma)^{d-1}
- =\int_{E_s\setminus\overline{B_\varepsilon}}
-                     (dd^c\log\tau)^d\geq0.
+s^{-d}\int_{E_s}(\ddc\tau)^d
+ \ge\int_{\partial B_\varepsilon}\gamma\wedge(\rd\gamma)^{d-1},
 \end{equation}
-Thus it remains to determine the flux through a shrinking sphere.
+with $\partial B_\varepsilon$ oriented as the boundary of $B_\varepsilon$.
 
-\paragraph{The homogeneous flux.}
-Let $T(z)=|H(z)|^2$ and $S=\{z:|z|=1\}$. The holomorphic Taylor expansion implies
+\emph{The limiting flux.}
+Pull back by the dilation $z\mapsto\varepsilon z$, which maps $\mathbb{S}$ onto $\partial B_\varepsilon$ and commutes with $\dc$. With $\tau_\varepsilon(z)=\varepsilon^{-2k}\tau(\varepsilon z)$, the additive constant $-2k\log\varepsilon$ is killed by $\dc$, and the right side of \eqref{eq:mass-punctured-flux} becomes
 \[
-\varepsilon^{-2k}\tau(\varepsilon z)\longrightarrow T(z)
-\quad\text{in }C^2\text{ on a fixed closed annulus containing }S.
+\int_{\mathbb{S}}\dc\log\tau_\varepsilon\wedge(\ddc\log\tau_\varepsilon)^{d-1}.
 \]
-For example, termwise differentiation of the convergent Taylor series gives this convergence for the rescaled map and then for its squared norm. Since $T$ is strictly positive on that annulus, the logarithms converge in $C^2$ as well. Pulling back to $S$ by dilation, the additive constant $2k\log\varepsilon$ disappears under $d^c$. Consequently
-\begin{equation}\label{eq:mass-homogeneous-limit}
-\lim_{\varepsilon\downarrow0}
- \int_{S_\varepsilon}\gamma\wedge(d\gamma)^{d-1}
- =\int_S\alpha\wedge(d\alpha)^{d-1},
-\qquad \alpha=d^c\log T\big|_S.
-\end{equation}
+Since $f-H$ vanishes to order $k+1$, the maps $\varepsilon^{-k}f(\varepsilon z)$ converge to $H$ uniformly on $\{|z|\le2\}$, and by the Cauchy estimates in $C^2$ on the annulus $\{\frac12\le|z|\le\frac32\}$. As $|H|^2$ is positive there, $\log\tau_\varepsilon\to\log|H|^2$ in $C^2$ on the annulus. By \cref{lem:homogeneous-flux}, the right side of \eqref{eq:mass-punctured-flux} therefore tends to $(\pi k)^d$ as $\varepsilon\downarrow0$.
 
-We compare this flux with that of the radial function $|z|^{2k}$. Homogeneity gives
-\[
-T(rz)=r^{2k}T(z)\quad(r>0),\qquad T(\ee^{\ii\theta}z)=T(z).
-\]
-Thus $\log T-k\log|z|^2$ is unchanged by dilation and by common phase rotation. These invariances will make its contribution to the flux vanish. On $S$, put
-\[
-\alpha_0=d^c\log|z|^2\big|_S,
-\qquad
-\beta=d^c\bigl(\log T-k\log|z|^2\bigr)\big|_S,
-\qquad
-\alpha_t=k\alpha_0+t\beta\quad(0\leq t\leq1).
-\]
-Thus $\alpha_1=\alpha$. For the nowhere-zero tangent vector field $V(z)=iz$ on $S$, the dilation identity and \eqref{eq:mass-dc-convention} give $\beta(V)=0$ and $\alpha_0(V)=1/2$. The phase-rotation identity makes every $\alpha_t$ invariant under the flow of $V$. Cartan's identity therefore gives
-\[
-\iota_Vd\alpha_t
- =\mathcal{L}_V\alpha_t-d\bigl(\alpha_t(V)\bigr)=0,
-\]
-where $\iota_V$ denotes contraction and $\mathcal{L}_V$ the Lie derivative. It follows that the top-degree form $\beta\wedge(d\alpha_t)^{d-1}$ on the $(2d-1)$-dimensional sphere vanishes: its contraction with the nonzero vector $V$ is zero. Differentiation and integration by parts on the closed sphere now yield
-\[
-\frac{d}{dt}\int_S\alpha_t\wedge(d\alpha_t)^{d-1}
- =d\int_S\beta\wedge(d\alpha_t)^{d-1}=0.
-\]
-For $d=1$ this is simply the derivative of $\int_S\alpha_t$; the same argument applies.
-
-On the unit sphere, $\alpha_0$ and $d\alpha_0$ are the restrictions of $d^c|z|^2$ and $dd^c|z|^2$, respectively. Hence a final use of Stokes and \eqref{eq:mass-volume-normalization} gives
-\begin{align*}
-\int_S\alpha\wedge(d\alpha)^{d-1}
- &=k^d\int_S\alpha_0\wedge(d\alpha_0)^{d-1}\\
- &=k^d\int_{\{|z|<1\}}(dd^c|z|^2)^d\\
- &=k^d d!\,\operatorname{vol}_{2d}(\{|z|<1\})
-  =(\pi k)^d.
-\end{align*}
-
-\paragraph{The minor bound.}
-\eqref{eq:mass-punctured-flux} and \eqref{eq:mass-homogeneous-limit} imply
-\[
-\int_{E_s}(dd^c\tau)^d\geq s^d(\pi k)^d
-\]
-for every regular $s\in(0,1)$. Sard's theorem supplies an increasing sequence of such values tending to $1$. Since the integrand is nonnegative, monotone convergence gives
-\[
-\int_{\{\tau<1\}}(dd^c\tau)^d\geq(\pi k)^d.
-\]
-Finally, the complex Hessian $Z^*Z$ and Cauchy--Binet give the identity
-\[
-(dd^c\tau)^d
- =d!\sum_{|I|=d}|\det Z_I|^2\,\rd V.
-\]
-Division by $d!$ proves \eqref{eq:holomorphic-minor-mass}.
+\emph{Conclusion.}
+We have shown $\int_{E_s}(\ddc\tau)^d\geq s^d(\pi k)^d$ for every regular value $s\in(0,1)$. By Sard's theorem there are regular values increasing to $1$, and monotone convergence gives $\int_{\{\tau<1\}}(\ddc\tau)^d\geq(\pi k)^d$.
 \end{proof}

@@ -1,153 +1,107 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
-\section{Equality and a common feasibility witness}
+\section{Equality: a common feasibility witness}
 \label{sec:zero-deficit}
 
-The integral in \eqref{eq:simplex-integral} measures how much of the polar body is covered by feasible simplices. For a body attaining the sharp volume product, we shall make the uncovered volume tend to zero after adjoining one segment. Compactness then gives a feasible witness at every interior point and in every direction. The resulting representation will be the input to the equality classification.
+For an extremal body, the missing volume in \eqref{eq:simplex-deficit} can be made arbitrarily small. We show that this forces a feasible witness at every interior point and in every direction, and we record the consequence as a minimal-cost representation (\cref{prop:optimal-representation}). This is the input to the classification in \cref{sec:median}.
 
-Throughout this section $K=-K\subset\mathbb{R}^n$ is a convex body, $n\ge1$, satisfying
-\[
- |K|\,|K^\circ|=\frac{4^n}{n!}.
-\]
-Set $Q=K^\circ$, $d=n+1$, and
+\paragraph{Standing assumptions.}
+In this section and the next, $K\subset\mathbb{R}^n$, $n\ge1$, is an origin-symmetric convex body with $P(K)=4^n/n!$. Put $Q=K^\circ$, $d=n+1$, and
 \begin{equation}\label{eq:segment-lift}
  B=K\oplus_1[-1,1]
    =\{(x,s):p_K(x)+|s|\le1\},
- \qquad C=B^\circ=Q\times[-1,1].
+ \qquad C=B^\circ=Q\times[-1,1],
 \end{equation}
-The polar $C$ has the two horizontal faces $Q\times\{1\}$ and $Q\times\{-1\}$. The representations constructed below will use vectors from these faces. In this lifted space, $X$ and $Y$ belong to $\mathbb{R}^d$, while elements of $C$ act on them by the Euclidean pairing. Recall that the lens width $\lambda:[-1,1]\to[0,\infty)$ is continuous, even and concave, with $\lambda(0)>0$ and $\lambda(t)\le\lambda(0)$.
+where the description of $B$ is \eqref{eq:sum-gauges} and that of $C$ is \eqref{eq:sum-polars}. By \eqref{eq:sum-products},
+\begin{equation}\label{eq:lift-equality}
+ |B|\,|C|=\frac{P(K)\,P([-1,1])}{n+1}=\frac{4^d}{d!},
+\end{equation}
+so the lifted body is again extremal. As in \cref{sec:simplex}, vectors $c\in C$ act on $X\in\mathbb{R}^d$ as rows, $cX=\langle c,X\rangle$.
 
 \begin{proposition}
 \label{prop:optimal-representation}
-Let $K\subset\mathbb{R}^n$, $n\ge1$, be an origin-symmetric convex body with $P(K)=4^n/n!$. Put $Q=K^\circ$, $d=n+1$, and define the lifted bodies $B,C$ by \eqref{eq:segment-lift}. For every $X\in\operatorname{int}B$ and every nonzero $\xi=(q,a)\in\mathbb{R}^n\times\mathbb{R}$, put
-\[
- T=p_C(\xi)=\max\{p_Q(q),|a|\}.
-\]
-There are $1\le r\le d$ vectors $c_i=(b_i,\sigma_i)$ with $b_i\in Q$ and $\sigma_i\in\{-1,1\}$, nonnegative numbers $\alpha_i$, and a vector $Y\in\mathbb{R}^d$, such that
+For every $X\in\operatorname{int}B$ and every nonzero $\xi\in\mathbb{R}^d$, there are vectors $c_1,\ldots,c_r\in Q\times\{-1,1\}$ with $1\le r\le d$, weights $\alpha_i\ge0$, and a vector $Y\in\mathbb{R}^d$ such that
 \begin{equation}\label{eq:optimal-representation}
  \xi=\sum_{i=1}^r\alpha_i c_i,
- \qquad \sum_{i=1}^r\alpha_i=T,
+ \qquad \sum_{i=1}^r\alpha_i=p_C(\xi),
 \end{equation}
 and
 \begin{equation}\label{eq:common-witness}
- |h\cdot Y|\le\lambda(h\cdot X)\quad(h\in C),
+ |hY|\le\lambda(hX)\quad(h\in C),
  \qquad
- c_i\cdot Y=\lambda(c_i\cdot X)\quad(1\le i\le r).
+ c_iY=\lambda(c_iX)\quad(1\le i\le r).
 \end{equation}
-In particular, for every finite representation $\xi=\sum_{j=1}^s\beta_jh_j$ with $\beta_j\ge0$ and $h_j\in C$,
+Consequently, for every finite representation $\xi=\sum_{j=1}^s\beta_jh_j$ with $\beta_j\ge0$ and $h_j\in C$,
 \begin{equation}\label{eq:optimal-cost}
- \sum_{i=1}^r\alpha_i\lambda(c_i\cdot X)
- \le \sum_{j=1}^s\beta_j\lambda(h_j\cdot X).
+ \sum_{i=1}^r\alpha_i\lambda(c_iX)
+ \le \sum_{j=1}^s\beta_j\lambda(h_jX).
 \end{equation}
-The choices may depend on $X$ and $\xi$; the same choice satisfies \eqref{eq:optimal-cost} for all the competing representations.
 \end{proposition}
 
-The last coordinates $\sigma_i$ split the chosen rows into two groups. In \cref{sec:median}, we compare representation costs as $X$ approaches the apex $(0,1)$ of $B$; the endpoint behavior of $\lambda$ makes the two signs contribute differently. We now prove \cref{prop:optimal-representation} in three steps: approximate $C$ by polytopes, locate feasible simplices near each prescribed point and direction, and pass to a common witness to compare costs.
-
-\subsection{Inner polytopes and vanishing missing volume}
-
-The horizontal section of $B$ at height $s\in[-1,1]$ is $(1-|s|)K$. Hence
+In words, at each interior point $X$, every vector $\xi$ has a representation by points of the two facets $Q\times\{\pm1\}$ of $C$ whose $\lambda$-cost at $X$ is minimal among all positive representations by points of $C$, and the witness $Y$ certifies this minimality. The consequence \eqref{eq:optimal-cost} follows at once from \eqref{eq:optimal-representation} and \eqref{eq:common-witness}:
 \[
- |B|=|K|\int_{-1}^1(1-|s|)^n\,\rd s
-     =\frac{2|K|}{n+1},
- \qquad |C|=2|Q|,
+ \sum_i\alpha_i\lambda(c_iX)
+ =\sum_i\alpha_ic_iY
+ =\xi Y
+ =\sum_j\beta_j h_jY
+ \le\sum_j\beta_j\lambda(h_jX).
 \]
-and therefore
-\begin{equation}\label{eq:lift-equality}
- |B|\,|C|=\frac4{n+1}|K|\,|Q|=\frac{4^d}{d!}.
-\end{equation}
+The rest of this section proves \eqref{eq:optimal-representation} and \eqref{eq:common-witness}: we approximate $C$ by polytopes with vanishing missing volume, locate feasible simplices near each prescribed point and direction, and pass to the limit.
 
-Choose full-dimensional symmetric polytopes $Q_j\subset Q$ converging to $Q$ in Hausdorff distance. For example, take the convex hulls of increasingly fine finite symmetric nets in $Q$, including a fixed spanning symmetric set. There are numbers $t_j\in(0,1)$ with $t_j\to1$ such that
-\[
- t_jQ\subseteq Q_j\subseteq Q.
-\]
-Indeed, if $Q$ contains a Euclidean ball of radius $r_0>0$ and the Hausdorff error is $\varepsilon_j$, then on Euclidean unit directions
-\[
- h_{Q_j}\ge h_Q-\varepsilon_j
-          \ge (1-\varepsilon_j/r_0)h_Q.
-\]
-The support-function criterion for containment gives the claim, after discarding finitely many indices and choosing $t_j$ slightly smaller if necessary.
+\subsection{Polytopes with vanishing missing volume}
 
-Put $C_j=Q_j\times[-1,1]$ and $B_j=C_j^\circ$. The inclusions above give
+Fix numbers $t_j\in(1/2,1)$ with $t_j\to1$. By \cref{lem:polytope-approx}(1) there are origin-symmetric polytopes $Q_j$ with $t_jQ\subset Q_j\subset Q$. Put $C_j=Q_j\times[-1,1]$ and $B_j=C_j^\circ$. Then
 \begin{equation}\label{eq:lift-sandwich}
  t_jC\subseteq C_j\subseteq C,
  \qquad
  B\subseteq B_j\subseteq t_j^{-1}B.
 \end{equation}
-In particular, $|B_j|\,|C_j|\to|B|\,|C|$. Use one row from each antipodal vertex pair of $C_j$ to describe $B_j$ as an intersection of strips. These rows span $\mathbb{R}^d$, and no two are proportional: a ray from the interior point $0$ meets the boundary of a convex body in only one point. Every signed row is a vertex of $C_j$, and thus belongs to $Q_j\times\{-1,1\}$.
-
-Let $\Sigma_{j,X}$ be the union of the feasible signed basis simplices for this strip description, as in \eqref{eq:simplex-integral}. In particular, for every $X\in\operatorname{int}B_j$ it is a finite union of closed simplices contained in $C_j$. Its definition is retained also at the exceptional interior points where several constraints are simultaneously tight. The integral estimate and \eqref{eq:lift-equality} imply
+The vertices of $C_j$ lie in $Q_j\times\{-1,1\}$. By \cref{lem:polytope-approx}(2), choosing one vertex from each antipodal pair of vertices of $C_j$ presents $B_j$ as a strip body as in \cref{sec:simplex}, with signed rows exactly the vertices of $C_j$. Let $\Sigma_{j,X}$, for $X\in\operatorname{int}B_j$, be the union \eqref{eq:feasible-simplex-union} of feasible simplices for this presentation. By \eqref{eq:simplex-deficit}, \eqref{eq:lift-sandwich} and \eqref{eq:lift-equality},
 \begin{equation}\label{eq:vanishing-missing-volume}
- \begin{split}
- 0\le D_j
- &:=\int_{B_j}\bigl(|C_j|-|\Sigma_{j,X}|\bigr)\,\rd X\\
- &\le |B_j|\,|C_j|-\frac{4^d}{d!}
+ 0\le \Delta_j
+ :=\int_{B_j}\bigl(|C_j|-|\Sigma_{j,X}|\bigr)\,\rd X
+ \le |B_j|\,|C_j|-\frac{4^d}{d!}
+ \le (t_j^{-d}-1)\frac{4^d}{d!}
  \longrightarrow0.
- \end{split}
 \end{equation}
 
-\subsection{From an integral deficit to each point and direction}
+\subsection{From an integral deficit to each point}
 
-Fix $X\in\operatorname{int}B$ and $e\in\partial C$. We first construct indices $j_k\to\infty$ and points
+\begin{lemma}\label{lem:nearby-feasible}
+Let $X\in\operatorname{int}B$ and $e\in C$. There are indices $j_k\to\infty$ and points
 \begin{equation}\label{eq:nearby-feasible-pairs}
  X_k\in\operatorname{int}B_{j_k},\qquad
  e_k\in\Sigma_{j_k,X_k},\qquad
  (X_k,e_k)\longrightarrow(X,e).
 \end{equation}
-This is a consequence of \eqref{eq:vanishing-missing-volume} on product neighborhoods; it does not require a pointwise limit of the functions $X\mapsto|\Sigma_{j,X}|$.
+\end{lemma}
 
-For each $k$, choose a Euclidean ball $U_k$ of positive volume contained in $\operatorname{int}B\cap B(X,1/k)$. There is also a ball $V_k$ of positive volume with closure contained in $\operatorname{int}C\cap B(e,1/k)$. To see this at the boundary point $e$, first move a small distance from $e$ toward $0$; the resulting point is interior because $0\in\operatorname{int}C$. Take a sufficiently small ball about that point. By \eqref{eq:lift-sandwich}, $U_k\subset\operatorname{int}B_j$ for every $j$, and $V_k\subset C_j$ for all sufficiently large $j$. The second assertion follows also from $\max_{h\in\overline{V_k}}p_C(h)<1$ and $t_j\to1$.
+\begin{proof}
+For each $k$, choose Euclidean balls $U_k$ and $V_k$ of positive radius with $U_k\subset\operatorname{int}B$ and $\overline{V_k}\subset\operatorname{int}C$, all of whose points lie within distance $1/k$ of $X$ and of $e$, respectively; $V_k$ exists because $e$ is a limit of interior points of $C$. By \eqref{eq:lift-sandwich}, $U_k\subset\operatorname{int}B_j$ for every $j$. Since $\overline{V_k}$ is a compact subset of $\operatorname{int}C$, it lies in $tC$ for some $t<1$, and hence $V_k\subset C_j$ for all large $j$. Choose $j_k>j_{k-1}$ with $V_k\subset C_{j_k}$ and $\Delta_{j_k}<|U_k|\,|V_k|$, which is possible by \eqref{eq:vanishing-missing-volume}. If $\Sigma_{j_k,Z}$ missed $V_k$ for every $Z\in U_k$, the integrand of $\Delta_{j_k}$ would be at least $|V_k|$ on $U_k$, and $\Delta_{j_k}\ge|U_k|\,|V_k|$. Hence there are $X_k\in U_k$ and $e_k\in\Sigma_{j_k,X_k}\cap V_k$.
+\end{proof}
 
-Choose $j_k>j_{k-1}$ so large that these inclusions hold and $D_{j_k}<|U_k|\,|V_k|$. If $\Sigma_{j_k,Z}$ missed $V_k$ for every $Z\in U_k$, its missing volume would be at least $|V_k|$ throughout $U_k$, contradicting this inequality. Thus choose $X_k\in U_k$ and $e_k\in\Sigma_{j_k,X_k}\cap V_k$. This proves \eqref{eq:nearby-feasible-pairs}.
+\subsection{Proof of \texorpdfstring{\cref{prop:optimal-representation}}{the proposition}}
 
-Choose one feasible simplex containing $e_k$. Its $d$ signed basis rows, written $c_{1k},\ldots,c_{dk}\in Q_{j_k}\times\{-1,1\}$, give weights $\theta_{ik}\ge0$ satisfying
+Fix $X\in\operatorname{int}B$ and $\xi\ne0$, put $e=\xi/p_C(\xi)\in\partial C$, and take $j_k$, $X_k$, $e_k$ from \cref{lem:nearby-feasible}.
+
+\emph{Feasible simplices near $e$.} Choose a pair $(I,\epsilon)$ feasible at $X_k$ for the strip presentation of $B_{j_k}$ with $e_k\in T_{I,\epsilon}$. Its signed rows $c_{ik}=\epsilon_ib_i$, $i\in I$, are vertices of $C_{j_k}$ and so belong to $Q_{j_k}\times\{-1,1\}$; after numbering them $c_{1k},\ldots,c_{dk}$,
 \begin{equation}\label{eq:approximate-representation}
  e_k=\sum_{i=1}^d\theta_{ik}c_{ik},
- \qquad \sum_{i=1}^d\theta_{ik}\le1.
+ \qquad \theta_{ik}\ge0,\qquad\sum_{i=1}^d\theta_{ik}\le1.
 \end{equation}
-The coefficient left over is the weight of the simplex vertex $0$. Feasibility supplies one vector $Y_k$ such that
-\[
- c_{ik}\cdot Y_k=\lambda(c_{ik}\cdot X_k)\quad(1\le i\le d),
- \qquad
- |v\cdot Y_k|\le\lambda(v\cdot X_k)
- \quad\text{for every vertex $v$ of $C_{j_k}$}.
-\]
-Here a sign on a basis row has been absorbed using the evenness of $\lambda$.
+The vertex $Y_k=Y_{I,\epsilon}(X_k)$ satisfies $c_{ik}Y_k=\lambda(b_iX_k)=\lambda(c_{ik}X_k)$, by evenness of $\lambda$, and $|hY_k|\le\lambda(hX_k)$ for every $h\in C_{j_k}$ by \cref{lem:feasible-vertices}(1). In particular $|hY_k|\le\lambda(0)$ on $C_{j_k}$, so $Y_k\in\lambda(0)B_{j_k}\subset2\lambda(0)B$ by \eqref{eq:lift-sandwich}. The witnesses are therefore bounded, even if the selected bases degenerate.
 
-The last inequality extends to all $h\in C_{j_k}$. Indeed, write $h=\sum_\ell s_\ell v_\ell$ as a convex combination of vertices. The triangle inequality followed by concavity gives
+\emph{Passage to the limit.} All $c_{ik}$ lie in the compact set $Q\times\{-1,1\}$ and all $\theta_{ik}$ in $[0,1]$. Along a subsequence, $Y_k\to Y$, $c_{ik}\to c_i\in Q\times\{-1,1\}$, and $\theta_{ik}\to\theta_i$, so that
 \[
- |h\cdot Y_k|
- \le\sum_\ell s_\ell|v_\ell\cdot Y_k|
- \le\sum_\ell s_\ell\lambda(v_\ell\cdot X_k)
- \le\lambda(h\cdot X_k).
-\]
-Consequently $Y_k\in\lambda(0)B_{j_k}$. The polar sandwich \eqref{eq:lift-sandwich} makes these witnesses uniformly bounded, even if the selected bases approach singularity.
-
-Pass to a subsequence on which $Y_k\to Y$, every $c_{ik}\to c_i$, and every $\theta_{ik}\to\theta_i$. This uses a fixed finite product of compact sets: all rows belong to $Q\times\{-1,1\}$ and all weights belong to $[0,1]$. No independence of the limiting rows is needed. We have
-\[
- c_i\in Q\times\{-1,1\},\qquad
  e=\sum_{i=1}^d\theta_i c_i,\qquad
- \theta_i\ge0,\qquad \sum_i\theta_i\le1,
+ \theta_i\ge0,\qquad \sum_{i=1}^d\theta_i\le1,
 \]
-and continuity of $\lambda$ gives $c_i\cdot Y=\lambda(c_i\cdot X)$ for all $i$. For arbitrary $h\in C$, use $h_k=t_{j_k}h\in C_{j_k}$ in the feasibility inequality and pass to the limit. It follows that
+and continuity of $\lambda$ on $[-1,1]$ gives $c_iY=\lambda(c_iX)$. For $h\in C$ we have $t_{j_k}h\in C_{j_k}$, hence $|t_{j_k}hY_k|\le\lambda(t_{j_k}hX_k)$; in the limit,
 \begin{equation}\label{eq:limiting-feasibility}
- |h\cdot Y|\le\lambda(h\cdot X)\qquad(h\in C).
+ |hY|\le\lambda(hX)\qquad(h\in C).
 \end{equation}
-The subsequence has already been fixed; this argument proves \eqref{eq:limiting-feasibility} for all $h$ with the same $Y$.
-
-Since $e\in\partial C$, its gauge is one. Therefore
+No independence of the limiting rows is needed. Finally, $e\in\partial C$ and $p_C(c_i)\le1$ give
 \[
  1=p_C(e)\le\sum_{i=1}^d\theta_i p_C(c_i)
-   \le\sum_{i=1}^d\theta_i\le1.
+   \le\sum_{i=1}^d\theta_i\le1,
 \]
-Thus $\sum_i\theta_i=1$: none of the limiting mass remains at the simplex vertex $0$.
-
-\subsection{Comparison with every positive representation}
-
-To prove \cref{prop:optimal-representation}, fix its $X$ and nonzero $\xi$, and apply the preceding construction to $e=\xi/T\in\partial C$. Set $\alpha_i=T\theta_i$ and discard any zero weights if desired. This gives at most $d$ rows and proves \eqref{eq:optimal-representation} and \eqref{eq:common-witness}. For any finite competing representation $\xi=\sum_j\beta_jh_j$, $\beta_j\ge0$, $h_j\in C$, the common witness gives
-\[
- \sum_i\alpha_i\lambda(c_i\cdot X)
- =\xi\cdot Y
- =\sum_j\beta_j h_j\cdot Y
- \le\sum_j\beta_j\lambda(h_j\cdot X).
-\]
-This proves \eqref{eq:optimal-cost} and completes the proof of \cref{prop:optimal-representation}. In particular, the conclusion holds for each prescribed $X$ and $\xi$, including directions for which every limiting representation is degenerate.
+so $\sum_i\theta_i=1$: no mass escapes to the vertex $0$ of the simplices. Setting $\alpha_i=p_C(\xi)\theta_i$ and discarding zero weights proves \eqref{eq:optimal-representation} and \eqref{eq:common-witness}, and hence \cref{prop:optimal-representation}.

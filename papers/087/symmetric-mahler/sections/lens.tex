@@ -1,19 +1,20 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
 \section{A conformal lens with a uniform boundary coordinate}\label{sec:lens}
 
-We construct a conformal image of the disk whose boundary has a uniformly distributed imaginary coordinate. This law will turn complex feasibility probabilities into real volumes. The horizontal half-width has further roles: strict curvature will make additional boundary equalities have probability zero, while concavity will extend feasibility from polar vertices to their convex hull. Its endpoint scaling will enter the equality argument near the apex of the lifted body. The map is a rotation of the uniform-distribution example in Gross's conformal Skorokhod embedding~\cite[Section~3.2]{Gross}; we prove all its required properties directly.
+We now choose the planar domain. We need a Riemann map whose boundary value at a uniformly distributed angle has a uniformly distributed imaginary part; this will turn the probabilities $P_I$ into volumes. The map is a rotation of the uniform-distribution example in Gross's conformal Skorokhod embedding~\cite[Section~3.2]{Gross}; we prove the properties we need directly. Besides the boundary law \eqref{eq:lens-boundary-law}, three properties of the half-width $\lambda$ will be used: strict concavity, to exclude additional tight constraints in \cref{sec:simplex}; concavity, to pass from the vertices of a polar body to its convex hull; and the endpoint behavior of \cref{lem:lens-endpoint}, in the equality argument of \cref{sec:median}.
 
 Write $\mathbb{D}=\{z\in\mathbb{C}:|z|<1\}$ and define
 \begin{equation}\label{eq:lens-map}
  F(z)=\frac8{\pi^2}\sum_{j=0}^{\infty}
              \frac{(-1)^jz^{2j+1}}{(2j+1)^2}.
 \end{equation}
-The series converges uniformly on $\overline{\mathbb{D}}$.
+The series converges uniformly on $\overline{\mathbb{D}}$, and $F$ is odd with real coefficients.
 
 \begin{lemma}\label{lem:planar-lens}
-The function $F$ is a biholomorphism from $\mathbb{D}$ onto a bounded convex domain $D$, with inverse $g$, and $F'(0)=8/\pi^2$. There is a continuous even function $\lambda:[-1,1]\to[0,\infty)$, positive on $(-1,1)$ and zero at $\pm1$, such that
+The function $F$ is a biholomorphism from $\mathbb{D}$ onto a bounded convex domain $D$, with inverse $g$, and $F(0)=0$, $F'(0)=8/\pi^2$. There is a continuous even function $\lambda:[-1,1]\to[0,\infty)$, positive on $(-1,1)$ and zero at $\pm1$, such that
 \begin{equation}\label{eq:lens-domain}
- \overline D=\{v+it:|t|\leq1,\ |v|\leq\lambda(t)\}.
+ D=\{v+\ii t:|t|<1,\ |v|<\lambda(t)\},\qquad
+ \overline D=\{v+\ii t:|t|\leq1,\ |v|\leq\lambda(t)\}.
 \end{equation}
 The function $\lambda$ is smooth on $(-1,1)$ and satisfies
 \begin{equation}\label{eq:lens-width-curvature}
@@ -22,54 +23,45 @@ The function $\lambda$ is smooth on $(-1,1)$ and satisfies
  \qquad
  \lambda''(t)=-\sec\frac{\pi t}{2}<0.
 \end{equation}
-If $\Theta$ is uniform on $[0,2\pi)$, then
+For every bounded Borel function $\phi$ on $\partial D$,
 \begin{equation}\label{eq:lens-boundary-law}
- F(\ee^{i\Theta})\ \stackrel{\mathrm{law}}{=}\
- \varepsilon\lambda(T)+iT,
+ \frac1{2\pi}\int_0^{2\pi}\phi\bigl(F(\ee^{\ii\theta})\bigr)\,\rd\theta
+ =\frac14\sum_{\epsilon\in\{-1,1\}}\int_{-1}^1\phi\bigl(\epsilon\lambda(t)+\ii t\bigr)\,\rd t.
 \end{equation}
-where $T$ is uniform on $[-1,1]$ and $\varepsilon$ is an independent uniform sign.
 \end{lemma}
 
 \begin{proof}
-The map is odd and commutes with conjugation. Put
+\emph{Univalence.} Since $\sum_j(-1)^j(sz)^{2j}=(1+s^2z^2)^{-1}$ and $\int_0^1s^{2j}\,\rd s=(2j+1)^{-1}$,
 \[
- w=\arctan z=\frac1{2i}\log\frac{1+iz}{1-iz},\qquad z\in\mathbb{D}.
+ F'(z)=\frac8{\pi^2}\int_0^1\frac{\rd s}{1+s^2z^2},\qquad z\in\mathbb{D}.
 \]
-The fraction inside the logarithm lies in the right half-plane, where we use the principal logarithm. Thus $|\Re w|<\pi/4$, $\tan w=z$, and $w=0$ only when $z=0$. Differentiating the series gives
-\begin{equation}\label{eq:lens-derivatives}
- F'(z)=\frac8{\pi^2}\frac wz,\qquad
- 1+\frac{zF''(z)}{F'(z)}=\frac{\sin(2w)}{2w},
-\end{equation}
-with their limiting values at zero. In particular $F'$ has no zeros. For $w=a+ib\ne0$, the real part of the last expression is
+For $0\le s\le1$ we have $|s^2z^2|<1$, so each integrand has positive real part, and $\Re F'>0$ on $\mathbb{D}$. For distinct $z_1,z_2\in\mathbb{D}$,
 \[
- \frac{a\sin(2a)\cosh(2b)+b\cos(2a)\sinh(2b)}{2(a^2+b^2)}>0,
+ F(z_1)-F(z_2)=(z_1-z_2)\int_0^1F'\bigl(z_2+r(z_1-z_2)\bigr)\,\rd r\ne0,
 \]
-since $|a|<\pi/4$; its value at zero is $1$.
+because the integral has positive real part. Thus $F$ is a biholomorphism onto the bounded domain $D=F(\mathbb{D})$.
 
-Fix $0<r<1$ and put $\gamma_r(\theta)=F(re^{i\theta})$. This curve is regular, and its tangent angle $\beta$ satisfies
+\emph{Boundary values.} Let $\arctan z=\frac1{2\ii}\log\frac{1+\ii z}{1-\ii z}$ with the principal logarithm; it is holomorphic off $\{\ii y:|y|\ge1\}$ and equals $\sum_j(-1)^jz^{2j+1}/(2j+1)$ on $\mathbb{D}$. Hence $F'(z)=\frac8{\pi^2}\arctan(z)/z$, and $F$ extends holomorphically across the open arcs $\partial\mathbb{D}\setminus\{\pm\ii\}$, compatibly with its continuous boundary values. For $z=\ee^{\ii s}$ with $|s|<\pi/2$,
 \[
- \beta'(\theta)=\Re\!\left(1+\frac{zF''(z)}{F'(z)}\right)>0,
- \qquad \beta(\theta+2\pi)=\beta(\theta)+2\pi.
+ \frac{1+\ii z}{1-\ii z}=\frac{\ii\cos s}{1+\sin s},\qquad
+ \arctan(\ee^{\ii s})=\frac\pi4+\frac\ii2\operatorname{arctanh}(\sin s).
 \]
-The second identity uses the zero-free derivative in the disk. At a fixed parameter $\theta_0$, project the curve onto its right unit normal there. The derivative of this projection has the sign of $-\sin(\beta(\theta)-\beta(\theta_0))$. It is negative until the tangent has turned through $\pi$, and positive thereafter, until the curve returns to $\theta_0$. Hence the projection has its unique maximum at $\theta_0$. This proves simplicity and shows that every point of the curve is the unique supporting point of its convex hull in the corresponding normal direction. All normal directions occur, so the curve is the boundary of that convex hull and is positively oriented. The harmonic maximum principle for these supporting projections places $F(r\mathbb{D})$ strictly inside the curve. The argument principle then gives exactly one preimage for every point inside and none outside. Thus $F$ maps $r\mathbb{D}$ biholomorphically onto its bounded convex interior $D_r$.
-
-As $r$ increases, these domains exhaust $D=F(\mathbb{D})$. Consequently $F$ is univalent on $\mathbb{D}$, $D$ is convex, and its inverse $g$ is holomorphic. For each $0<r<1$, continuity also gives $\overline{D_r}=F(r\overline{\mathbb{D}})\subset D$. Continuity on the closed disk gives boundedness and $\overline D=F(\overline{\mathbb{D}})$. No boundary value $F(\zeta)$, $|\zeta|=1$, lies in $D$: otherwise continuity of $g$ there and $g(F(r\zeta))=r\zeta$ would give $g(F(\zeta))=\zeta\notin\mathbb{D}$. It follows that $\partial D=F(\partial\mathbb{D})$.
-
-We now compute this boundary. On the right semicircle, $z=\ee^{is}$ with $-\pi/2<s<\pi/2$, one has
-\[
- \frac{1+iz}{1-iz}=\frac{i\cos s}{1+\sin s},\qquad
- \Re w=\frac\pi4,\qquad
- \Im w=\frac12\operatorname{arctanh}(\sin s).
-\]
-The formulas for $w$ and $F'$ extend analytically across each compact subarc, so we may differentiate the boundary values. Writing $F(\ee^{is})=v(s)+it(s)$ gives
+Writing $F(\ee^{\ii s})=v(s)+\ii t(s)$, we get $\frac{\rd}{\rd s}F(\ee^{\ii s})=\ii\ee^{\ii s}F'(\ee^{\ii s})=\frac{8\ii}{\pi^2}\arctan(\ee^{\ii s})$, that is,
 \[
  t'(s)=\frac2\pi,\qquad
  v'(s)=-\frac4{\pi^2}\operatorname{arctanh}(\sin s).
 \]
-Since $t(0)=0$, we have $t(s)=2s/\pi$. Define $\lambda(t)=v(\pi t/2)$ and extend it to $[-1,1]$ by continuity. Conjugation makes $\lambda$ even. The values $F(\pm i)$ are purely imaginary by the series, so $\lambda(\pm1)=0$. Differentiation gives \eqref{eq:lens-width-curvature}; strict concavity and the endpoint values then give positivity in the interior. Oddness and conjugation show that the other semicircle traces the graph $v=-\lambda(t)$. These two graphs give \eqref{eq:lens-domain}. On either semicircle the imaginary coordinate traverses $[-1,1]$ at constant absolute speed $2/\pi$. Each semicircle has probability $1/2$, which proves \eqref{eq:lens-boundary-law}.
+Since $F(1)$ is real, $t(s)=2s/\pi$. Define $\lambda(t)=v(\pi t/2)$ for $|t|<1$; then \eqref{eq:lens-width-curvature} follows by differentiation. The series gives $F(\pm\ii)=\pm\ii$, so $\lambda$ extends continuously to $[-1,1]$ with $\lambda(\pm1)=0$. Real coefficients give $F(\bar z)=\overline{F(z)}$, so $\lambda$ is even, and strict concavity with $\lambda(\pm1)=0$ gives $\lambda>0$ on $(-1,1)$. By oddness, $F(-\ee^{\ii s})=-\lambda(t)-\ii t$ with $t=2s/\pi$. Hence the right and left semicircles are mapped onto the two branches of
+\[
+ \Gamma=\{\pm\lambda(t)+\ii t:|t|\le1\}.
+\]
+
+\emph{The image domain.} Let $W=\{v+\ii t:|t|<1,\ |v|<\lambda(t)\}$, a bounded convex open set (by concavity of $\lambda$) with $\overline W=W\cup\Gamma$. By continuity and compactness, $\overline D=F(\overline{\mathbb{D}})=D\cup F(\partial\mathbb{D})$. No boundary value $F(\zeta)$, $|\zeta|=1$, lies in $D$: otherwise $g$ would be continuous at $F(\zeta)$, and $g(F(r\zeta))=r\zeta$ would give $g(F(\zeta))=\zeta\notin\mathbb{D}$ as $r\uparrow1$. Hence $\partial D=F(\partial\mathbb{D})=\Gamma$. Now $D$ and $W$ are connected, open, and closed in $\mathbb{C}\setminus\Gamma$, so both are connected components of $\mathbb{C}\setminus\Gamma$; both contain $0$, so $D=W$. This proves \eqref{eq:lens-domain} and the convexity of $D$.
+
+\emph{Boundary law.} Up to the null set $\{\pm\ii\}$, the circle consists of the points $\ee^{\ii s}$ and $-\ee^{\ii s}$, $|s|<\pi/2$. They are mapped to $\lambda(t)+\ii t$ with $t=2s/\pi$ and to $-\lambda(t')+\ii t'$ with $t'=-2s/\pi$, respectively. In both cases the normalized arc length $\rd s/(2\pi)$ equals $\rd t/4$, which proves \eqref{eq:lens-boundary-law}.
 \end{proof}
 
-\Cref{fig:lens-boundary-law} illustrates the coordinate law.
+In probabilistic terms, \eqref{eq:lens-boundary-law} says that a uniform angle produces a uniform imaginary coordinate $t\in[-1,1]$ together with an independent fair choice of the branch $\pm\lambda(t)$; see \cref{fig:lens-boundary-law}.
 
 \begin{figure}[htbp]
 \centering
@@ -77,39 +69,39 @@ Since $t(0)=0$, we have $t(s)=2s/\pi$. Define $\lambda(t)=v(\pi t/2)$ and extend
 \caption{The conformal lens and its boundary coordinate. Equally spaced
 angles on either semicircle give equally spaced imaginary coordinates
 on the corresponding boundary branch. On the right semicircle,
-$F(\ee^{is})=\lambda(2s/\pi)+2is/\pi$; reflection gives the left branch.
+$F(\ee^{\ii s})=\lambda(2s/\pi)+2\ii s/\pi$; reflection gives the left branch.
 Thus a uniform angle gives a uniform coordinate in $[-1,1]$ and an
 independent fair branch sign. The horizontal arrow marks the
 half-width $\lambda(t_0)$, with $s_0=\pi/6$ and $t_0=1/3$.}
 \label{fig:lens-boundary-law}
 \end{figure}
 
-The two boundary graphs are smooth away from $\pm i$ and have strictly turning tangent directions by \eqref{eq:lens-width-curvature}. In particular, a fixed tangent line direction occurs at only finitely many parameters away from these two endpoints. The boundary has planar Lebesgue measure zero, as is also immediate from its graph description.
+The equality argument uses the shape of the lens near its vertex $\ii$, where the width vanishes like $\eta\log(1/\eta)$.
 
 \begin{lemma}\label{lem:lens-endpoint}
 As $\eta\downarrow0$,
 \begin{equation}\label{eq:lens-endpoint-asymptotic}
  \lambda(1-\eta)=\frac2\pi\eta\log\frac1\eta+O(\eta).
 \end{equation}
-For every $0<a\leq b<\infty$,
+Consequently, for every $0<\kappa_0\leq\kappa_1<\infty$,
 \begin{equation}\label{eq:lens-endpoint-ratio}
- \sup_{a\leq c\leq b}
- \left|\frac{\lambda(1-\delta c)}{\lambda(1-\delta)}-c\right|
+ \sup_{\kappa_0\leq\kappa\leq\kappa_1}
+ \left|\frac{\lambda(1-\delta\kappa)}{\lambda(1-\delta)}-\kappa\right|
  \longrightarrow0\qquad(\delta\downarrow0).
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-\eqref{eq:lens-width-curvature} and $\operatorname{arctanh}(\cos x)=\log\cot(x/2)$ give
-\[
+Since $\lambda(1)=0$, \eqref{eq:lens-width-curvature} and the identity $\operatorname{arctanh}(\cos x)=\log\cot(x/2)$ give
+\begin{equation}\label{eq:lens-endpoint-integral}
  \lambda(1-\eta)=\frac2\pi\int_0^\eta
                   \log\cot\frac{\pi s}{4}\,\rd s.
-\]
-Here $\log\cot(\pi s/4)=\log(1/s)+O(1)$ uniformly as $s\downarrow0$. Integration proves \eqref{eq:lens-endpoint-asymptotic}. Writing $L=\log(1/\delta)$, the same uniform remainder gives
+\end{equation}
+Here $\log\cot(\pi s/4)=\log(1/s)+O(1)$ uniformly as $s\downarrow0$, and integration proves \eqref{eq:lens-endpoint-asymptotic}. Writing $L=\log(1/\delta)$, it follows that
 \[
- \frac{\lambda(1-\delta c)}{\lambda(1-\delta)}
- =c\,\frac{L-\log c+O(1)}{L+O(1)}
- =c+O_{a,b}(L^{-1})
+ \frac{\lambda(1-\delta\kappa)}{\lambda(1-\delta)}
+ =\kappa\,\frac{L-\log\kappa+O(1)}{L+O(1)}
+ =\kappa+O(L^{-1})
 \]
-uniformly for $a\leq c\leq b$, which proves \eqref{eq:lens-endpoint-ratio}.
+uniformly for $\kappa_0\leq\kappa\leq\kappa_1$, which proves \eqref{eq:lens-endpoint-ratio}.
 \end{proof}

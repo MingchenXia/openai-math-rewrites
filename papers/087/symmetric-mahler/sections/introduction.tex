@@ -1,22 +1,20 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
 \section{Introduction}\label{sec:introduction}
 
-A convex body is a compact convex subset of $\mathbb{R}^n$ with nonempty interior. If $K=-K$, its center $0$ is an interior point, and its polar body is
+A convex body is a compact convex subset of $\mathbb{R}^n$ with nonempty interior. If $K=-K$, the origin is an interior point, and the polar body is
 \[
  K^\circ=\{y\in\mathbb{R}^n:\langle x,y\rangle\le1
                          \text{ for every }x\in K\}.
 \]
-Write $|K|$ for $n$-dimensional Lebesgue volume and $P(K)=|K|\,|K^\circ|$ for the volume product. The two determinant factors cancel under an invertible linear change of coordinates, so $P(TK)=P(K)$. Mahler's symmetric volume-product problem asks how small this linear invariant can be. The conjectured value is $4^n/n!$, the product of a cube and its polar cross-polytope. We prove this bound in every dimension and classify the equality cases.
+Write $|K|$ for $n$-dimensional Lebesgue volume and $P(K)=|K|\,|K^\circ|$ for the volume product. The two determinant factors cancel under an invertible linear change of coordinates, so $P(TK)=P(K)$. Mahler's symmetric volume-product problem asks how small this linear invariant can be. The conjectured minimum is $4^n/n!$, the volume product of a cube and its polar cross-polytope. We prove this bound in every dimension and classify the equality cases.
 
-The extremal bodies are defined recursively. A centered nondegenerate interval is a one-dimensional \emph{Hanner polytope}. Given Hanner polytopes $H_1\subset\mathbb{R}^k$ and $H_2\subset\mathbb{R}^l$, their Cartesian product and the convex hull
+The extremal bodies are defined recursively, following Hanner~\cite{Hanner1956}. A centered nondegenerate interval is a one-dimensional \emph{Hanner polytope}. Given Hanner polytopes $H_1\subset\mathbb{R}^k$ and $H_2\subset\mathbb{R}^l$, their $\ell_\infty$ and $\ell_1$ sums
 \[
- \begin{aligned}
- H_1\oplus_\infty H_2&=H_1\times H_2,\\
- H_1\oplus_1 H_2&=
+ H_1\oplus_\infty H_2=H_1\times H_2,\qquad
+ H_1\oplus_1 H_2=
  \conv\bigl((H_1\times\{0\})\cup(\{0\}\times H_2)\bigr)
- \end{aligned}
 \]
-are Hanner polytopes in $\mathbb{R}^{k+l}$. These are the $\ell_\infty$ and $\ell_1$ sums, respectively. This class contains cubes, cross-polytopes, and mixed recursive sums. We call an invertible linear image of a Hanner polytope a \emph{linear Hanner body}.
+are Hanner polytopes in $\mathbb{R}^{k+l}$. This class contains cubes, cross-polytopes, and their mixed recursive sums. We call an invertible linear image of a Hanner polytope a \emph{linear Hanner body}.
 
 \begin{maintheorem}\label{thm:main}
 For every integer $n\ge1$ and every origin-symmetric convex body $K\subset\mathbb{R}^n$,
@@ -26,66 +24,64 @@ For every integer $n\ge1$ and every origin-symmetric convex body $K\subset\mathb
 Equality holds if and only if $K$ is a linear Hanner body.
 \end{maintheorem}
 
-This exposition follows the proof in \cite{OpenAIMathSource}.
+Mahler proved the planar inequality \cite{MahlerPlanar1939}. Iriyeh and Shibata proved the inequality with its equality cases in dimension three \cite[Theorem~1.1]{IriyehShibata}. For unconditional bodies, the sharp bound is due to Saint-Raymond and the equality classification to Meyer and Reisner \cite{SaintRaymond1981,Meyer1986,Reisner1987}. That linear Hanner bodies attain the bound is an elementary induction (\cref{lem:hanner}).
 
-Mahler proved the planar inequality \cite{MahlerPlanar1939}. Iriyeh and Shibata proved the result with its equality cases in dimension three \cite[Theorem~1.1]{IriyehShibata}. For unconditional bodies, the sharp bound is due to Saint-Raymond and the equality classification to Meyer and Reisner \cite{SaintRaymond1981,Meyer1986,Reisner1987}. The norm-sum formulas in \cref{sec:convex} give the volume product of the Hanner bodies by induction.
+\subsection{Functional forms}\label{subsec:sec-functional-mahler}
 
-\subsection{The simplex integral}
-
-Start with a body $A=\{X:|b_i\cdot X|\leq1,\ 1\leq i\leq m\}$, with the rows $b_i$ nonzero, pairwise nonproportional and spanning $\mathbb{R}^d$. The lens of \cref{sec:lens} has horizontal half-width $\lambda(t)$ at height $t$. At $X\in\operatorname{int}A$, form the feasible set of $Y$ satisfying $|b_i\cdot Y|\leq\lambda(b_i\cdot X)$ for every $i$. Whenever $d$ independent signed constraints are tight at the same $Y$, the corresponding signed rows and $0$ span a simplex in $A^\circ$. Let $\Sigma_X$ be the union of these simplices.
-
-The conformal map from the disk to the lens has a uniform imaginary boundary coordinate when the angular parameter is uniform. The map comes from Gross's uniform example \cite[Section~3.2]{Gross}. A Stokes estimate applied to high powers of the inverse map gives a lower bound for the sum of feasibility probabilities attached to the independent row sets. The boundary law expresses this sum as
-\[
- \frac{d!}{4^d}\int_A |\Sigma_X|\,\rd X\geq1
-\]
-(\cref{sec:holomorphic-mass,sec:feasibility,sec:simplex}). Since $\Sigma_X\subset A^\circ$, this gives the inequality for $A$. Approximation extends it to every origin-symmetric convex body.
-
-\subsection{Equality}
-
-If $K$ attains the bound, then so does $B=K\oplus_1[-1,1]$. This extra coordinate lets us approach an apex of $B$, where the lens has a prescribed asymptotic width. The integrated missing volume of the simplex unions tends to zero along polytopal approximations of $B^\circ$. \Cref{sec:zero-deficit} turns this into tight-constraint representations at every interior point of $B$, including degenerate limits. At the apex, these representations give a support inequality and then a metric median for each triple in the norm whose unit ball is $K^\circ$ (\cref{sec:median}). The finite-dimensional theorem of Hansen and Lima identifies the resulting norm balls as Hanner bodies \cite[Corollary~7.4]{HansenLima1981}.
-
-\subsection{Functional Mahler inequality}\label{subsec:sec-functional-mahler}
-
-The volume-product problem has a functional form in which polarity is replaced by convex conjugation. For a proper lower-semicontinuous convex function $\varphi:\mathbb{R}^n\to\mathbb{R}\cup\{+\infty\}$, its Fenchel--Legendre transform is
+In the functional form of the problem, polarity is replaced by convex conjugation. For a proper lower-semicontinuous convex function $\varphi:\mathbb{R}^n\to\mathbb{R}\cup\{+\infty\}$, the Fenchel--Legendre transform is
 \[
  \varphi^*(y)=\sup_{x\in\mathbb{R}^n}\{\langle x,y\rangle-\varphi(x)\},
  \qquad y\in\mathbb{R}^n.
 \]
 We use the convention $\ee^{-\infty}=0$.
 
-\begin{corollary}\label{cor:functional-mahler}
+\begin{maincorollary}\label{cor:functional-mahler}
 For every integer $n\ge1$ and every even proper lower-semicontinuous convex function $\varphi:\mathbb{R}^n\to\mathbb{R}\cup\{+\infty\}$ such that $0<\int_{\mathbb{R}^n}\ee^{-\varphi(x)}\,\rd x<\infty$,
 \[
  \left(\int_{\mathbb{R}^n}\ee^{-\varphi(x)}\,\rd x\right)
  \left(\int_{\mathbb{R}^n}\ee^{-\varphi^*(y)}\,\rd y\right)\ge4^n.
 \]
-The second integral is allowed to be infinite, in which case the inequality is immediate.
-\end{corollary}
+The second integral may be infinite, in which case the inequality is immediate. Equality holds for $\varphi(x)=\sum_{j=1}^n|x_j|$.
+\end{maincorollary}
 
-\begin{proof}
-Put $f=\ee^{-\varphi}$. Fradelizi and Meyer's geometric-to-functional implication \cite[Proposition~1(a)]{FradeliziMeyer2008}, applied with \cref{thm:main} in all dimensions, gives
-\[
- \left(\int_{\mathbb{R}^n} f\,\rd x\right)
- \inf_{z\in\mathbb{R}^n}\int_{\mathbb{R}^n}
- \inf_{f(x)>0}\frac{\ee^{-\langle x-z,y-z\rangle}}{f(x)}\,\rd y\geq4^n.
-\]
-At $z=0$ the inner infimum is $\ee^{-\varphi^*(y)}$. The choice $\varphi(x)=\sum_{j=1}^n |x_j|$ attains the bound, since its transform is zero on $[-1,1]^n$ and infinite outside, so both integrals are $2^n$.
-\end{proof}
-
-The functional inequality also has an entropy--transport formulation. For a log-concave probability measure $\eta$ with a density, let $H(\eta)=\int\log(d\eta/dx)\,d\eta$ denote its entropy relative to Lebesgue measure, the negative of differential Shannon entropy. For probability measures $\mu_1,\mu_2$ with finite first moments, set
+The functional inequality also has an entropy--transport formulation. For a log-concave probability measure $\eta$ with a density, let $H(\eta)=\int\log(\rd\eta/\rd x)\,\rd\eta$ denote its entropy relative to Lebesgue measure, the negative of differential Shannon entropy. For probability measures $\mu_1,\mu_2$ with finite first moments, set
 \[
  \mathcal{T}(\mu_1,\mu_2)=
  \inf_{f\in\mathcal{F}}\left\{\int f\,\rd \mu_1+\int f^*\,\rd \mu_2\right\},
 \]
-where $\mathcal{F}$ is the class of proper lower-semicontinuous convex functions $\mathbb{R}^n\to\mathbb{R}\cup\{+\infty\}$ and $f^*$ is the Fenchel--Legendre transform. The cost $\mathcal{T}$ is allowed to be $+\infty$.
+where $\mathcal{F}$ is the class of proper lower-semicontinuous convex functions $\mathbb{R}^n\to\mathbb{R}\cup\{+\infty\}$ and $f^*$ is the Fenchel--Legendre transform. The cost $\mathcal{T}$ may be $+\infty$.
 
-\begin{corollary}\label{cor:entropy-transport}
-For every integer $n\ge1$, let $\eta_i(dx)=\ee^{-V_i(x)}\,\rd x$, $i=1,2$, be full-dimensional log-concave probability measures, both symmetric about the origin, with proper lower-semicontinuous convex potentials $V_i$. Suppose their densities are essentially continuous, meaning that $\ee^{-V_i}=0$ at $\mathcal{H}^{n-1}$-almost every point of $\partial\operatorname{supp}\eta_i$. Their moment measures $\nu_i=(\nabla V_i)_\#\eta_i$ have finite first moments, $H(\eta_i)=-\int V_i\,d\eta_i$ is finite, and
+\begin{maincorollary}\label{cor:entropy-transport}
+For every integer $n\ge1$, let $\eta_i(\rd x)=\ee^{-V_i(x)}\,\rd x$, $i=1,2$, be full-dimensional log-concave probability measures, both symmetric about the origin, with proper lower-semicontinuous convex potentials $V_i$. Suppose their densities are essentially continuous, meaning that $\ee^{-V_i}=0$ at $\mathcal{H}^{n-1}$-almost every point of $\partial\operatorname{supp}\eta_i$. Then their moment measures $\nu_i=(\nabla V_i)_\#\eta_i$ have finite first moments, $H(\eta_i)=-\int V_i\,\rd\eta_i$ is finite, and
 \[
  H(\eta_1)+H(\eta_2)\le -n\log(4\ee^2)+\mathcal{T}(\nu_1,\nu_2).
 \]
-\end{corollary}
+\end{maincorollary}
 
-\begin{proof}
-For $\rho_i=\ee^{-V_i}$, the identity $|\nabla\rho_i|=|\nabla V_i|\ee^{-V_i}$ holds almost everywhere on the interior of the support. Lemma~4 and the proof of Proposition~7 of \cite{CorderoErausquinKlartag2015} give $\int |\nabla\rho_i|<\infty$ and $V_i\in L^1(\eta_i)$, respectively. The pushforward definition of $\nu_i$ therefore gives its finite first moment, and $H(\eta_i)=-\int V_i\,d\eta_i$ is finite. Gozlan's equivalence between the symmetric functional inverse Santal\'o and entropy--transport inequalities, as stated in \cite[Theorem~1.3 in the author manuscript]{FradeliziGozlanZugmeyer2023}, applies to \cref{cor:functional-mahler} with $c=4$.
-\end{proof}
+Both corollaries follow from \cref{thm:main} and known implications; see \cref{sec:functional}.
+
+\subsection{Strategy of the proof}
+
+\emph{The inequality.} By approximation it suffices to treat a polytope
+\[
+ A=\{X\in\mathbb{R}^d:|\langle b_j,X\rangle|\le1,\ 1\le j\le m\},
+ \qquad A^\circ=\conv\{\pm b_1,\ldots,\pm b_m\}.
+\]
+The proof computes one quantity in two ways, once with complex analysis and once with real geometry.
+
+On the complex side, let $F$ be a Riemann map from the unit disk onto a bounded domain $D\subset\mathbb{C}$ with $F(0)=0$, and let $g=F^{-1}$. On the domain of $z\in\mathbb{C}^d$ with $\langle b_j,z\rangle\in D$ for all $j$, the map $z\mapsto(g(\langle b_j,z\rangle)^k)_{j}$ has a single zero, of order $k$, at the origin. A Stokes argument, essentially the comparison theorem for Lelong numbers \cite{Demailly1993}, shows that such a zero carries Monge--Amp\`ere mass at least $(\pi k)^d$ (\cref{sec:holomorphic-mass}). By Cauchy--Binet, the mass splits over the bases $I$ of the row system. After a polar substitution, the contribution of $I$ converges as $k\to\infty$ to a boundary probability $P_I$: the probability that the point $z$ with $\langle b_i,z\rangle=F(\ee^{\ii\theta_i})$, $i\in I$, for independent uniform angles $\theta_i$ satisfies all the remaining constraints. Hence $\sum_IP_I\ge1$ (\cref{sec:feasibility}).
+
+On the real side, we choose a specific lens-shaped domain $D$, a rotation of an example of Gross \cite{Gross}. For it, the boundary point $F(\ee^{\ii\theta})$ at a uniform angle is $\pm\lambda(t)+\ii t$, where $t$ is uniform on $[-1,1]$, the sign is fair and independent, and $\lambda(t)$ is the half-width of $D$ at height $t$ (\cref{sec:lens}). Writing $z=Y+\ii X$, each $P_I$ becomes a volume integral over $X\in A$. For $X\in\operatorname{int}A$ consider the polytope
+\[
+ L_X=\{Y:|\langle b_j,Y\rangle|\le\lambda(\langle b_j,X\rangle)\text{ for all }j\}.
+\]
+A basis $I$ with signs $\epsilon_i$ is \emph{feasible} at $X$ if the point with $\langle b_i,Y\rangle=\epsilon_i\lambda(\langle b_i,X\rangle)$, $i\in I$, lies in $L_X$; this point is then a vertex of $L_X$. Each feasible pair $(I,\epsilon)$ contributes the simplex $\conv(0,\epsilon_ib_i:i\in I)\subset A^\circ$. For almost every $X$ these simplices have disjoint interiors, and with $\Sigma_X$ denoting their union we obtain (\cref{sec:simplex})
+\[
+ 1\le\sum_IP_I=\frac{d!}{4^d}\int_A|\Sigma_X|\,\rd X\le\frac{d!}{4^d}\,|A|\,|A^\circ|.
+\]
+
+\emph{Equality.} If $K$ attains the bound, so does $B=K\oplus_1[-1,1]$, whose polar is $C=K^\circ\times[-1,1]$. For polytopes approximating $C$, the missing volume $\int(|C|-|\Sigma_X|)\,\rd X$ tends to zero. A compactness argument then gives, at every interior point $X$ of $B$ and for every vector $\xi$, a representation of $\xi$ by points of the two facets $K^\circ\times\{\pm1\}$ of $C$ that minimizes a cost $\sum_i\alpha_i\lambda(\langle c_i,X\rangle)$ among all positive representations by points of $C$ (\cref{sec:zero-deficit}). We then let $X$ tend to the apex $(0,1)$ of $B$. There the lens width behaves like $\lambda(1-\eta)\sim\frac2\pi\eta\log\frac1\eta$, so that $\lambda(1-\delta\kappa)/\lambda(1-\delta)\to\kappa$ and the costs become linear. In the limit, cost minimality turns into a support-function inequality which shows that every three points of the normed space with unit ball $K^\circ$ have a metric median. This gives the 3.2 intersection property for balls, and the theorem of Hansen and Lima \cite[Corollary~7.4]{HansenLima1981} identifies $K^\circ$, and hence $K$, as a linear Hanner body (\cref{sec:median}).
+
+\emph{Organization.} \Cref{sec:convex} collects facts about polarity, norm sums, Hanner polytopes and polytope approximation. \Cref{sec:holomorphic-mass,sec:feasibility} contain the complex argument for a general domain $D$, \cref{sec:lens} constructs the lens, and \cref{sec:simplex} proves the real simplex identity and the inequality of \cref{thm:main}. \Cref{sec:zero-deficit,sec:median} treat the equality cases, and \cref{sec:functional} proves \cref{cor:functional-mahler,cor:entropy-transport}.
+
+This exposition follows the proof in \cite{OpenAIMathSource}.

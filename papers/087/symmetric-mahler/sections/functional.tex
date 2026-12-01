@@ -1,0 +1,18 @@
+% Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
+\section{The functional inequalities}\label{sec:functional}
+
+We deduce \cref{cor:functional-mahler,cor:entropy-transport} from \cref{thm:main} by known implications.
+
+\begin{proof}[Proof of \cref{cor:functional-mahler}]
+Put $f=\ee^{-\varphi}$. Fradelizi and Meyer's geometric-to-functional implication \cite[Proposition~1(a)]{FradeliziMeyer2008}, applied with \cref{thm:main} in all dimensions, gives
+\[
+ \left(\int_{\mathbb{R}^n} f\,\rd x\right)
+ \inf_{z\in\mathbb{R}^n}\int_{\mathbb{R}^n}
+ \inf_{f(x)>0}\frac{\ee^{-\langle x-z,y-z\rangle}}{f(x)}\,\rd y\geq4^n.
+\]
+At $z=0$ the inner infimum is $\ee^{-\varphi^*(y)}$, which proves the inequality. For $\varphi(x)=\sum_{j=1}^n |x_j|$, the transform $\varphi^*$ is zero on $[-1,1]^n$ and infinite outside, so both integrals equal $2^n$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:entropy-transport}]
+For $\rho_i=\ee^{-V_i}$, the identity $|\nabla\rho_i|=|\nabla V_i|\ee^{-V_i}$ holds almost everywhere on the interior of the support. Lemma~4 and the proof of Proposition~7 of \cite{CorderoErausquinKlartag2015} give $\int |\nabla\rho_i|<\infty$ and $V_i\in L^1(\eta_i)$, respectively. The pushforward definition of $\nu_i$ therefore gives its finite first moment, and $H(\eta_i)=-\int V_i\,\rd\eta_i$ is finite. Gozlan's equivalence between the symmetric functional inverse Santal\'o and entropy--transport inequalities, as stated in \cite[Theorem~1.3 in the author manuscript]{FradeliziGozlanZugmeyer2023}, applies to \cref{cor:functional-mahler} with $c=4$.
+\end{proof}
