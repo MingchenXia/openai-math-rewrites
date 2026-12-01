@@ -1,103 +1,102 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
-\section{Polynomial sections on an elliptic curve}
+\section{Normal polynomials on a plane cubic}
 \label{sec:elliptic}
 
-Nine zero normal displacements impose zeros on the coefficients of a normal polynomial. Dividing out these zeros puts its first $m+1$ coefficients in bundles of the same positive degree. We first make this change intrinsically on any smooth cubic. We then choose cubics and marked points for which theta functions give explicit bases of the resulting spaces, ready for the collision and limit in \cref{sec:limits}.
+From now on $B$ is a smooth plane cubic, so that $L=\mathcal{O}_B(1)$ has degree $3$ and $M=L^3$ is the normal bundle. We place nine of the marked points on $B$ with zero normal displacement. Their zeros give $d>3m$ and, once divided out, put the first $m+1$ coefficients of a normal polynomial into line bundles of one positive degree (\cref{sec:twist}). We then construct the cubics we need from theta functions (\cref{sec:theta}) and fix all choices for the rest of the proof (\cref{sec:setup}).
 
-In this section and \cref{sec:limits}, $H^0$ denotes holomorphic sections. The algebraic sections supplied by \cref{prop:normal-polynomial} belong to these spaces, so excluding holomorphic solutions will also exclude the necessary normal polynomials.
+In this section and the next, $H^0$ denotes holomorphic sections. Algebraic sections are holomorphic, so excluding holomorphic solutions also excludes the normal polynomials of \cref{prop:normal-polynomial}.
 
-\subsection{Removing the nine prescribed coefficient zeros}
+\subsection{Nine points with zero displacement}\label{sec:twist}
 
-For this construction, let $d,m$ be any positive integers with $d>3m$. Let $B$ be a smooth plane cubic, let $L=\mathcal{O}_B(1)$ and $M=L^3$, and choose nine distinct points with divisor $P=a_1+\cdots+a_9$. Write $\sigma_P$ for the canonical section of $\mathcal{O}_B(P)$ with zero divisor $P$, and put
+Let $a_1,\ldots,a_9\in B$ be distinct, put $P=a_1+\cdots+a_9$, and let $F=\sum_jf_jw^j$ be a normal polynomial of degree $d$ having multiplicity at least $m$ at each zero vector $(a_i,0)$; set $f_j=0$ for $j>\lfloor d/3\rfloor$. In a local coordinate $\zeta$ on $B$ centred at $a_i$, the coefficient of $\zeta^aw^j$ in $F$ vanishes whenever $a+j<m$, so $f_j$ has order at least $m-j$ at $a_i$. Thus
+\begin{equation}
+\label{eq:nine-zeros}
+ f_j\in H^0\bigl(B,L^{d-3j}(-(m-j)P)\bigr)
+ \qquad(0\le j<m),
+\end{equation}
+and all these bundles have degree $3(d-3j)-9(m-j)=3(d-3m)$.
+
+\begin{lemma}
+\label{lem:cubic-low-degree}
+If $r\ge10$ and $\mathsf U_r(d,m)$ holds for positive integers $d,m$, then $d>3m$.
+\end{lemma}
+
+\begin{proof}
+Suppose $d\le3m$. A smooth plane cubic has genus one, so, exactly as in the proof of \cref{prop:squares}, we can choose the nine points so that $A=L^3(-P)$ is nontorsion. Complete them to $r$ distinct points, take zero normal vectors at $a_1,\ldots,a_9$, a nonzero vector $c_{10}\in M_{a_{10}}$ (here $r\ge10$ is used), and arbitrary vectors at the remaining points. Let $F$ be the normal polynomial of \cref{prop:normal-polynomial}. For $j<m$, the bundle in \eqref{eq:nine-zeros} has degree $3(d-3m)\le0$, and for $d=3m$ it equals $A^{m-j}$, which is nontrivial. In either case $f_j=0$ for all $j<m$. If $d<3m$, there are no other coefficients, contradicting $F\ne0$. If $d=3m$, then $F=f_mw^m$ with $f_m$ a nonzero constant, which does not vanish at $(a_{10},c_{10})$, contradicting multiplicity $m\ge1$ there.
+\end{proof}
+
+For the rest of this subsection let $d>3m$. Write $\sigma_P$ for the canonical section of $\mathcal{O}_B(P)$, with zero divisor $P$, and put
 \[
  A=M\otimes\mathcal{O}_B(-P),\qquad
  T=L^{d-3m},\qquad u_0=\lfloor d/3\rfloor.
 \]
-Thus $\deg A=0$ and $\deg T=3(d-3m)>0$. Multiplication by $\sigma_P$ defines a bundle map $A\to M$, written
-\[
- w=\sigma_P v,
-\]
-which is invertible over $B\setminus P$. Define coefficient spaces inside $H^0(B,T\otimes A^{m-j})$ by
+Thus $\deg A=0$ and $\deg T=3(d-3m)>0$. Multiplication by $\sigma_P$ defines a bundle map $A\to M$, written $w=\sigma_Pv$, which is invertible over $B\setminus P$. Define coefficient spaces inside $H^0(B,T\otimes A^{m-j})$ by
 \begin{equation}
  V_j=
  \begin{cases}
  H^0(B,T\otimes A^{m-j}),&0\leq j\leq m,\\[1mm]
- \sigma_P^{j-m}H^0(B,L^{d-3j}),&m<j\leq u_0.
+ \sigma_P^{j-m}H^0(B,L^{d-3j}),&m<j\leq u_0,
  \end{cases}
 \label{eq:coefficient-spaces}
 \end{equation}
-Negative powers denote dual powers. The target in the second line is correct because
-\[
- L^{d-3j}\otimes\mathcal{O}_B((j-m)P)=T\otimes A^{m-j}.
-\]
-Multiplication by $\sigma_P^{j-m}$ is injective, as can be checked on $B\setminus P$. Let $\mathcal{W}$ be the space of polynomial sections on $\Tot(A)$
+where negative powers denote dual powers. The second line makes sense because $L^{d-3j}\otimes\mathcal{O}_B((j-m)P)=T\otimes A^{m-j}$, and multiplication by $\sigma_P^{j-m}$ is injective. Let $\mathcal{W}$ be the space of polynomial sections
 \[
  \widetilde F(v)=\sum_{j=0}^{u_0}g_jv^j,\qquad g_j\in V_j,
 \]
-valued in the pullback of $T\otimes A^m=L^d(-mP)$. It is a finite-dimensional space: its coefficient blocks are spaces of sections on the compact curve $B$, and distinct powers of the fiber coordinate make their sum direct.
+on $\Tot(A)$, with values in the pullback of $T\otimes A^m=L^d(-mP)$. It is finite-dimensional, and it is the direct sum of its coefficient blocks $V_jv^j$.
 
-The nine zero displacements are now built into $\mathcal{W}$. The remaining points impose ordinary multiplicities at scalar fiber coordinate $1$, as follows.
+The twist $w=\sigma_Pv$ builds the nine zero displacements into $\mathcal{W}$. The remaining points become ordinary multiplicity conditions at fibre coordinate $1$.
 
 \begin{proposition}
 \label{prop:necessary-W}
-Suppose $r\geq10$, $d>3m$, and $\mathsf U_r(d,m)$ holds. Choose $B,P,A$ and $\mathcal{W}$ as above, and fix a holomorphic frame of $A$ on a coordinate disk in $B\setminus P$. For every choice of $q=r-9$ distinct points $b_1,\ldots,b_q$ in this disk, there is a nonzero $\widetilde F\in\mathcal{W}$ of multiplicity at least $m$ at each point $(b_\alpha,1)$ of $\Tot(A)$, where $1$ is the scalar coordinate in the chosen frame.
+Suppose $r\geq10$, $d>3m$, and $\mathsf U_r(d,m)$ holds. Fix a holomorphic frame of $A$ on a coordinate disk in $B\setminus P$. For every choice of distinct points $a_{10},\ldots,a_r$ in this disk, there is a nonzero $\widetilde F\in\mathcal{W}$ of multiplicity at least $m$ at each point $(a_i,1)$ of $\Tot(A)$, $10\le i\le r$, where $1$ is the fibre coordinate in the chosen frame.
 \end{proposition}
 
 \begin{proof}
-Apply \cref{prop:normal-polynomial} at the distinct points $a_1,\ldots,a_9,b_1,\ldots,b_q$. Take zero normal displacements at the $a_i$. At $b_\alpha$, take the image under multiplication by $\sigma_P$ of the vector with scalar coordinate $1$ in the chosen frame of $A$. The normal-polynomial proposition allows these arbitrary normal vectors, so it supplies a nonzero
-\[
- F(w)=\sum_{j=0}^{u_0}f_jw^j,\qquad
- f_j\in H^0(B,L^{d-3j}),
-\]
-with the required multiplicities.
-
-By \eqref{eq:nine-zeros}, $f_j$ vanishes along $(m-j)P$ for $j<m$. Consequently the expression
+Apply \cref{prop:normal-polynomial} at the points $a_1,\ldots,a_r$, with zero normal vectors at $a_1,\ldots,a_9$ and the vector $\sigma_P(a_i)\cdot1\in M_{a_i}$ at $a_i$ for $i\ge10$. The resulting $F=\sum_jf_jw^j$ satisfies \eqref{eq:nine-zeros}, so the negative powers of $\sigma_P$ in
 \[
  \widetilde F(v)=\sigma_P^{-m}F(\sigma_P v)
        =\sum_{j=0}^{u_0}f_j\sigma_P^{j-m}v^j
 \]
-extends across $P$. The prescribed zeros cancel its negative powers of $\sigma_P$, and its coefficients have exactly the forms in \eqref{eq:coefficient-spaces}. It therefore belongs to $\mathcal{W}$ and is nonzero, since the fiber substitution is invertible on $B\setminus P$.
-
-Near each $b_\alpha$, $w=\sigma_P v$ is a nonsingular change of surface coordinates. The value-bundle map given by multiplication by $\sigma_P^{-m}$ is also invertible there; in local frames it is multiplication by a holomorphic unit. These two operations preserve ordinary order of vanishing and take the displaced point to $(b_\alpha,1)$.
+cancel, and its coefficients have exactly the forms in \eqref{eq:coefficient-spaces}. Hence $\widetilde F\in\mathcal{W}$, and $\widetilde F\ne0$ because the substitution is invertible over $B\setminus P$. Near each $a_i$ with $i\ge10$, the substitution $w=\sigma_Pv$ is a change of surface coordinates and multiplication by $\sigma_P^{-m}$ is multiplication by a holomorphic unit. Both preserve orders of vanishing, and the first takes the point $(a_i,\sigma_P(a_i)\cdot1)$ of $\Tot(M)$ to the point $(a_i,1)$ of $\Tot(A)$.
 \end{proof}
 
-We next realize these coefficient spaces on explicit elliptic curves. Their bases will retain the bundle multipliers, not merely their degrees; those multipliers determine the Laurent exponents in the limit.
-
-\subsection{Theta functions and plane cubics}
+\subsection{Theta functions and plane cubics}\label{sec:theta}
 
 For $0<\tau<1$, let
 \[
  X_\tau=\mathbb{C}^*/\tau^{\mathbb{Z}}
-   \simeq\mathbb{C}/(2\pi i\mathbb{Z}+(\log\tau)\mathbb{Z}).
+   \simeq\mathbb{C}/(2\pi i\mathbb{Z}+(\log\tau)\mathbb{Z}),
 \]
-This is a connected compact complex torus of dimension one. For $n\in\mathbb{Z}$ and $\gamma\in\mathbb{C}^*$, define $D(n,\gamma)$ as the holomorphic line bundle obtained from $\mathbb{C}^*\times\mathbb{C}$ by the action generated by
+a compact connected Riemann surface of genus one. For $n\in\mathbb{Z}$ and $\gamma\in\mathbb{C}^*$, let $D(n,\gamma)$ be the holomorphic line bundle obtained as the quotient of $\mathbb{C}^*\times\mathbb{C}$ by the action generated by
 \[
  (z,t)\longmapsto(\tau z,\gamma z^{-n}t).
 \]
-In its covering-space frame, sections are holomorphic functions with
+In this \emph{covering-space frame}, sections are holomorphic functions on $\mathbb{C}^*$ with
 \[
  f(\tau z)=\gamma z^{-n}f(z),
 \]
-and ordinary multiplication gives the tensor identifications
+and ordinary multiplication gives the identifications
 \[
  D(n,\gamma)\otimes D(n',\gamma')
    =D(n+n',\gamma\gamma').
 \]
+We always work with these explicit multipliers, not merely with isomorphism classes: the multipliers will determine the Laurent exponents in \cref{sec:limits}.
 
 Define
 \begin{equation}
  \Theta_\tau(z)
  =\prod_{p=0}^{\infty}(1-\tau^p z)
-  \prod_{p=1}^{\infty}(1-\tau^p/z).
+  \prod_{p=1}^{\infty}(1-\tau^p/z),
 \label{eq:theta-product}
 \end{equation}
-We write $\Theta$ when $\tau$ is fixed. On every compact annulus, the sums of the absolute deviations of the factors from $1$ are bounded by geometric series. The products therefore converge locally uniformly on $\mathbb{C}^*$, and reindexing gives
+written $\Theta$ when $\tau$ is fixed. The deviations of the factors from $1$ are bounded on compact annuli by geometric series, so the products converge locally uniformly on $\mathbb{C}^*$, and reindexing gives
 \[
  \Theta(\tau z)=-z^{-1}\Theta(z).
 \]
-Its zeros are precisely the points of $\tau^{\mathbb{Z}}$, all simple: exactly one factor vanishes at each, while the remaining product is nonzero. Thus $\Theta(z/a)$ is a section of $D(1,-a)$ with divisor the single point represented by $a\in\mathbb{C}^*$. Products of $n$ such sections, with the parameters having product $(-1)^n\gamma$, show that $D(n,\gamma)$ has degree $n$ for $n>0$. Tensor products and duals give the formula for every integer $n$; in degree zero, use $D(0,\gamma)=D(1,\gamma)\otimes D(1,1)^{-1}$.
+The zeros of $\Theta$ are the points of $\tau^{\mathbb{Z}}$, all simple, since exactly one factor vanishes at each of them. Thus $\Theta(z/a)$ is a section of $D(1,-a)$ whose divisor is the single point represented by $a\in\mathbb{C}^*$. Products of $n$ such sections show that $D(n,\gamma)$ has degree $n$ for $n>0$, hence, by tensor products, for every $n$.
 
-The multiplicative theta convention and residue-class bases are classical; see Rosengren~\cite[arXiv version, Section~1.2 and Exercise~1.6.5]{Rosengren2020}. We include the proof to fix all multipliers and normalizations.
+The multiplicative theta convention and residue-class bases are classical; see Rosengren~\cite[arXiv version, Section~1.2 and Exercise~1.6.5]{Rosengren2020}. We include the short proof to fix all multipliers and normalizations.
 
 \begin{lemma}
 \label{lem:torus-sections}
@@ -114,9 +113,9 @@ One coefficient in each residue class modulo $n$ may be prescribed arbitrarily. 
 \end{lemma}
 
 \begin{proof}
-A holomorphic function on $\mathbb{C}^*$ has a Laurent expansion convergent on compact annuli. Comparing coefficients in its functional equation gives $\tau^Kc_K=\gamma c_{K+n}$; iteration in either direction proves \eqref{eq:laurent-recurrence}.
+A holomorphic function on $\mathbb{C}^*$ has a Laurent expansion converging on compact annuli. Comparing coefficients in the functional equation gives $\tau^Kc_K=\gamma c_{K+n}$, and iteration in either direction proves \eqref{eq:laurent-recurrence}.
 
-Conversely, prescribe one coefficient per residue class and extend by the recurrence. For a fixed starting exponent $K$, the terms on any compact annulus are bounded by
+Conversely, prescribe one coefficient in each residue class and extend by the recurrence. For a fixed starting exponent $K$, the terms on a compact annulus are bounded by
 \[
  C\exp(-c p^2+C'|p|),\qquad c>0,
 \]
@@ -129,16 +128,16 @@ For every $\gamma\in\mathbb{C}^*$, the complete space of sections of $D(3,\gamma
 \end{lemma}
 
 \begin{proof}
-Let $Q$ be an effective divisor of degree $t\in\{1,2\}$. A product of $t$ theta factors, using lifts of its points with their multiplicities, is a section with divisor exactly $Q$. Division by this product identifies sections of $D(3,\gamma)$ vanishing along $Q$ with sections of some $D(3-t,\gamma')$. Their dimension is $3-t$ by \cref{lem:torus-sections}.
+Let $Q$ be an effective divisor of degree $t\in\{1,2\}$. A product of $t$ theta factors $\Theta(z/a)$, one for each point of $Q$ counted with multiplicity, is a section with divisor exactly $Q$. Division by this product identifies the sections of $D(3,\gamma)$ vanishing along $Q$ with the sections of some $D(3-t,\gamma')$, a space of dimension $3-t$ by \cref{lem:torus-sections}.
 
-For $t=1$, this proves that the three-dimensional section space has no base points. For two distinct points it shows that the associated map separates them. For $Q=2p$, the dimension drop from sections vanishing at $p$ to those vanishing twice supplies a section of order exactly one at $p$. Its ratio with a section nonzero there has nonzero derivative. The map is therefore an injective holomorphic immersion, and compactness makes it an embedding.
+For $t=1$, this shows that the three-dimensional space of sections has no base points. For $Q$ the sum of two distinct points, it shows that the associated map separates them. For $Q=2p$, the drop in dimension from sections vanishing at $p$ to sections vanishing twice there supplies a section of order exactly one at $p$; its ratio with a section nonzero at $p$ has nonzero derivative. The map is therefore an injective holomorphic immersion, hence an embedding by compactness.
 
-By Chow's Theorem~\cite{Chow1949}, the closed analytic image is algebraic. It is smooth and irreducible because it is an embedded connected compact Riemann surface. Its hyperplane bundle pulls back to $D(3,\gamma)$, of degree three, so the image is a plane cubic.
+By Chow's Theorem~\cite{Chow1949}, the closed analytic image is algebraic. It is smooth and irreducible, being an embedded connected compact Riemann surface. Its hyperplane bundle pulls back to $D(3,\gamma)$, of degree three, so the image is a plane cubic.
 \end{proof}
 
-\subsection{Choosing the cubic and marked points}
+\subsection{Standing assumptions and the choice of the cubic}\label{sec:setup}
 
-We now fix a nonsquare integer $r\geq10$ and a hypothetical universal system $\mathsf U_r(d,m)$ with $d/m\leq\sqrt r$. The rationality of $d/m$ and \cref{lem:cubic-low-degree} give $3<d/m<\sqrt r$. Set
+For the rest of the paper we fix a nonsquare integer $r\ge10$ and assume that $\mathsf U_r(d,m)$ holds for some positive integers $d,m$ with $d/m\le\sqrt r$; we shall derive a contradiction. Since $d/m$ is rational and $\sqrt r$ is not, and by \cref{lem:cubic-low-degree}, we have $3<d/m<\sqrt r$. Set
 \begin{equation}
 \begin{gathered}
  q=r-9,\qquad
@@ -148,69 +147,42 @@ We now fix a nonsquare integer $r\geq10$ and a hypothetical universal system $\m
 \end{gathered}
 \label{eq:rho}
 \end{equation}
-Put
+Choose a rational number $\Delta$ with $0<\Delta<1/2$ and a real number $\lambda\in(0,1)$ such that
+\begin{equation}\label{eq:lambda}
+ \rho+\frac{\Delta\rho}{9}<\lambda\rho_*-9(1-\lambda).
+\end{equation}
+This is possible because the left side tends to $\rho$ as $\Delta\to0$ and the right side tends to $\rho_*>\rho$ as $\lambda\to1$. These choices depend only on $r$ and the ratio $d/m$. By \cref{lem:universal}, $\mathsf U_r(Nd,Nm)$ also holds for every $N\ge1$, with the same ratio. Replacing $(d,m)$ by such a multiple, we may and do assume
+\begin{equation}\label{eq:scaling}
+ q(1-\lambda)m\ge1.
+\end{equation}
+The constant $\lambda$ and the inequality \eqref{eq:scaling} are used only in \cref{sec:interpolation}, where they absorb rounding errors. With $(d,m)$ now fixed, put
 \[
  h=3(d-3m)=m\rho>0,\qquad u_0=\lfloor d/3\rfloor\geq m.
 \]
 
-Set $x_0=1/2$ and choose a rational number $\Delta$ such that
+Set $x_0=1/2$ and choose nine distinct real numbers $x_1,\ldots,x_9$ with
 \begin{equation}
- 0<\Delta<x_0,\qquad
- \rho+\frac{\Delta\rho}{9}<\rho_*.
-\label{eq:delta}
-\end{equation}
-The strict slope gap leaves an interval of such choices. Rationality of $\Delta$ will keep the Laurent exponent intervals away from integral endpoints.
-
-Choose nine distinct real numbers $x_i$ with
-\begin{equation}
-\begin{gathered}
- 0<x_i<x_0,\qquad \sum_{i=1}^{9}(x_0-x_i)=\Delta,\\
- \eta=\frac{\sum_{i=1}^{9}x_i+\rho_*}{3},\qquad
- z_i=\tau^{x_i}\ (1\leq i\leq9),\qquad z_0=\tau^{x_0}.
-\end{gathered}
+ 0<x_i<x_0,\qquad \sum_{i=1}^{9}(x_0-x_i)=\Delta,
 \label{eq:marked-parameters}
 \end{equation}
-For example, take $x_i=x_0-i\Delta/45$. The quantities $\rho,\Delta,x_i,\eta$ can be kept unchanged under a common multiple of $(d,m)$, whereas $h,u_0$ and the coefficient spaces depend on the actual pair. We keep this pair fixed while taking the collision on each curve and the subsequent limit in $\tau$.
-
-For each $0<\tau<1$, use \cref{lem:cubic-embedding} to identify $X_\tau$ with a plane cubic $B$, with the holomorphic identification
+for example $x_i=x_0-i\Delta/45$. Put
 \[
- L=\mathcal{O}_B(1)=D(3,\tau^\eta),\qquad M=L^3.
+ \eta=\frac13\Bigl(\sum_{i=1}^{9}x_i+\rho_*\Bigr),\qquad
+ z_i=\tau^{x_i}\quad(0\leq i\leq9).
 \]
-Let $a_i$ be the point represented by $z_i$ and put $P=a_1+\cdots+a_9$. These points and the point represented by $z_0$ are distinct: their exponents lie in $(0,1)$, and two lifts represent the same point only if their exponents differ by an integer.
+For each $\tau\in(0,1)$, \cref{lem:cubic-embedding} identifies $X_\tau$ with a smooth plane cubic $B$ such that
+\[
+ L=\mathcal{O}_B(1)=D(3,\tau^\eta),\qquad M=L^3=D(9,\tau^{3\eta}).
+\]
+Let $a_i\in B$ be the point represented by $z_i$ for $1\le i\le9$, and put $P=a_1+\cdots+a_9$. These nine points and the point represented by $z_0$ are distinct: their exponents $x_i$ are distinct and lie in $(0,1)$, while $\tau^x$ and $\tau^{x'}$ represent the same point only if $x-x'\in\mathbb{Z}$.
 
 In the covering-space frame, the section
 \[
  \Pi(z)=\prod_{i=1}^{9}\Theta(z/z_i)
 \]
-has divisor $P$ and gives an identification
-\[
- \mathcal{O}_B(P)=D\left(9,-\tau^{\sum_i x_i}\right)
-\]
-under which the canonical section $\sigma_P$ is represented by $\Pi(z)$. Thus the bundles already used in the construction are
-\[
- A=M\otimes\mathcal{O}_B(-P),\qquad T=L^{d-3m}.
-\]
-Since $3\eta=\sum_i x_i+\rho_*$, we have
+has divisor $P$ and lies in $D(9,-\tau^{\sum_ix_i})$. We use it to identify $\mathcal{O}_B(P)=D(9,-\tau^{\sum_ix_i})$, so that $\sigma_P$ is represented by $\Pi$. Since $3\eta=\sum_ix_i+\rho_*$, the bundles of \cref{sec:twist} become
 \[
  A=D(0,-\tau^{\rho_*}),\qquad
- \deg T=h,\qquad
- T\otimes A^m=L^d\otimes\mathcal{O}_B(-mP).
+ T=D\bigl(h,\tau^{(d-3m)\eta}\bigr).
 \]
-These identifications use the covering-space frames and their tensor products. We retain the displayed powers of $\tau$ as written, without replacing the multiplier presentations by isomorphic ones.
-
-A cubic equation identifies the normal bundle of $B$ with $M=L^3$. Its differential at each point surjects onto the normal fiber, so every scalar specified in the chosen covering-space frame is an allowed normal displacement in \cref{prop:normal-polynomial}. Rescaling the cubic equation does not restrict those choices. All constructions are made for each fixed $\tau$; their algebraic dependence on $\tau$ is not required.
-
-Denote the resulting polynomial space by $\mathcal{W}_\tau$. By \cref{lem:torus-sections}, its first $m+1$ coefficient blocks have degree and dimension $h$. For $j>m$, the dimension is $3(d-3j)$ when $d-3j>0$, and is one when $d-3j=0$. In the last case the source is $H^0(B,\mathcal{O}_B)=\mathbb{C}$, since $B$ is compact and connected.
-
-Near the point represented by $(z,v)=(z_0,1)$, use coordinates
-\begin{equation}
- z=z_0e^x,\qquad v=e^y.
-\label{eq:local-chart}
-\end{equation}
-Choose the $x$-disk small enough to map injectively to $B$ and avoid $P$, and the $y$-disk small enough that $e^y$ is injective. In the fixed covering-space frame of $T\otimes A^m$, the scalar expression is
-\[
- \widetilde F(x,y)=\sum_{j=0}^{u_0}g_j(z_0e^x)e^{jy}.
-\]
-Here $g_j(z)$ denotes the holomorphic function in its covering-space frame; all summands take values in the same bundle.
-
-For every fixed $\tau\in(0,1)$ and every $q$ distinct positions $\xi_1,\ldots,\xi_q$ sufficiently near zero, apply \cref{prop:necessary-W} in this disk and the fixed frame of $A$. It gives a nonzero $\widetilde F\in\mathcal{W}_\tau$ of multiplicity at least $m$ at each $(x,y)=(\xi_\alpha,0)$, since $v=1$ corresponds to $y=0$. The existence is pointwise in $\tau$ and in the tuple of positions; the collision will use no simultaneous choice of sections.
+The choice of $\eta$ was made precisely so that the multiplier of $A$ is $-\tau^{\rho_*}$: for $j\le m$, each increase of the fibre degree $j$ by one then lowers the window of Laurent exponents of the coefficient of $v^j$ by exactly $\rho_*$ (see \eqref{eq:Uj}). All constructions are made separately for each $\tau$; we denote by $\mathcal{W}_\tau$ the space $\mathcal{W}$ of \cref{sec:twist} for this cubic and these nine points.

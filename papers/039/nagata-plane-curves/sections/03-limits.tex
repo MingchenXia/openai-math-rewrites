@@ -1,234 +1,203 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
-\section{Colliding points and degenerating sections}
+\section{Collision and degeneration}
 \label{sec:limits}
 
-We turn the multiplicities at the remaining $q$ points into derivative conditions at one point of $\Tot(A)$. Universal existence will force these conditions to have a nonzero solution in $\mathcal{W}_\tau$. We then choose bases whose derivative matrices have an explicit limit as $\tau\to0^+$. \Cref{sec:interpolation} will prove full column rank when the common multiplicity is sufficiently large at a fixed ratio $d/m$.
+We keep the standing assumptions of \cref{sec:setup}. For each fixed $\tau$, we let the $q$ points $a_{10},\ldots,a_r$ of \cref{prop:necessary-W} collide. This produces a nonzero element of $\mathcal{W}_\tau$ satisfying a fixed set of derivative conditions at one point (\cref{lem:collision}). We then choose bases of $\mathcal{W}_\tau$ in which the matrix of these conditions has an explicit limit as $\tau\to0^+$ (\cref{prop:matrix-limit}). The collision takes place on each fixed curve, before the limit in $\tau$, so nothing has to depend continuously on $\tau$.
 
-All choices from \cref{sec:elliptic}, including $d,m,q,h,u_0$ and $\rho,\rho_*,\Delta,x_i,x_0,\eta$, remain fixed. The collision takes place with $\tau$ fixed, before the matrix limit in $\tau$.
+\subsection{Collision on a fixed curve}
 
-\subsection{Collision on a fixed surface}
+The collision is an instance of the study of limits of fat-point conditions; compare Evain~\cite[Sections~2 and~6]{Evain2007}. We prove the statement we need directly.
 
-The collision below belongs to the broader study of limits of fat-point conditions; compare Evain~\cite[Sections~2 and~6]{Evain2007}. We prove the particular local constraint directly.
-
-For each fixed $\tau$, use the coordinates and the frame in \eqref{eq:local-chart}. If $F\in\mathcal{W}_\tau$ has coefficients $g_j$, write its scalar expression in this chart as
+Fix $\tau$, and let $v$ be the fibre coordinate of $A$ in its covering-space frame. Near the point of $\Tot(A)$ represented by $(z,v)=(z_0,1)$ we use the coordinates
+\begin{equation}
+ z=z_0e^x,\qquad v=e^y,
+\label{eq:local-chart}
+\end{equation}
+on a polydisk so small that $x\mapsto z_0e^x$ maps the $x$-disk injectively into $B\setminus P$ and $y\mapsto e^y$ is injective. Let $F\in\mathcal{W}_\tau$ have coefficients $g_j$, and let $g_j(z)$ also denote the holomorphic function on $\mathbb{C}^*$ representing $g_j$ in the covering-space frame. In the covering-space frame of $T\otimes A^m$, the scalar expression of $F$ is
 \[
  H_F(x,y)=\sum_{j=0}^{u_0}g_j(z_0e^x)e^{jy}.
 \]
-Define the finite index set
+This is an entire function of $(x,y)\in\mathbb{C}^2$, and on the polydisk it is a local expression of $F$. Define the finite index set
 \[
  \mathcal{I}=\{(\ell,b)\in\mathbb{Z}_{\geq0}^2:
                    0\leq b<m,\quad 0\leq\ell<q(m-b)\}
 \]
-and the linear map $J_\tau:\mathcal{W}_\tau\longrightarrow\mathbb{C}^{\mathcal{I}}$ whose coordinates are
+and the linear map $J_\tau:\mathcal{W}_\tau\to\mathbb{C}^{\mathcal{I}}$ with coordinates
 \begin{equation}
  (J_\tau F)_{\ell,b}
    =\left.\partial_x^\ell\partial_y^b H_F(x,y)\right|_{(0,0)},
  \qquad 0\leq b<m,\quad 0\leq\ell<q(m-b).
  \label{eq:jet-rows}
 \end{equation}
-The value bundle is expressed in one fixed local frame when these derivatives are taken.
 
-\begin{lemma}
-\label{lem:collision}
-If $\mathsf U_r(d,m)$ holds, then $\ker J_\tau\neq\{0\}$ for every fixed $\tau\in(0,1)$.
-\end{lemma}
-
-\begin{proof}
-Fix $\tau$. Choose a sequence of ordered tuples $(\xi_{1,\nu},\ldots,\xi_{q,\nu})$ of distinct points in the $x$-coordinate disk, all tending to zero. By \cref{prop:necessary-W}, there is a nonzero $F_\nu\in\mathcal{W}_\tau$ with multiplicity at least $m$ at every $(\xi_{a,\nu},0)$.
-
-Fix a basis of the finite-dimensional space $\mathcal{W}_\tau$ and normalize the coefficient vector of each $F_\nu$ to have Euclidean norm one. A subsequence converges to a unit vector, defining a nonzero $F_0\in\mathcal{W}_\tau$: the coefficient blocks in \eqref{eq:coefficient-spaces} form a direct sum. As the basis and chart are fixed, coefficient convergence gives locally uniform convergence of $H_{F_\nu}$ and all of its derivatives.
-
-For $0\leq b<m$, set
-\[
- h_{b,\nu}(x)=\partial_y^b H_{F_\nu}(x,0),
- \qquad h_{b,0}(x)=\partial_y^b H_{F_0}(x,0).
-\]
-Multiplicity at least $m$ at $(\xi_{a,\nu},0)$ implies
-\[
- \ord_{\xi_{a,\nu}}h_{b,\nu}\geq m-b
- \qquad (1\leq a\leq q).
-\]
-If $h_{b,0}$ is identically zero, all of its required jets already vanish. Otherwise choose a small closed disk centered at zero, contained in the coordinate disk, on which $h_{b,0}$ has no zeros except possibly at zero and has none on the boundary. For all sufficiently large $\nu$, every $\xi_{a,\nu}$ is inside this disk, and uniform convergence on its boundary implies that $h_{b,\nu}$ and $h_{b,0}$ have the same number of zeros there, counted with multiplicity. The argument principle, or Rouch\'e's Theorem, therefore gives
-\[
- \ord_0 h_{b,0}\geq q(m-b).
-\]
-This holds for every $b<m$, and is exactly $J_\tau F_0=0$.
-\end{proof}
-
-The rows in \eqref{eq:jet-rows} describe a local ideal. If the distinct centers are $(\xi_a,0)$ and $Q(x)=\prod_{a=1}^q(x-\xi_a)$, write a local holomorphic function as $\sum_{b\geq0}h_b(x)y^b$. The multiplicity conditions require $Q^{m-b}$ to divide $h_b$ for $b<m$. When the centers collide, the corresponding limiting conditions are divisibility by $x^{q(m-b)}$, or membership in $(x^q,y)^m$. Their number is
+These conditions describe $q$ fat points of multiplicity $m$ colliding along the curve $y=0$. If $\xi_1,\ldots,\xi_q$ are distinct and $Q(x)=\prod_{\alpha=1}^q(x-\xi_\alpha)$, a holomorphic function $\sum_{b\ge0}\phi_b(x)y^b$ has multiplicity at least $m$ at every $(\xi_\alpha,0)$ only if $Q^{m-b}$ divides $\phi_b$ for $b<m$. When the $\xi_\alpha$ tend to $0$, these conditions become divisibility of $\phi_b$ by $x^{q(m-b)}$, that is, membership in the ideal $(x^q,y)^m$, and their number is
 \[
  |\mathcal{I}|=\sum_{b=0}^{m-1}q(m-b)=\frac{qm(m+1)}2.
 \]
-\cref{lem:collision} establishes these conditions for a nonzero limit. It remains to compute the matrix of $J_\tau$ in bases suited to $\tau\to0^+$.
+The next lemma makes this precise in the finite-dimensional space $\mathcal{W}_\tau$.
 
-\subsection{A common chart and normalized theta sections}
+\begin{lemma}
+\label{lem:collision}
+For every $\tau\in(0,1)$, $\ker J_\tau\neq\{0\}$.
+\end{lemma}
 
-Although the tori vary, one polydisk in $(x,y)$ is a valid chart for all sufficiently small positive $\tau$. Fix $R$ with $0<R<\pi/2$, and let
+\begin{proof}
+Fix $\tau$, and choose ordered $q$-tuples $(\xi_{1,\nu},\ldots,\xi_{q,\nu})$ of distinct points of the $x$-disk, tending to $0$ as $\nu\to\infty$. By \cref{prop:necessary-W}, applied with the covering-space frame of $A$ and the points represented by $z_0e^{\xi_{\alpha,\nu}}$, there is a nonzero $F_\nu\in\mathcal{W}_\tau$ of multiplicity at least $m$ at every $(\xi_{\alpha,\nu},0)$; recall that $v=1$ corresponds to $y=0$.
+
+Fix a basis of $\mathcal{W}_\tau$ and normalize the coefficient vector of each $F_\nu$ to have norm one. A subsequence converges to a unit vector, which defines a nonzero $F_0\in\mathcal{W}_\tau$, and along it $H_{F_\nu}\to H_{F_0}$ locally uniformly together with all derivatives. For $0\leq b<m$ put
 \[
- \delta_P=\min_{1\leq i\leq9}
-           \{x_0-x_i,\,1-(x_0-x_i)\}>0.
+ \phi_{b,\nu}(x)=\partial_y^b H_{F_\nu}(x,0),
+ \qquad \phi_{b}(x)=\partial_y^b H_{F_0}(x,0).
 \]
-For small enough $\tau$, require $|\log\tau|>2R$ and $\delta_P|\log\tau|>R$. If $z_0e^x$ and $z_0e^{x'}$, with $|x|,|x'|<R$, represent the same point of $X_\tau$, then
-\[
- x'-x=a\log\tau+2\pi\mathrm{i}b\qquad(a,b\in\mathbb{Z}).
-\]
-The bounds on the real and imaginary parts force $a=b=0$. Thus this disk maps injectively to $X_\tau$. If a point of the disk represented a point of $P$, its real coordinate would satisfy
-\[
- \operatorname{Re}x=(x_i-x_0+a)\log\tau
- \qquad\text{for some }i\text{ and }a\in\mathbb{Z},
-\]
-whose absolute value is at least $\delta_P|\log\tau|>R$. Hence the disk avoids $P$. The covering-space frame trivializes $A$ there, and $v=e^y$ is injective for $|y|<R$. Thus \eqref{eq:local-chart} gives the common polydisk $|x|,|y|<R$ around the marked point on $\Tot(A)$. We continue to use the covering-space frames of \cref{sec:elliptic}.
+Multiplicity at least $m$ at $(\xi_{\alpha,\nu},0)$ gives $\ord_{\xi_{\alpha,\nu}}\phi_{b,\nu}\geq m-b$ for $1\leq\alpha\leq q$. If $\phi_b\not\equiv0$, choose a closed disk centred at $0$ inside the $x$-disk on which $\phi_b$ has no zero except possibly at $0$. For large $\nu$ all $\xi_{\alpha,\nu}$ lie in this disk, and by the argument principle (Rouch\'e's theorem) $\phi_{b,\nu}$ and $\phi_b$ have the same number of zeros there, counted with multiplicity. Hence $\ord_0\phi_b\geq q(m-b)$, which holds trivially if $\phi_b\equiv0$. For all $b<m$ together, this says exactly that $J_\tau F_0=0$.
+\end{proof}
+
+\subsection{Normalized theta sections}
+
+To compute $J_\tau$ as $\tau\to0^+$, we normalize theta sections at the point $z_0=\tau^{x_0}$. The factor $\tau^{-x_0K}$ below makes the term $z^K$ equal to $e^{Kx}$ at $z=z_0e^x$, and the condition $U<K<U+n$ makes this term dominate the others in its residue class.
 
 \begin{lemma}
 \label{lem:theta-limit}
-Fix an integer $n>0$, a real number $\sigma$, and a complex number $\epsilon$ with $|\epsilon|=1$. Put $U=\sigma-x_0n$ and assume $U\notin\mathbb{Z}$. For each integer $K$ with $U<K<U+n$, there is a section $s_{K,\tau}$ of $D(n,\epsilon\tau^\sigma)$ obtained from the Laurent recurrence \eqref{eq:laurent-recurrence} by setting the coefficient of $z^K$ equal to $\tau^{-x_0K}$ and all other residue classes modulo $n$ equal to zero. These $n$ sections form a basis. In the local covering-space frame their expressions are
+Fix an integer $n>0$, a real number $\sigma$, and a complex number $\epsilon$ with $|\epsilon|=1$. Put $U=\sigma-x_0n$ and assume $U\notin\mathbb{Z}$. For each integer $K$ with $U<K<U+n$, let $s_{K,\tau}$ be the section of $D(n,\epsilon\tau^\sigma)$ given by \cref{lem:torus-sections} whose coefficient of $z^K$ is $\tau^{-x_0K}$ and whose coefficients outside $K+n\mathbb{Z}$ vanish. These $n$ sections form a basis, and
 \begin{equation}
  s_{K,\tau}(z_0e^x)
   =\sum_{p\in\mathbb{Z}}\epsilon^{-p}
      \tau^{p(K-U)+np(p-1)/2}e^{(K+np)x}
-  \longrightarrow e^{Kx}.
+  \longrightarrow e^{Kx}
+  \qquad(\tau\to0^+).
  \label{eq:normalized-theta}
 \end{equation}
-The convergence is uniform on each compact subset of the complex $x$-plane, and the same is true after any fixed number of $x$-derivatives. Moreover,
-\[
- \Pi(z_0e^x)\longrightarrow1
-\]
-with the same uniform holomorphic and derivative convergence.
+Moreover, $\Pi(z_0e^x)\to1$. Both convergences are uniform on compact subsets of the complex $x$-plane, together with all $x$-derivatives.
 \end{lemma}
 
 \begin{proof}
-Because $U\notin\mathbb{Z}$, the interval $(U,U+n)$ contains $n$ integers, one in each residue class modulo $n$. The chosen starting coefficients therefore give a basis by \cref{lem:torus-sections}. The recurrence yields
+Because $U\notin\mathbb{Z}$, the interval $(U,U+n)$ contains exactly one integer in each residue class modulo $n$, so the $s_{K,\tau}$ form a basis by \cref{lem:torus-sections}. By \eqref{eq:laurent-recurrence} with $\gamma=\epsilon\tau^\sigma$, the coefficient of $z^{K+np}$ is
 \[
- c_{K+np}=\tau^{-x_0K}\epsilon^{-p}
-             \tau^{-\sigma p+pK+np(p-1)/2}.
+ \tau^{-x_0K}\epsilon^{-p}\tau^{-\sigma p+pK+np(p-1)/2},
 \]
-Substitution of $z=z_0e^x=\tau^{x_0}e^x$ gives the series in \eqref{eq:normalized-theta}.
+and substituting $z=\tau^{x_0}e^x$ gives the series in \eqref{eq:normalized-theta}.
 
-Write $a=K-U\in(0,n)$ and $\delta=\min\{a,n-a\}>0$. For each integer $t\geq1$, the exponent of $\tau$ in the term with $p=t$ is
+Put $\kappa=K-U\in(0,n)$ and $\delta=\min\{\kappa,n-\kappa\}>0$. For $t\geq1$, the exponent of $\tau$ in the term with $p=t$ is $t\kappa+nt(t-1)/2$, and in the term with $p=-t$ it is $t(n-\kappa)+nt(t-1)/2$; both are at least $\delta t$. Hence, on the disk $|x|\leq R$, the terms with $p\neq0$ have total absolute value at most
 \[
- ta+\frac{nt(t-1)}2,
+ 2e^{|K|R}\sum_{t\geq1}\bigl(e^{nR}\tau^\delta\bigr)^t,
 \]
-and in the term with $p=-t$ it is
-\[
- t(n-a)+\frac{nt(t-1)}2.
-\]
-Both are at least $\delta t$. Their quadratic growth gives normal convergence on compact $x$-disks for each fixed $\tau$, permitting termwise differentiation. On $|x|\leq R'$, the contribution of all terms with $p\neq0$ to the derivative of order $c\geq0$ has absolute value at most
-\[
- 2e^{|K|R'}\sum_{t\geq1}(|K|+nt)^c
-              \bigl(e^{nR'}\tau^\delta\bigr)^t.
-\]
-For sufficiently small $\tau$, the quantity in parentheses is at most $1/2$. The sum is then bounded by a constant, depending only on $R',c,n,K$, times $\tau^\delta$, and tends to zero. The $p=0$ term is $e^{Kx}$. This proves the asserted convergence of the sections and all fixed derivatives on any compact disk.
+which tends to $0$ as $\tau\to0^+$, while the term with $p=0$ is $e^{Kx}$.
 
-For the product, put $a_i=x_0-x_i\in(0,1)$. The factors of $\Theta(\tau^{a_i}e^x)$ differ from $1$ by terms whose total absolute value on $|x|\leq R'$ is at most
+For the product, put $\beta_i=x_0-x_i\in(0,1)$, so that $\Pi(z_0e^x)=\prod_{i=1}^9\Theta(\tau^{\beta_i}e^x)$. On $|x|\leq R$, the factors of $\Theta(\tau^{\beta_i}e^x)$ in \eqref{eq:theta-product} differ from $1$ by amounts whose sum is at most
 \[
- e^{R'}\left(\sum_{p=0}^\infty\tau^{p+a_i}
-                  +\sum_{p=1}^\infty\tau^{p-a_i}\right)
- =\frac{e^{R'}}{1-\tau}
-                  \bigl(\tau^{a_i}+\tau^{1-a_i}\bigr).
+ e^{R}\Bigl(\sum_{p\geq0}\tau^{p+\beta_i}+\sum_{p\geq1}\tau^{p-\beta_i}\Bigr)
+ =\frac{e^{R}}{1-\tau}\bigl(\tau^{\beta_i}+\tau^{1-\beta_i}\bigr).
 \]
-Summing over the nine indices gives a quantity $S_{R'}(\tau)$ tending to zero. The elementary product bound
+Let $S_R(\tau)$ be the sum of these bounds over $i$; it tends to $0$. The elementary inequality
 \[
- \left|\prod_\nu(1+u_\nu)-1\right|
-       \leq\exp\left(\sum_\nu|u_\nu|\right)-1
+ \Bigl|\prod_\nu(1+u_\nu)-1\Bigr|\leq\exp\Bigl(\sum_\nu|u_\nu|\Bigr)-1,
 \]
-holds for an absolutely summable family by passage from finite products. It bounds $|\Pi(z_0e^x)-1|$ uniformly by $\exp(S_{R'}(\tau))-1$. The product converges normally on compact disks for each $\tau$, so its expressions are holomorphic. Applying the uniform bound on a slightly larger disk and then using Cauchy's derivative estimates proves convergence of every fixed derivative on the original disk.
+valid for absolutely summable families, gives $|\Pi(z_0e^x)-1|\leq\exp(S_R(\tau))-1$ on $|x|\leq R$.
+
+Both convergences are therefore uniform on compact sets, and Cauchy's estimates give the convergence of all derivatives.
 \end{proof}
 
-\subsection{Bases for the polynomial spaces}
+\subsection{Theta bases of the polynomial spaces}
 
-We now apply \cref{lem:theta-limit} to the actual coefficient spaces of $\mathcal{W}_\tau$. For $0\leq j\leq m$, their bundle is
+We now choose bases of the blocks of $\mathcal{W}_\tau$, using $t_+=\max\{t,0\}$. For $0\le j\le u_0$ with $d-3j>0$, put
+\[
+ n_j=h-9(j-m)_+.
+\]
+For $0\leq j\leq m$, the block $V_j$ is the space of sections of
 \[
  T\otimes A^{m-j}
   =D\bigl(h,(-1)^{m-j}
-      \tau^{(d-3m)\eta+(m-j)\rho_*}\bigr).
+      \tau^{(d-3m)\eta+(m-j)\rho_*}\bigr),
 \]
-Since $\eta-3x_0=(\rho_*-\Delta)/3$, its interval parameter is
-\[
- U_j=\frac h9(\rho_*-\Delta)+(m-j)\rho_*.
-\]
-For $m<j\leq u_0$ with $d-3j>0$, the space in \eqref{eq:coefficient-spaces} is the image of the sections of
+of degree $n_j=h$. For $m<j\leq u_0$ with $d-3j>0$, it is $\Pi^{j-m}$ times the space of sections of
 \[
  L^{d-3j}=D\bigl(n_j,\tau^{(d-3j)\eta}\bigr),
- \qquad n_j=3(d-3j)=h-9(j-m)>0,
+ \qquad n_j=3(d-3j).
 \]
-under multiplication by $\Pi^{j-m}$. The interval parameter for this source bundle is
-\[
- U_j=\frac{n_j}{9}(\rho_*-\Delta).
-\]
-These parameters are irrational. Indeed, after substituting $\rho_*=3(\sqrt r-3)$, the coefficient of $\sqrt r$ in either expression is the positive integer $d-3j$, and the remaining terms are rational because $\Delta\in\mathbb{Q}$. In particular,
+If $3$ divides $d$, there is one more block, in fibre degree $j=d/3>m$; it is spanned by $\Pi^{d/3-m}v^{d/3}$, since $H^0(B,\mathcal{O}_B)=\mathbb{C}$.
+
+We apply \cref{lem:theta-limit} to the bundles $T\otimes A^{m-j}$ and $L^{d-3j}$ above. By the definition of $\eta$ and \eqref{eq:marked-parameters}, $\eta-3x_0=(\rho_*-\Delta)/3$. Hence the parameter $U=\sigma-x_0n$ of the lemma is $\frac h9(\rho_*-\Delta)+(m-j)\rho_*$ in the first case and $\frac{n_j}{9}(\rho_*-\Delta)$ in the second. Substituting $n_j=h-9(j-m)$ in the second case shows that both are given by
+\begin{equation}\label{eq:Uj}
+ U_j=U_0-\rho_*j+\Delta(j-m)_+,
+ \qquad
+ U_0=\frac h9(\rho_*-\Delta)+m\rho_*.
+\end{equation}
+These parameters are irrational: after substituting $\rho_*=3\sqrt r-9$, the coefficient of $\sqrt r$ in $U_j$ is $h/3+3m-3j=d-3j>0$, and the remaining terms are rational because $\Delta\in\mathbb{Q}$. In particular,
 \begin{equation}
  U_j\notin\mathbb{Z}\qquad
  (0\leq j\leq u_0,\ d-3j>0).
  \label{eq:nonintegral}
 \end{equation}
 
-The finite exponent set is
+Accordingly, define the finite \emph{exponent set}
 \begin{equation}
-\begin{split}
- \mathcal{S}={}&
-  \bigcup_{j=0}^{m}
-    \left\{(j,K):K\in\mathbb{Z},\quad
-        U_j<K<U_j+h\right\}
- \\
- &{}\cup
-  \bigcup_{\substack{m<j\leq u_0\\d-3j>0}}
-    \left\{(j,K):K\in\mathbb{Z},\quad
-        U_j<K<U_j+n_j\right\}
- \\
- &{}\cup
-  \left\{(j,0):m<j\leq u_0,\quad d-3j=0\right\},
- \qquad n_j=h-9(j-m).
-\end{split}
+ \mathcal{S}=
+ \bigl\{(j,K)\in\mathbb{Z}^2:
+   0\leq j\leq u_0,\ d-3j>0,\ U_j<K<U_j+n_j\bigr\}
+ \cup
+ \bigl\{(d/3,0):3\mid d\bigr\}.
 \label{eq:exponent-set}
 \end{equation}
-All indices $j$ in this definition are integers. The last set is empty unless $3$ divides $d$, and otherwise consists of the single pair $(d/3,0)$. Because $d>3m$, that pair has $j>m$.
-
-For a pair $(j,K)$ in the first union, choose the normalized section from \cref{lem:theta-limit} in $H^0(B,T\otimes A^{m-j})$ as the coefficient of $v^j$. For a pair in the second union, choose the normalized section in $H^0(B,L^{d-3j})$, multiply it by $\Pi^{j-m}$, and use the result as the coefficient of $v^j$. For the last union, use $\Pi^{j-m}$ as the coefficient of $v^j$: the source space is $H^0(B,L^0)=\mathbb{C}$, with basis the constant section $1$. Denote the resulting fiber polynomials by $E_{j,K,\tau}$.
-
-Each choice gives a basis of its coefficient block. For $j>m$, multiplication by $\Pi^{j-m}$ is injective, since $\Pi$ is nonzero on $B\setminus P$, and its image is the block by definition. The different powers $v^j$ form a direct sum. Hence
+For $(j,K)\in\mathcal{S}$, let $E_{j,K,\tau}\in\mathcal{W}_\tau$ be the following element, concentrated in fibre degree $j$:
 \[
- \{E_{j,K,\tau}:(j,K)\in\mathcal{S}\}
+ E_{j,K,\tau}=
+ \begin{cases}
+ s_{K,\tau}v^j,&j\leq m,\\
+ \Pi^{j-m}s_{K,\tau}v^j,&j>m,\ d-3j>0,\\
+ \Pi^{j-m}v^j,&j=d/3,
+ \end{cases}
 \]
-is a basis of $\mathcal{W}_\tau$ for every $\tau\in(0,1)$. There are no duplicate pairs, and the index set is independent of $\tau$.
+where $s_{K,\tau}$ is the normalized section of \cref{lem:theta-limit} for $T\otimes A^{m-j}$ or $L^{d-3j}$, respectively.
 
-The block dimensions also give the useful identity
-\[
- |\mathcal{S}|=\dim\mathcal{W}_\tau
- =\binom{d+2}{2}-9\binom{m+1}{2}.
-\]
-To see this, sum the dimensions $3(d-3j)$ of $H^0(B,L^{d-3j})$ for $d-3j>0$ and add one when $3$ divides $d$. The result is $\binom{d+2}{2}$. For $j<m$, the coefficient condition in \eqref{eq:nine-zeros} reduces the block dimension by $9(m-j)$; their sum is $9\binom{m+1}{2}$.
-
-In the common local chart, the scalar expressions of this basis satisfy
+\begin{lemma}
+\label{lem:theta-basis}
+For every $\tau\in(0,1)$, the elements $E_{j,K,\tau}$ with $(j,K)\in\mathcal{S}$ form a basis of $\mathcal{W}_\tau$. As $\tau\to0^+$,
 \[
  H_{E_{j,K,\tau}}(x,y)\longrightarrow e^{Kx+jy}
  \qquad((j,K)\in\mathcal{S})
 \]
-locally uniformly, together with all fixed mixed derivatives. For the first union this is \eqref{eq:normalized-theta} times $e^{jy}$. For the second union, the additional factor $\Pi(z_0e^x)^{j-m}$ tends to $1$ with all derivatives by \cref{lem:theta-limit}; the exponent $j-m$ is fixed. The same product assertion proves the claim for the degree-zero case with $K=0$. As $\mathcal{S}$ is finite, all of these convergences can be taken on one fixed smaller polydisk and for the same sufficiently small values of $\tau$.
+uniformly on compact subsets of $\mathbb{C}^2$, together with all partial derivatives.
+\end{lemma}
 
-\subsection{The limiting jet matrix}
+\begin{proof}
+By \cref{lem:theta-limit} and \eqref{eq:nonintegral}, the sections $s_{K,\tau}$ with $U_j<K<U_j+n_j$ form a basis of the relevant space of sections. Multiplication by $\Pi^{j-m}$ is injective, so for each $j$ the elements $E_{j,K,\tau}$ form a basis of the block $V_jv^j$; as $\mathcal{W}_\tau$ is the direct sum of its blocks, the first claim follows. For the second, $H_{E_{j,K,\tau}}(x,y)$ is the product of $s_{K,\tau}(z_0e^x)$ (omitted when $j=d/3$, in which case $K=0$), of $\Pi(z_0e^x)^{(j-m)_+}$ and of $e^{jy}$. By \cref{lem:theta-limit}, the first two factors converge uniformly on compact sets to $e^{Kx}$ and $1$, and Cauchy's estimates again give the convergence of all derivatives.
+\end{proof}
 
-Evaluation of monomials in exponent pairs is a useful way to express interpolation rank. Dumnicki~\cite[proof of Proposition~13]{Dumnicki2007} uses this principle to relate a one-point multiplicity matrix to polynomial evaluation on a diagram. Here the normalized theta sections produce the exponent pairs directly, with the derivative indices prescribed by the preceding collision.
+\begin{remark}
+Counting the basis gives
+\[
+ |\mathcal{S}|=\dim\mathcal{W}_\tau
+ =\binom{d+2}{2}-9\binom{m+1}{2}.
+\]
+Indeed, the blocks of fibre degree $j$ with $d-3j>0$ have dimension $3(d-3j)-9(m-j)_+$, and there is one more block of dimension one when $3\mid d$. The identity $\binom{e+2}2-\binom{e-1}2=3e$ shows that $\sum_{0\le j<d/3}3(d-3j)$, plus one when $3\mid d$, equals $\binom{d+2}{2}$, while $\sum_{j<m}9(m-j)=9\binom{m+1}{2}$. Since $|\mathcal{I}|=q\binom{m+1}{2}$, the map $J_\tau$ can be injective only if $\binom{d+2}{2}\le r\binom{m+1}2$, that is, only if the expected number of conditions imposed by $r$ points of multiplicity $m$ is at least the dimension of the space of forms of degree $d$. This count is the heuristic origin of the bound $d/m<\sqrt r$.
+\end{remark}
+
+\subsection{The limiting matrix}
+
+Evaluating monomials at exponent pairs is a convenient way to express interpolation rank. Dumnicki~\cite[proof of Proposition~13]{Dumnicki2007} uses this principle to relate a one-point multiplicity matrix to polynomial evaluation on a diagram. Here the normalized theta sections produce the exponent pairs directly, and the collision prescribes the derivative indices.
 
 \begin{proposition}
 \label{prop:matrix-limit}
-Choose fixed orderings of $\mathcal{I}$ and $\mathcal{S}$, and represent $J_\tau$ in the basis $E_{j,K,\tau}$ by the matrix $B_\tau$. These matrices have one fixed size and converge entrywise as $\tau\to0^+$ to the matrix
+Fix orderings of $\mathcal{I}$ and $\mathcal{S}$, and let $\Lambda_\tau$ be the matrix of $J_\tau$ in the basis $(E_{j,K,\tau})_{(j,K)\in\mathcal{S}}$. As $\tau\to0^+$, the matrices $\Lambda_\tau$ converge entrywise to
 \begin{equation}
- B_0=\bigl(K^\ell j^b\bigr)_
+ \Lambda_0=\bigl(K^\ell j^b\bigr)_
               {\substack{(\ell,b)\in\mathcal{I}\\ (j,K)\in\mathcal{S}}}.
  \label{eq:limiting-matrix}
 \end{equation}
-If $B_0$ has full column rank, then $J_\tau$ is injective for all sufficiently small positive $\tau$.
+If $\Lambda_0$ has full column rank, then $J_\tau$ is injective for all sufficiently small $\tau>0$.
 \end{proposition}
 
 \begin{proof}
-The basis construction gives $|\mathcal{S}|$ columns for every $\tau$, and the row set is the fixed set $\mathcal{I}$. The mixed-derivative convergence just established gives
+By \cref{lem:theta-basis},
 \[
- (B_\tau)_{(\ell,b),(j,K)}
+ (\Lambda_\tau)_{(\ell,b),(j,K)}
   =\left.\partial_x^\ell\partial_y^b
           H_{E_{j,K,\tau}}(x,y)\right|_{(0,0)}
-  \longrightarrow K^\ell j^b.
+  \longrightarrow
+  \left.\partial_x^\ell\partial_y^b e^{Kx+jy}\right|_{(0,0)}
+  =K^\ell j^b,
 \]
-Zeroth derivatives contribute the factor $1$, also when $K=0$ or $j=0$. This is \eqref{eq:limiting-matrix}. If $B_0$ has full column rank, some minor of size $|\mathcal{S}|$ has nonzero determinant. The corresponding determinant of $B_\tau$ converges to it and is therefore nonzero for all sufficiently small positive $\tau$. Thus $B_\tau$ has full column rank, and its linear map $J_\tau$ is injective.
+with the convention $0^0=1$. If $\Lambda_0$ has full column rank, one of its minors of size $|\mathcal{S}|$ is nonzero. The corresponding minor of $\Lambda_\tau$ converges to it and is therefore nonzero for all small $\tau>0$; then $\Lambda_\tau$ has full column rank and $J_\tau$ is injective.
 \end{proof}
 
-The factors $\tau^{-x_0K}$ may tend to zero or infinity, but for each $\tau>0$ they give invertible basis changes and preserve rank. \Cref{lem:collision} supplies a nonzero kernel separately for each fixed $\tau$; \cref{prop:matrix-limit} compares numerical matrices in the explicit bases. Thus no continuous choice of kernel vectors, or algebraic family of plane embeddings across $\tau=0$, is required. To contradict \cref{lem:collision}, it remains to prove full column rank of the corresponding limiting matrix for a sufficiently large common multiple of $(d,m)$.
+By \cref{lem:collision}, $J_\tau$ is never injective, so $\Lambda_0$ cannot have full column rank. \Cref{sec:interpolation} shows that it does, which is the desired contradiction.

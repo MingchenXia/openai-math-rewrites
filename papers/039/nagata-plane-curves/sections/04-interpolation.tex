@@ -2,7 +2,7 @@
 \section{Interpolation on the exponent set}
 \label{sec:interpolation}
 
-The columns of the limiting matrix \eqref{eq:limiting-matrix} are indexed by the exponent set $\mathcal S$. Its rows evaluate the monomials $K^\ell J^b$ with $0\le b<m$ and $0\le\ell<q(m-b)$. To show full column rank it suffices to interpolate arbitrary data on $\mathcal S$ with these monomials. We do this by bounding the number of horizontal rows of each size. We keep the notation of \cref{sec:elliptic}, in particular $q=r-9$ and $h=m\rho>0$.
+It remains to prove that the limiting matrix \eqref{eq:limiting-matrix} has full column rank. Its columns are indexed by the exponent set $\mathcal S$, and its rows are the restrictions to $\mathcal S$ of the monomials $K^\ell J^b$ with $0\le b<m$ and $0\le\ell<q(m-b)$, where $J$ is evaluated at the first coordinate. Full column rank therefore means that arbitrary data on $\mathcal S$ can be interpolated by these monomials. We do this row by row along the horizontal lines $K=\text{const}$ (\cref{lem:interpolation}), after bounding the number of rows of each size by enclosing $\mathcal S$ in a polygon. We keep the standing assumptions of \cref{sec:setup}.
 
 \subsection{Interpolation by horizontal rows}
 
@@ -32,26 +32,20 @@ Order the occupied heights $K_i$ so that their row sizes $N_i$ are nonincreasing
 They belong to $\mathcal P_{q,m}$ because the hypothesis gives $i\le q(m-N_i+1)$ and hence $\deg Q_i=i-1<q(m-b)$. Their evaluation matrix, with the points and polynomials both grouped by row, is block lower triangular. The $i$th diagonal block is the Vandermonde matrix of the first coordinates on that row multiplied by $Q_i(K_i)\ne0$. The blocks are invertible because those coordinates are distinct. This gives a square invertible evaluation matrix with one polynomial per point, proving surjectivity.
 \end{proof}
 
-
 \subsection{An enclosing polygon}
 
-Write $a=\rho_*=3(\sqrt r-3)>0$, and set
+Write $a=\rho_*=3(\sqrt r-3)$, recall the lower endpoint $U_0$ of the exponent window in fibre degree $0$ from \eqref{eq:Uj}, and normalize exponent pairs by
 \[
- U_0=\frac h9(a-\Delta)+ma,
- \qquad X=\frac jm,\qquad Y=\frac{K-U_0}{m}.
+ X=\frac jm,\qquad Y=\frac{K-U_0}{m}.
 \]
-Thus $U_0$ is the lower endpoint of the exponent interval for $j=0$. For $0<\lambda\le1$, and with $t_+=\max\{t,0\}$, define
+For $0<\lambda\le1$, define the polygon
 \begin{equation}\label{eq:enclosing-polygon}
  \mathcal{D}_\lambda
  =\bigl\{(X,Y)\in\mathbb{R}^2:
  X\ge0,\quad
  -aX\le Y\le-aX+\lambda a-9(X-\lambda)_+\bigr\}.
 \end{equation}
-By~\eqref{eq:delta}, we have $\rho+\Delta\rho/9<a$. Choose $0<\lambda<1$ sufficiently close to $1$ that
-\begin{equation}\label{eq:lambda}
- \rho+\frac{\Delta\rho}{9}<\lambda a-9(1-\lambda).
-\end{equation}
-This choice depends only on $r$, the ratio $d/m$, and $\Delta$. We will show that this inequality places $\mathcal{S}$ inside $m\mathcal{D}_\lambda+(0,U_0)$. The horizontal widths of this scaled, translated polygon will be at most $m\lambda<m$, and the heights supporting a slice of length at least $s$ will form an interval of length $q(m\lambda-s)$ for $0\le s\le m\lambda$.
+The polygon $\mathcal{D}_1$ is what the normalized exponent set would fill in the borderline case $\rho=\rho_*$, $\Delta=0$ (compare \eqref{eq:exponent-polygon} below), and its row counts just meet the hypotheses of \cref{lem:interpolation} (see \cref{lem:slice-profile}). The strict inequality $\rho<\rho_*$, in the form \eqref{eq:lambda}, places $\mathcal S$ inside the smaller polygon $m\mathcal{D}_\lambda+(0,U_0)$, and the room gained absorbs the rounding to integers.
 
 \begin{lemma}\label{lem:exponent-enclosure}
 Every pair $(j,K)\in\mathcal{S}$ satisfies
@@ -66,41 +60,31 @@ The region in~\eqref{eq:exponent-polygon} is contained in $\mathcal{D}_\lambda$.
 \end{lemma}
 
 \begin{proof}
-The index bound $j\le\lfloor d/3\rfloor$ gives $X\le d/(3m)=1+\rho/9$. For $j\le m$, the exponent interval is
+Since $j\le d/3$, we have $X\le d/(3m)=1+\rho/9$. If $d-3j>0$, then $U_j<K<U_j+n_j$, where by \eqref{eq:Uj}
 \[
- U_0-aj<K<U_0-aj+h,
+ U_j-U_0=-aj+\Delta(j-m)_+,
+ \qquad
+ n_j=h-9(j-m)_+=m\bigl(\rho-9(X-1)_+\bigr);
 \]
-which gives the first branches of the two bounds. For $j>m$ with $d-3j>0$, its length is $n=h-9(j-m)$ and its lower endpoint is $n(a-\Delta)/9$. The identities
+dividing by $m$ gives \eqref{eq:exponent-polygon}. The remaining pair $(d/3,0)$, present only when $3\mid d$, has $X=1+\rho/9$ and
 \[
- \frac n9(a-\Delta)-U_0=-aj+\Delta(j-m),
- \qquad n=h-9(j-m)
+ Y=-\frac{U_0}m=-a-\frac\rho9(a-\Delta)=-aX+\Delta(X-1);
 \]
-give the second branches after division by $m$.
+at this value of $X$ both bounds in \eqref{eq:exponent-polygon} equal $-aX+\Delta(X-1)$.
 
-If a degree-zero block occurs, its sole exponent is $(j,K)=(d/3,0)$, where $j=m+h/9$. Hence
-\[
- X=1+\rho/9,\qquad
- Y=-a-\frac\rho9(a-\Delta).
-\]
-Both bounds in~\eqref{eq:exponent-polygon} equal this value, so the endpoint is included.
-
-For containment, the lower bound is at least $-aX$. If $X\le1$, then~\eqref{eq:lambda} gives
-\[
- \lambda a-9(X-\lambda)_+
- \ge\lambda a-9(1-\lambda)>\rho.
-\]
-If $1\le X\le1+\rho/9$, subtracting the common term $-aX-9(X-1)$ from the upper bounds reduces their comparison to
-\[
- \rho+\Delta(X-1)
- \le\rho+\Delta\rho/9
- <\lambda a-9(1-\lambda),
-\]
-by~\eqref{eq:lambda}. Thus the entire region, including its endpoint, lies in $\mathcal{D}_\lambda$.
+For the containment, the lower bound in \eqref{eq:exponent-polygon} is at least $-aX$. For the upper bound, we use $(X-\lambda)_+\le(X-1)_++(1-\lambda)$, inequality \eqref{eq:lambda}, and $\Delta(X-1)_+\le\Delta\rho/9$:
+\begin{align*}
+ -aX+\lambda a-9(X-\lambda)_+
+ &\ge-aX+\lambda a-9(1-\lambda)-9(X-1)_+\\
+ &>-aX+\rho+\frac{\Delta\rho}9-9(X-1)_+\\
+ &\ge-aX+\rho+(\Delta-9)(X-1)_+.
+\end{align*}
+Thus the whole region lies in $\mathcal{D}_\lambda$.
 \end{proof}
 
 \subsection{Horizontal slices and integer rows}
 
-The length of a bounded interval is the difference of its endpoints; a singleton has length zero. When a required length is zero, we still require the slice to be nonempty.
+The length of a bounded interval is the difference of its endpoints; a singleton has length zero. A slice ``of length at least $s$'' is always required to be nonempty.
 
 \begin{lemma}\label{lem:slice-profile}
 We have $\mathcal{D}_\lambda=\lambda\mathcal{D}_1$. The nonempty horizontal slices of $\mathcal{D}_1$ have lengths
@@ -109,10 +93,10 @@ We have $\mathcal{D}_\lambda=\lambda\mathcal{D}_1$. The nonempty horizontal slic
  \begin{cases}
   1-Y/a,&0\le Y\le a,\\[1mm]
   1+Y/\bigl(a(1+a/9)\bigr),
-       &-a(1+a/9)\le Y\le0.
+       &-a(1+a/9)\le Y\le0,
  \end{cases}
 \]
-Their maximum length is one. For $0\le s\le m\lambda$, the heights of nonempty slices of $m\mathcal{D}_\lambda+(0,U_0)$ of length at least $s$ form the closed interval
+with maximum $w(0)=1$. For $0\le s\le m\lambda$, the heights of the slices of $m\mathcal{D}_\lambda+(0,U_0)$ of length at least $s$ form the closed interval
 \[
  \bigl[
  U_0-a(1+a/9)(m\lambda-s),\;
@@ -123,32 +107,18 @@ whose length is $q(m\lambda-s)$.
 \end{lemma}
 
 \begin{proof}
-Scaling both coordinates by $\lambda$ in~\eqref{eq:enclosing-polygon} gives $\mathcal{D}_\lambda=\lambda\mathcal{D}_1$. The lower boundary of $\mathcal{D}_1$ is $Y=-aX$ and its upper boundary is
-\[
- Y=\begin{cases}
- a(1-X),&0\le X\le1,\\
- (a+9)(1-X),&X\ge1.
- \end{cases}
-\]
-Thus its vertices are
+Scaling both coordinates by $\lambda$ in~\eqref{eq:enclosing-polygon} gives $\mathcal{D}_\lambda=\lambda\mathcal{D}_1$. The lower boundary of $\mathcal{D}_1$ is $Y=-aX$, and its upper boundary is $Y=a(1-X)$ for $0\le X\le1$ and $Y=(a+9)(1-X)$ for $X\ge1$, so its vertices are
 \[
  (0,0),\quad(0,a),\quad(1,0),\quad
  \bigl(1+a/9,-a(1+a/9)\bigr).
 \]
-The slices are
-\[
- \begin{array}{ll}
- 0\le X\le1-Y/a,&0\le Y\le a,\\[1mm]
- -Y/a\le X\le1-Y/(a+9),&-a(1+a/9)\le Y\le0,
- \end{array}
-\]
-and are empty at all other heights. Their lengths are the stated functions, since $1+Y/a-Y/(a+9)=1+Y/\bigl(a(1+a/9)\bigr)$. Both attain their maximum one at $Y=0$.
+The slice at height $Y$ is $0\le X\le1-Y/a$ if $0\le Y\le a$, and $-Y/a\le X\le1-Y/(a+9)$ if $-a(1+a/9)\le Y\le0$; at all other heights it is empty. This gives the stated lengths, since $-Y/(a+9)+Y/a=Y/\bigl(a(1+a/9)\bigr)$.
 
-Scale by $m\lambda$ and translate vertically by $U_0$. Solving these two linear inequalities for length at least $s$ gives the claimed closed interval. Its length is
+The slices of $m\mathcal{D}_\lambda+(0,U_0)=m\lambda\mathcal{D}_1+(0,U_0)$ at height $U_0+m\lambda Y$ have length $m\lambda w(Y)$. Solving $m\lambda w(Y)\ge s$ on each branch gives the claimed closed interval of heights. Its length is
 \[
  (2a+a^2/9)(m\lambda-s)=q(m\lambda-s),
 \]
-because $a=3(\sqrt r-3)$ implies $2a+a^2/9=r-9=q$. At $s=m\lambda$ the interval is the single height $U_0$; at $s=0$ it is the full vertical range of the polygon.
+by \eqref{eq:rho}.
 \end{proof}
 
 \begin{figure}[htbp]
@@ -169,13 +139,10 @@ For each integer $K$, let
 \[
  N_K=\#\{j\in\mathbb{Z}:(j,K)\in\mathcal{S}\}.
 \]
-Only finitely many of these row sizes are nonzero. The slice profile in \cref{fig:slice-profile} bounds both each row size and the number of rows of any given minimum size. The passage from lengths to integer counts adds at most one endpoint. We will absorb it with the size condition
-\begin{equation}\label{eq:scaling}
- q(1-\lambda)m\ge1.
-\end{equation}
+The slice profile in \cref{fig:slice-profile} bounds each row size and the number of rows of any given size. Passing from lengths to integer counts costs at most one point, and \eqref{eq:scaling} pays for it.
 
 \begin{lemma}\label{lem:integer-rows}
-If $q(1-\lambda)m\ge1$, then the exponent set satisfies
+The row sizes of the exponent set satisfy
 \begin{equation}\label{eq:row-count}
  \begin{aligned}
  N_K&\le m &&(K\in\mathbb{Z}),\\
@@ -186,34 +153,28 @@ If $q(1-\lambda)m\ge1$, then the exponent set satisfies
 \end{lemma}
 
 \begin{proof}
-By \cref{lem:exponent-enclosure,lem:slice-profile}, the integer positions in a represented row lie in an interval of length at most $m\lambda<m$. Their span is at least $N_K-1$, so integrality gives $N_K\le m$, also for a singleton row.
+By \cref{lem:exponent-enclosure,lem:slice-profile}, the first coordinates of the points of $\mathcal{S}$ on a row are integers in an interval of length at most $m\lambda<m$. Hence $N_K-1<m$, that is, $N_K\le m$.
 
-A row with $N_K\ge t$ requires a nonempty slice of length at least $t-1$. If $t-1>m\lambda$, there are no such rows. Otherwise their integer heights lie in a closed interval of length $q(m\lambda-t+1)$. An interval of length $L\ge0$ contains at most $\lfloor L\rfloor+1\le L+1$ integers. Therefore
+A row with $N_K\ge t$ requires a slice of length at least $t-1$. If $t-1>m\lambda$, there are no such rows. Otherwise, by \cref{lem:slice-profile}, their heights are integers in a closed interval of length $q(m\lambda-t+1)$. Such an interval contains at most one more integer than its length, so by~\eqref{eq:scaling}
 \[
- \begin{aligned}
  \#\{K\in\mathbb{Z}:N_K\ge t\}
- &\le q(m\lambda-t+1)+1\\
- &=q(m-t+1)-q(1-\lambda)m+1\\
- &\le q(m-t+1)
- \end{aligned}
+ \le q(m\lambda-t+1)+1
+ =q(m-t+1)-q(1-\lambda)m+1
+ \le q(m-t+1).
+ \qedhere
 \]
-by~\eqref{eq:scaling}. The extra one accounts for integral endpoints, including when the height interval is a singleton.
 \end{proof}
 
-\subsection{Full rank and the strict inequality}
+\subsection{Proof of the main theorem}
 
 \begin{proposition}\label{prop:full-rank}
-If $q(1-\lambda)m\ge1$, then the limiting matrix $B_0$ of~\eqref{eq:limiting-matrix} has full column rank. Consequently, $J_\tau$ is injective for all sufficiently small positive $\tau$.
+The limiting matrix $\Lambda_0$ of~\eqref{eq:limiting-matrix} has full column rank. Consequently, $J_\tau$ is injective for all sufficiently small $\tau>0$.
 \end{proposition}
 
 \begin{proof}
-Apply \cref{lem:interpolation} to $S=\mathcal{S}$, using \cref{lem:integer-rows}. The row vectors of $B_0$ are the restrictions to $\mathcal{S}$ of the monomials spanning $\mathcal{P}_{q,m}$. They therefore span $\mathbb{C}^{\mathcal{S}}$, so $B_0$ has rank $\#\mathcal{S}$. \Cref{prop:matrix-limit} then gives the injectivity of $J_\tau$ for sufficiently small $\tau$.
+By \cref{lem:integer-rows}, \cref{lem:interpolation} applies to $S=\mathcal{S}$. The rows of $\Lambda_0$ are the restrictions to $\mathcal{S}$ of the monomials spanning $\mathcal{P}_{q,m}$, so they span $\mathbb{C}^{\mathcal{S}}$ and $\Lambda_0$ has rank $|\mathcal{S}|$. The second assertion follows from \cref{prop:matrix-limit}.
 \end{proof}
 
-\begin{proof}[Completion of the proof of \cref{thm:main}]
-By \cref{lem:universal}, it suffices to exclude every universal system $\mathsf U_r(d,m)$ with $d/m\le\sqrt r$. \Cref{prop:squares} does so when $r$ is a square, including equality.
-
-For nonsquare $r$, the rational ratio $d/m$ is strictly below $\sqrt r$, and \cref{lem:cubic-low-degree} forces $d/m>3$. Choose $\Delta$ as in~\eqref{eq:delta} and $\lambda$ as in~\eqref{eq:lambda}. By \cref{lem:universal}, replace $(d,m)$ by a common positive integral multiple large enough to satisfy~\eqref{eq:scaling}. The ratio $d/m$, and hence the choices of $\rho$, $\Delta$, and $\lambda$, do not change. Apply all the preceding constructions to this one chosen pair. Then \cref{prop:necessary-W} and \cref{lem:collision} give a nonzero kernel of $J_\tau$ for every fixed $\tau\in(0,1)$. \Cref{prop:full-rank} gives an injective $J_\tau$ for all sufficiently small positive $\tau$, a contradiction. The collision has been taken on each fixed curve before the matrix limit; no simultaneous choice of kernel vectors is needed.
-
-There are therefore no universal systems of the required slope. \Cref{lem:universal} supplies the single countable union $E_r$ and the strict inequality outside it, simultaneously for every positive degree and every nonnegative integral multiplicity vector. That reduction concerns all nonzero homogeneous forms, so the conclusion includes reducible and nonreduced effective curves.
+\begin{proof}[Proof of \cref{thm:main}]
+By \cref{lem:universal}, it suffices to exclude every universal system $\mathsf U_r(d,m)$ with $r\ge10$ and $d/m\le\sqrt r$. \Cref{prop:squares} does so when $r$ is a square. If $r$ is not a square, such a system puts us, after replacing $(d,m)$ by a multiple, in the situation of \cref{sec:setup}. There \cref{lem:collision} gives a nonzero kernel of $J_\tau$ for every $\tau\in(0,1)$, whereas \cref{prop:full-rank} shows that $J_\tau$ is injective for all sufficiently small $\tau>0$. This contradiction proves the theorem, with the single exceptional set $E_r$ of \cref{lem:universal} for all degrees and multiplicity vectors. Since that lemma concerns arbitrary nonzero forms, the conclusion covers reducible and nonreduced curves.
 \end{proof}
