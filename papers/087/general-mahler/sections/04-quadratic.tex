@@ -1,9 +1,9 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
 \section{Quadratic identities}\label{sec:04-quadratic}
 
-The entropy estimate reduces the cone inequality to $\mathcal{E}\le0$. We now rewrite the signed term $\delta[d]-\tau_T H_v$ in $\mathcal{E}$. We first express the covariance of the layer integrals $H_f$ through a scalar kernel. Comparing that kernel with its Gaussian reference gives identities for both $\delta[l]$ and $\delta[l^2]$. We then apply them to $d=F-|u|^2$, separating the functionals of the linear field $L$ from the residual field $R=A-L$ and the layer defects.
+The entropy estimate reduces \cref{thm:cone} to $\mathcal{E}\le0$. In this section we rewrite the signed term $\delta[d]-\tau_T H_v$ of $\mathcal{E}$ (\cref{prop:quadratic-decomposition}). There are three ingredients. The Gaussian covariance of two layer integrals $H_f,H_j$ is given by a scalar kernel $\mathcal{Q}$ plus a nonnegative contact term (\cref{lem:layer-covariance}). The deviation of $\mathcal{Q}$ from its Gaussian reference is expressed by the functional $\delta$ (\cref{lem:kernel-variation}). Finally, layer integrals are compared with the spectral thresholds of $L$ (\cref{lem:threshold-defect,lem:layer-spectral}). Together these give an identity for $\delta[l]$ that is linear in $l$ and an identity for $\delta[l^2]$ that exhibits a nonnegative square (\cref{lem:profile-quadratics}). We apply them to $d=F-|u|^2$, separating the functionals of the linear field $L$ from the remainder $R=A-L$ and the layer defects.
 
-Throughout this section the choices in \eqref{eq:covariance-fixed-point} are fixed. In particular, $T,\Sigma=I+T$, and the coefficients $M_i$ of $L=\sum_iG_iM_i$ are deterministic. Scalar tests are smooth, with their derivatives of at most polynomial growth, as in the preceding sections.
+Throughout this section the choices in \eqref{eq:covariance-fixed-point} are fixed; in particular $T$, $\Sigma=I+T$, and the coefficients $M_i$ of $L=\sum_iG_iM_i$ are deterministic. All scalar tests are smooth scalar tests in the sense of \cref{sec:introduction}.
 
 \subsection{Gaussian covariance with a deterministic matrix weight}
 
@@ -11,13 +11,7 @@ Let $\mathcal{N}_G$ be the nonnegative Gaussian number operator in $G\in\mathbb{
 \[
  \mathcal{K}_G=(1+\mathcal{N}_G)^{-1}.
 \]
-For symmetric matrix fields $E,F$, recall that
-\[
- \langle E,F\rangle_\Sigma
-   =\frac1m\mathbb{E}\operatorname{tr}\bigl(\Sigma(EF+FE)/2\bigr)
-   =\frac1m\mathbb{E}\operatorname{tr}(\Sigma EF).
-\]
-The second equality follows by transposition and cyclicity of trace; it does not require commutation. Since $\Sigma>0$, this is a positive inner product. Its Gaussian form norm is
+Recall from \cref{sec:02-projections} that $\langle E,F\rangle_\Sigma=\frac1m\mathbb{E}\operatorname{tr}(\Sigma EF)$ for symmetric matrix fields $E,F$; since $\Sigma>0$, this is a positive inner product. Its Gaussian form norm is
 \[
  \|E\|_{1,\Sigma}^2
    :=\langle E,(1+\mathcal{N}_G)E\rangle_\Sigma
@@ -82,21 +76,15 @@ Positive duality gives $\operatorname{ct}\ge0$. At a single layer, Moreau's orth
 \end{lemma}
 
 \begin{proof}
-Consider the centered vector fields
-\[
- \mathcal{W}_f
-    =\int_{\mathbb{R}}
-       \bigl(p(z)Z-X_z+\mathbb{E} X_z\bigr)f'(z)\,\rd z
-\]
-and $\mathcal{W}_j$. By \cref{lem:projection-sobolev}, they belong to Gaussian $W^{1,2}$, with Jacobians $H_f\Sigma^{1/2}$ and $H_j\Sigma^{1/2}$. Applying \cref{lem:gaussian-covariance} and dividing by $m$ gives $\langle H_f,\mathcal{K}_GH_j\rangle_\Sigma$.
+By \cref{lem:projection-sobolev}, the centered vector fields $W_f,W_j$ defined there belong to Gaussian $W^{1,2}$, with Jacobians $H_f\Sigma^{1/2}$ and $H_j\Sigma^{1/2}$. Applying \cref{lem:gaussian-covariance} to them and dividing by $m$ shows that $\frac1m\mathbb{E}(W_f\cdot W_j)=\langle H_f,\mathcal{K}_GH_j\rangle_\Sigma$.
 
-We also compute this covariance from the layers. If $x\leq z$, the identities $X_z=Z+\xi_z+Y_z$ and $\xi_z=a(z)U-\mathbb{E} Y_z$ imply
+We now compute the same covariance from the layers. If $x\leq z$, the identities $X_z=Z+\xi_z+Y_z$ and $\xi_z=a(z)U-\mathbb{E} Y_z$ imply
 \[
  \frac1m\mathbb{E}
    \bigl[(X_x-\mathbb{E} X_x)\cdot(X_z-\mathbb{E} X_z)\bigr]
    =h(x)-a(x)B(z)+\operatorname{ct}(x,z).
 \]
-Indeed, the terms involving $a(x)a(z)|U|^2$ cancel after subtracting the product of the means. For the centered differences defining $\mathcal{W}_f$, the remaining covariance kernel, apart from $\operatorname{ct}(x,z)-a(\min(x,z))B(\max(x,z))$, is
+Indeed, the terms involving $a(x)a(z)|U|^2$ cancel after subtracting the product of the means. For the centered differences defining $W_f$, the remaining covariance kernel, apart from $\operatorname{ct}(x,z)-a(\min(x,z))B(\max(x,z))$, is
 \[
  s_0p(x)p(z)-p(x)h(z)-h(x)p(z)+h(\min(x,z)).
 \]
@@ -114,7 +102,7 @@ therefore turns its integral against $f'(x)j'(z)$ into $\mu[fj]$.
 
 The mixed distributional derivative of $a(\min(x,z))B(\max(x,z))$ is
 \[
- d\mu(x)\,\delta_x(dz)
+ \rd\mu(x)\,\delta_x(\rd z)
   -p(\min(x,z))r_1(\max(x,z))\,\rd x\,\rd z.
 \]
 Off the diagonal this follows from $a'=p$ and $B'=-r_1$. On the diagonal, the jump is $pB+a r_1=h'$. Integrating by parts in both variables thus gives $\mu[fj]-\mathcal{Q}[f,j]$ for this kernel. Subtraction proves \eqref{eq:layer-gaussian-covariance}.
@@ -157,7 +145,7 @@ Split the kernel variation into its two ordered half-planes. Symmetry and the pr
  (\mathcal{Q}-s_0\mathcal{Q}_0)[f,j]
  &=\int\Delta r(z)\left[
        j(z)\int_{-\infty}^z p(x)f(x)\,\rd x
-       +f(z)\int_{-\infty}^z p(x)j(x)\,\rd x\right]dz\\
+       +f(z)\int_{-\infty}^z p(x)j(x)\,\rd x\right]\rd z\\
  &=\int\Delta r(aH_1-pJ_1).
  \end{aligned}
 \]
@@ -205,7 +193,7 @@ An omitted superscript means $B_*=L$. An omitted trace weight means $\Lambda=I$.
 Define a measure on layer and spectral-endpoint pairs by
 \[
  \int F_0(z,x)\,\rd \beta^{B_*}(z,x)
-   =\int dz\,\tau\!\left[
+   =\int \rd z\,\tau\!\left[
        E_z^{B_*}(B_*-zI)F_0(z,B_*)\right].
 \]
 This is a nonnegative measure. In a spectral basis of $B_*$, with eigenvalues $x_i$, its density is the normalized expected sum of $(E_z^{B_*})_{ii}(x_i-z)$. If $x_i>z$, the first factor is $(P_z)_{ii}\geq0$; if $x_i\leq z$, it is $(P_z)_{ii}-1\leq0$. Its mass is
@@ -280,15 +268,15 @@ For the second, integration by parts in $\tau_\Sigma H_j=\int(s_0p-h)j'$ gives $
 
 \subsection{Linear and quadratic profile identities}
 
-In the reference-variation formula~\eqref{eq:kernel-variation}, the derivatives of the two inverse tests appear as the product inside $\delta$. Using the same centered primitive of $l$ in both slots gives $\delta[l^2]$; pairing it with $(1+\mathcal{N})^{-1}\iota=\iota/2$ gives $\delta[l]/2$. These are the two choices used below. For a smooth scalar test $l$, let $h_l$ be its antiderivative centered under the one-dimensional Gaussian. Apply $1+\mathcal{N}$ to this primitive to define $f_l$; its derivative will be denoted by $S_l$. Thus
+For a smooth scalar test $l$, let $h_l$ be its primitive centered under $\gamma$, and put
 \[
  h_l'=l,\qquad \gamma h_l=0,\qquad
  f_l=(1+\mathcal{N})h_l,\qquad S_l=f_l'=(2+\mathcal{N})l,
- \qquad \psi_l'=(\mathcal{N}-1)h_l.
+ \qquad \psi_l'=(\mathcal{N}-1)h_l,
 \]
-The last definition introduces the additional primitive $\psi_l$ that will occur in the scalar variation term. Choose its additive constant linearly in $l$. Gaussian integration by parts shows that $f_l$ is centered under $\gamma$, so the layer covariance formula applies to it.
+where the additive constant of $\psi_l$ is chosen linearly in $l$. Gaussian integration by parts gives $\gamma f_l=0$, so \cref{lem:layer-covariance} applies to $f_l$. By \eqref{eq:kernel-variation}, the pair of tests $(f_l,f_l)$ produces $\delta[l^2]$, while the pair $(\iota,f_l)$ produces $\delta[l]/2$, because $\iota=(1+\mathcal{N})(\iota/2)$. These are the two choices used below.
 
-We now compare the two matrix fields obtained from $h_l$: the resolvent $\mathcal{K}_GH_{f_l}$ of its layer test, and the direct evaluation $h_l(L)$. Denote their difference by $d_l^*$, its squared form norm by $D_\Sigma(l)^2$, and its pairing with the remainder $R$ by $\sigma_\Sigma(l)$. We also define the difference $J_\Sigma(l)$ between the displayed spectral term and the Dirichlet term of $h_l(L)$:
+Two matrix fields are attached to $h_l$: the resolvent $\mathcal{K}_GH_{f_l}$ of its layer integral and the evaluation $h_l(L)$; in the orthant of \cref{ex:orthant} they coincide. We denote their difference by $d_l^*$, its squared form norm by $D_\Sigma(l)^2$, and its pairing with the remainder $R$ by $\sigma_\Sigma(l)$. We also define the difference $J_\Sigma(l)$ between a spectral term and the Dirichlet term of $h_l(L)$:
 \[
  \begin{aligned}
  d_l^*&=\mathcal{K}_GH_{f_l}-h_l(L),&
@@ -387,7 +375,7 @@ Since $\Delta_\Sigma$ annihilates constants, this proves the second identity. Al
 We can now arrange the signed term from the entropy estimate. For a two-variable layer profile $\Phi(z,x)$, define
 \[
  \mathcal{L}_\Lambda[\Phi]
-  =\int dz\,
+  =\int \rd z\,
     \left\langle E_z^L,\,
        \left.x\longmapsto\int_z^x\Phi(z,y)\,\rd y\right|_{x=L}
     \right\rangle_\Lambda .

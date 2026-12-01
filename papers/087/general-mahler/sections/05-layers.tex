@@ -1,7 +1,7 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
 \section{Controlling the layer errors}\label{sec:05-layers}
 
-We now bound the terms in \eqref{eq:quadratic-decomposition} that still involve the nonlinear field $A$, its remainder $R=A-L$, and the layer defects $E_z^L$. Our objective is to bound $\mathcal{E}$, defined at the end of \cref{sec:03-entropy}, through functionals of $L$, retaining a nonpositive integral against the layer measure $\beta=\beta^L$. Throughout this section, all the constants are those fixed earlier; in particular, $t_\pm=t_c\pm t_r$ and $\Sigma=I+T$. For a symmetric matrix field $E$, write $\|E\|_\Sigma^2=\tau_\Sigma E^2$.
+We now bound the terms in \eqref{eq:quadratic-decomposition} that still involve the nonlinear field $A$, its remainder $R=A-L$, and the layer defects $E_z^L$. The goal is \cref{prop:layer-reduction}: up to terms in $T$ and in the commutator $[L,T]$, all of them are absorbed into a nonpositive integral against the layer measure $\beta=\beta^L$, and what remains is a functional of $L$ and $T$. We treat in turn the Gaussian remainder, a positivity fact that handles the noncommuting weight $T$, and the constant and variable parts of the $T$-weighted layer. Throughout, the constants are those of \cref{sec:01-cones}, $t_\pm=t_c\pm t_r$, and $\Sigma=I+T$. For a symmetric matrix field $E$, write $\|E\|_\Sigma^2=\tau_\Sigma E^2$.
 
 \subsection{The Gaussian remainder}
 
@@ -192,19 +192,33 @@ Cauchy--Schwarz in the variables $G,z,i,j$, with weight $\omega_z$, bounds the a
 
 \subsection{Combining the quadratic and constant-layer terms}
 
-We have controlled the Gaussian remainder and the constant part of the $T$-weighted layer.  We next apply those estimates to \eqref{eq:quadratic-decomposition}; the resulting bound will leave just the variable profile $H_0$ to estimate.
+We now insert the estimates obtained so far in \eqref{eq:quadratic-decomposition}. The identity $H+v''=2\kappa+H_0$ splits the $T$-weighted layer term into a constant part, treated here, and the variable part $-\mathcal{L}_T[H_0]$, treated in \cref{subsec:variable-layer}. Put
+\[
+ a_0=b+\eta+(b+\eta-\kappa)t_-,\qquad
+ P_0(z,x)=2a_0+2b_mS_q(z)S_q(x)+2e_0(2t_r)^2.
+\]
 
-The identity $H+v''=2\kappa+H_0$ gives
+\begin{lemma}\label{lem:layers-combined}
+\begin{equation}
+ \begin{aligned}
+ \mathcal{E}\le{}&
+ \Delta_{\rm p}-J_\Sigma(u)+e_0\|[L,T]\|_2^2
+ -\eta\tau_\Sigma R_o^2-\langle R,v'(L)\rangle_T
+ +\tau(T-\log\Sigma)\\
+ &-\mathcal{L}_I[H-P_0]-\mathcal{L}_T[H_0].
+ \end{aligned}
+ \label{eq:entropy-decomposition}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:spectral-threshold-defect}, applied with $B_*=L$ and $f=\iota$,
 \[
  -2\kappa\mathcal{L}_T[1]
  =-2\kappa e_T(\iota,\iota)
- =-\kappa\tau_T R^2-\kappa N_T
+ =-\kappa\tau_T R^2-\kappa N_T .
 \]
-by \eqref{eq:spectral-threshold-defect}. To track the signs when combining this with \eqref{eq:projection-quadratic-estimate}, put
-\[
- a_0=b+\eta+(b+\eta-\kappa)t_-.
-\]
-Here $b+\eta-\kappa=-.536<0$, while $t_-=-.022<0$; consequently $a_0\ge b+\eta$. Since $R^2\ge0$ and $T\ge t_-I$,
+We combine the first term with \eqref{eq:projection-quadratic-estimate}. Here $b+\eta-\kappa=-.536<0$ and $t_-=-.022<0$, so $a_0\ge b+\eta$. Since $R^2\ge0$ and $T\ge t_-I$,
 \[
  \begin{aligned}
  (b+\eta)\tau_\Sigma R^2-\kappa\tau_T R^2
@@ -216,7 +230,7 @@ Here $b+\eta-\kappa=-.536<0$, while $t_-=-.022<0$; consequently $a_0\ge b+\eta$.
 \]
 The equality uses \eqref{eq:spectral-threshold-defect}, and the last inequality uses $N=2\mathcal{B}^A\ge0$.
 
-Including the term $-N/8$ in $\mathcal{E}$, the remaining terms from \eqref{eq:weighted-layer-remainder} are
+The term $-\kappa N_T$ is bounded by \eqref{eq:weighted-layer-remainder}. Together with the term $-N/8$ in $\mathcal{E}$ and the term $-(b+\eta)N$ just obtained, the contributions involving $N$ are at most
 \[
  -\Lambda_0N+\kappa\sqrt{c_gN/2}\,\|[A,T]\|_2,\qquad
  \Lambda_0=b+\eta+\kappa t_-+\frac18=.72348>0.
@@ -224,22 +238,15 @@ Including the term $-N/8$ in $\mathcal{E}$, the remaining terms from \eqref{eq:w
 Completing the square in $\sqrt N$ bounds this expression by
 \[
  \frac{\kappa^2c_g}{8\Lambda_0}\|[A,T]\|_2^2
- \le e_0\|[A,T]\|_2^2.
+ \le e_0\|[A,T]\|_2^2;
 \]
-This last comparison has a positive margin: using $\log2<.694$,
+indeed, using $\log2<.694$ (for instance from $\log2=2\sum_{j\ge0}(2j+1)^{-1}3^{-2j-1}$),
 \[
  \frac{\kappa^2c_g}{8\Lambda_0}
- <\frac{665231}{2713050}<.245197,
- \qquad e_0=.256.
-\]
-The elementary bound on $\log2$, if needed, follows from
-\[
- \log2=2\sum_{j=0}^\infty
-              \frac1{(2j+1)3^{2j+1}}
- \le \frac23+\frac2{81}+\frac2{1215}+\frac1{6804}<.694.
+ <\frac{665231}{2713050}<.245197<.256=e_0.
 \]
 
-The fields $L$ and $R$ occupy orthogonal Gaussian degrees. As $T$ is deterministic, their commutators with $T$ remain orthogonal.  Also, in a spectral basis of $T$, every difference of two eigenvalues has absolute value at most $2t_r$. It follows that
+The fields $L$ and $R$ occupy orthogonal Gaussian degrees, and since $T$ is deterministic so do their commutators with $T$. In a spectral basis of $T$, every difference of two eigenvalues has absolute value at most $2t_r$. Hence
 \[
  \begin{aligned}
  e_0\|[A,T]\|_2^2
@@ -248,23 +255,10 @@ The fields $L$ and $R$ occupy orthogonal Gaussian degrees. As $T$ is determinist
  &\le e_0\|[L,T]\|_2^2+2e_0(2t_r)^2\mathcal{B}.
  \end{aligned}
 \]
-Define the scalar profile
-\[
- P_0(z,x)=2a_0+2b_mS_q(z)S_q(x)+2e_0(2t_r)^2.
-\]
-The bound in \cref{lem:layers-gaussian} for $\|M_{f_q}^L\|_2^2$, together with the preceding inequalities, now gives
-\begin{equation}
- \begin{aligned}
- \mathcal{E}\le{}&
- \Delta_{\rm p}-J_\Sigma(u)+e_0\|[L,T]\|_2^2
- -\eta\tau_\Sigma R_o^2-\langle R,v'(L)\rangle_T
- +\tau(T-\log\Sigma)\\
- &-\mathcal{L}_I[H-P_0]-\mathcal{L}_T[H_0].
- \end{aligned}
- \label{eq:entropy-decomposition}
-\end{equation}
+Finally, \cref{lem:layers-gaussian} bounds $b_m\|M_{f_q}^L\|_2^2$ by $2b_m\mathcal{L}_I[S_q(z)S_q(x)]$. Since $\mathcal{B}=\mathcal{L}_I[1]$, the terms $2a_0\mathcal{B}$, $2e_0(2t_r)^2\mathcal{B}$ and $2b_m\mathcal{L}_I[S_q(z)S_q(x)]$ add up to $\mathcal{L}_I[P_0]$. Inserting all these bounds in \eqref{eq:quadratic-decomposition} and the definition of $\mathcal{E}$ proves \eqref{eq:entropy-decomposition}.
+\end{proof}
 
-\subsection{The variable weighted layer}
+\subsection{The variable weighted layer}\label{subsec:variable-layer}
 
 For a profile $\Phi(z,x)$, let
 \[
@@ -344,48 +338,48 @@ We will prove the scalar estimate
 \]
 Whenever $D_z=0$, the defining integrals of $H_0(z,\cdot)^2$ on both relevant segments vanish.  The corresponding integrals of $H_0$, and hence $k_z$, vanish as well; we set the quotient equal to zero there. For coincident endpoints, $k_z$ vanishes identically. We therefore assume below that $\ell=|x_i-x_j|>0$.
 
-If $z$ lies between the endpoints, put $a=|x_i-z|$, $b=|x_j-z|$, so $a+b=\ell$. Let $Q_z$ be the integral of $H_0(z,y)^2$ over the interval between $x_i,x_j$. Then $D_z=Q_z/(2\alpha)$. Twice $k_z$ is a signed sum of the integrals of $H_0$ over the two subintervals, so Cauchy--Schwarz gives
+If $z$ lies between the endpoints, let $Q_z$ be the integral of $H_0(z,y)^2$ over the interval between $x_i,x_j$. Then $D_z=Q_z/(2\alpha)$. Twice $k_z$ is a signed sum of the integrals of $H_0$ over the two subintervals, so Cauchy--Schwarz gives
 \[
  k_z^2\le\frac{\ell Q_z}{4},\qquad
  \frac{k_z^2}{D_z}\le\frac{\alpha\ell}{2}.
 \]
 The integral over this middle interval is therefore at most $\alpha\ell^2/2$.
 
-If $z$ lies outside the interval, order the distances so that $a\ge b>0$, and let $\epsilon$ be their common sign. Writing $g_a,g_b$ for the two segment averages, we have
+If $z$ lies outside the interval, write $\ell_+\ge\ell_->0$ for the distances from $z$ to the two endpoints, let $\epsilon$ be the common sign of the endpoints relative to $z$, and let $g_\pm$ be the averages of $H_0(z,\cdot)$ over the corresponding segments. Then
 \[
  k_z^2
- =\frac{(\sqrt a-\sqrt b)^2}{4}
-          (\sqrt a\,g_a-\sqrt b\,g_b)^2.
+ =\frac{(\sqrt{\ell_+}-\sqrt{\ell_-})^2}{4}
+          (\sqrt{\ell_+}\,g_+-\sqrt{\ell_-}\,g_-)^2.
 \]
-Set $h_z(t)=H_0(z,z+\epsilon t)$, for $0\le t\le a$. Then
+Set $h_z(t)=H_0(z,z+\epsilon t)$, for $0\le t\le \ell_+$. Then
 \[
- \sqrt a\,g_a-\sqrt b\,g_b
- =\frac1{\sqrt a}\int_b^a h_z(t)\,\rd t
-   +\left(\frac1{\sqrt a}-\frac1{\sqrt b}\right)
-                         \int_0^b h_z(t)\,\rd t.
+ \sqrt{\ell_+}\,g_+-\sqrt{\ell_-}\,g_-
+ =\frac1{\sqrt{\ell_+}}\int_{\ell_-}^{\ell_+} h_z(t)\,\rd t
+   +\left(\frac1{\sqrt{\ell_+}}-\frac1{\sqrt{\ell_-}}\right)
+                         \int_0^{\ell_-} h_z(t)\,\rd t.
 \]
 Furthermore,
 \[
  2\alpha D_z
- =\int_b^a h_z(t)^2\,\rd t+2\int_0^b h_z(t)^2\,\rd t.
+ =\int_{\ell_-}^{\ell_+} h_z(t)^2\,\rd t+2\int_0^{\ell_-} h_z(t)^2\,\rd t.
 \]
-Cauchy--Schwarz, with multiplicity $1$ on $(b,a]$ and multiplicity $2$ on $[0,b]$, consequently gives
+Cauchy--Schwarz, with multiplicity $1$ on $(\ell_-,\ell_+]$ and multiplicity $2$ on $[0,\ell_-]$, consequently gives
 \[
- (\sqrt a\,g_a-\sqrt b\,g_b)^2
+ (\sqrt{\ell_+}\,g_+-\sqrt{\ell_-}\,g_-)^2
  \le 2\alpha D_z
-       \left[\frac{a-b}{a}
-                    +\frac12(1-\sqrt{b/a})^2\right].
+       \left[\frac{\ell_+-\ell_-}{\ell_+}
+                    +\frac12\bigl(1-\sqrt{\ell_-/\ell_+}\bigr)^2\right].
 \]
-In either exterior interval, write $a=\ell(1+t)$, $b=\ell t$.  Integrating the last estimate over both exterior intervals gives at most
+Together with the formula for $k_z^2$, this bounds $k_z^2/D_z$ by $\frac\alpha2(\sqrt{\ell_+}-\sqrt{\ell_-})^2$ times the bracket. In either exterior interval, write $\ell_+=\ell(1+t)$ and $\ell_-=\ell t$, so that $\rd z=\ell\,\rd t$. Integrating over both exterior intervals gives at most
 \[
  \alpha\ell^2\int_0^\infty
   (\sqrt{1+t}-\sqrt t)^2
   \left[\frac1{1+t}
-             +\frac12\left(1-\sqrt{\frac{t}{1+t}}\right)^2\right]dt.
+             +\frac12\left(1-\sqrt{\frac{t}{1+t}}\right)^2\right]\rd t.
 \]
 Use the substitution $u_0=(\sqrt{1+t}-\sqrt t)^2$ from the proof of \cref{lem:layers-constant}. The integral becomes
 \[
- \int_0^1\left(\frac1{1+u_0}-\frac{u_0}{2}\right)du_0
+ \int_0^1\left(\frac1{1+u_0}-\frac{u_0}{2}\right)\rd u_0
  =\log2-\frac14.
 \]
 Adding the middle-interval contribution proves the scalar estimate with coefficient $\alpha(\log2-\tfrac14+\tfrac12) =\alpha(\log2+\tfrac14)$.
@@ -403,25 +397,40 @@ The convention for zero weights already covers $\mathcal{V}=0$. The comparison t
 Completion of the square in $\sqrt{\mathcal{V}}$ proves \eqref{eq:layer-commutator-bound}.
 \end{proof}
 
-\subsection{The resulting bound on the linear field}
+\subsection{The resulting bound}
 
-Applying \cref{lem:layers-variable} in \eqref{eq:entropy-decomposition} leaves one term involving $R$. Since $v$ is even and $L$ is odd in $G$, the field $v'(L)$ is odd.  The field $R_o$ is orthogonal to degree one, so
+We can now collect the estimates of this section.
+
+\begin{proposition}\label{prop:layer-reduction}
+With $W,W_0$ as defined in \cref{subsec:variable-layer},
+\begin{equation}
+ \mathcal{E}\le
+ \Delta_{\rm p}-J_\Sigma(u)+.80\|[L,T]\|_2^2
+       +1.8\,\tau T^2-\int(W-W_0)\,\rd \beta,
+ \label{eq:entropy-upper-bound}
+\end{equation}
+and $W>W_0$ pointwise, so that the last integral is nonnegative.
+\end{proposition}
+
+Apart from the final integral, every term on the right of \eqref{eq:entropy-upper-bound} is a functional of the linear Gaussian field $L$ and the deterministic matrix $T$.
+
+\begin{proof}
+Applying \cref{lem:layers-variable} in \eqref{eq:entropy-decomposition} leaves one term involving $R$. Since $v$ is even and $L$ is odd in $G$, the field $v'(L)$ is odd. The field $R_o$ is orthogonal to degree one, so
 \[
  \langle R,v'(L)\rangle_T
  =\langle R_o,v'(L)-L\rangle_T.
 \]
-The scalar estimate $|v'(x)-x|\le.319$, applied by spectral calculus, gives $\|v'(L)-L\|\le.319$. Hilbert--Schmidt Cauchy--Schwarz therefore yields
+The scalar estimate $|v'(x)-x|\le.319$, applied by spectral calculus, gives $\|v'(L)-L\|\le.319$ in operator norm, so $\|T(v'(L)-L)\|_2^2\le .319^2\tau T^2$. The Cauchy--Schwarz inequality for the Hilbert--Schmidt pairing therefore yields, without any commutation with $T$,
 \[
  |\langle R_o,v'(L)-L\rangle_T|
  \le .319\,(\tau R_o^2)^{1/2}(\tau T^2)^{1/2}.
 \]
-For example, this follows directly from $\|T(v'(L)-L)\|_2^2\le .319^2\tau T^2$; no commutation with $T$ is needed. As $\Sigma\ge(1+t_-)I$, completing the square gives
+As $\Sigma\ge(1+t_-)I$, completing the square gives
 \[
  -\eta\tau_\Sigma R_o^2-\langle R,v'(L)\rangle_T
  \le\frac{.319^2}{4\eta(1+t_-)}\,\tau T^2.
 \]
-
-For $t\in[t_-,t_+]$, the scalar logarithm satisfies
+For $t\in[t_-,t_+]$,
 \[
  t-\log(1+t)
  =t^2\int_0^1\frac{r_0}{1+r_0t}\,\rd r_0
@@ -436,20 +445,14 @@ Applying this to the eigenvalues of $T$, we obtain
  \left(\frac{.319^2}{4\eta(1+t_-)}
                    +\frac1{2(1+t_-)}\right)\tau T^2
  =\frac{4417}{2608}\tau T^2
- \le1.8\,\tau T^2.
+ <1.8\,\tau T^2.
  \end{aligned}
 \]
-The last coefficient has margin $1.8-4417/2608=1387/13040>0$. The commutator coefficient also has a positive margin:
+The commutator coefficients add up to
 \[
  e_0+\frac{\alpha(\log2+.25)}4
  <.256+\frac{2.26(.694+.25)}4
  =.78936<.80.
 \]
-Thus \eqref{eq:entropy-decomposition} and~\eqref{eq:layer-commutator-bound} imply
-\begin{equation}
- \mathcal{E}\le
- \Delta_{\rm p}-J_\Sigma(u)+.80\|[L,T]\|_2^2
-       +1.8\,\tau T^2-\int(W-W_0)\,\rd \beta.
- \label{eq:entropy-upper-bound}
-\end{equation}
-Every term on the right except the final integral is now a functional of the linear Gaussian field $L$ and the deterministic matrix $T$.  The final integral is nonnegative before its minus sign, because $W>W_0$ and $\beta$ is a positive measure.
+Inserting these bounds and \eqref{eq:layer-commutator-bound} in \eqref{eq:entropy-decomposition} proves \eqref{eq:entropy-upper-bound}. The inequality $W>W_0$ was shown in \cref{subsec:variable-layer}, and $\beta$ is a positive measure.
+\end{proof}

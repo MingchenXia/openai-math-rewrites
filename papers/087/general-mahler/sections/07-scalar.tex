@@ -1,11 +1,11 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
 \section{Quantitative one-variable estimates}\label{sec:07-scalar}
 
-This section proves the scalar bounds used in the matrix argument and in \cref{sec:08-segments}. The proof separates three tasks: exact arithmetic at finitely many nodes, analytic interpolation between those nodes, and estimates on the two unbounded tails. The final pointwise inequalities then follow from a finite collection of rectangles with strict positive margins.
+This appendix and \cref{sec:08-segments} prove \cref{prop:scalar-input}. Its one-variable parts are stated as \cref{lem:scalar-ranges,lem:scalar-layer} below, and its interval part is \cref{prop:segment-estimate}; \cref{subsec:scalar-input-proof} explains how they combine. The proofs separate three tasks: exact rational arithmetic at finitely many nodes, analytic interpolation between those nodes, and estimates on the two unbounded tails. The pointwise layer inequalities then follow from a finite collection of rectangles with strictly positive margins.
 
 \subsection{Profiles and the required estimates}
 
-Throughout this section and \cref{sec:08-segments}, finite decimal constants (including decimal endpoints of intervals) denote exact rationals. All notation introduced for the calculations below is local to this section. The parameters are
+Throughout this appendix and \cref{sec:08-segments}, finite decimal constants (including decimal endpoints of intervals) denote exact rationals. All notation introduced for the calculations below is local to this appendix. The parameters are
 \[
 \begin{gathered}
  b=.602,\quad c=.365,\quad k=\sqrt{b-c},\quad r=.22,\quad s=3.6,\quad w=4.6,\\
@@ -66,27 +66,30 @@ We have $.113\le S_q\le .514,\ \rho\le1.104$. For any $z,x$, put
 \[
  \begin{gathered}
  H=4c+4kq(x)+2(k-q(x))S_q(z)-2S_\pi(z)\cdot\pi(x),\\
- J=H+v''(x)-2\kappa,
+ H_0=H+v''(x)-2\kappa,
  \qquad b_m=\frac{(1+t_+)(b-3\eta)}{3(3(b+\eta)-4c)}.
  \end{gathered}
 \]
-Thus $J$ is the profile $H_0$ in \cref{prop:scalar-input}. With $h_s=.5,\ e_0=.256,\ \alpha=2.26$,
+Thus $H_0$ is the profile of \cref{prop:scalar-input}. With $h_s=.5,\ e_0=.256,\ \alpha=2.26$,
 \[
- H+t_cJ-\tfrac12 t_r(h_s+J^2/h_s)-J^2/\alpha >
+ H+t_cH_0-\tfrac12 t_r(h_s+H_0^2/h_s)-H_0^2/\alpha >
  2(b+\eta+(b+\eta-\kappa)t_-)+2b_m S_q(z)S_q(x)+2e_0(2t_r)^2 .
 \]
 Also $b+\eta+\kappa t_-+.125>0$, $1.053\kappa^2/[8(b+\eta+\kappa t_-+.125)]<e_0$ and $e_0+(\log2+.25)\alpha/4<.80$. We also have $4c+2k(S_q(x)+S_q(z))-S_q(x)S_q(z)-S_\pi(x)\cdot S_\pi(z)>.25$.
 
 \end{lemma}
 
-We prove \cref{lem:scalar-ranges,lem:scalar-layer} in the remainder of the section. In particular, none of their numerical conclusions is used to justify the finite arithmetic that establishes it.
+We prove \cref{lem:scalar-ranges,lem:scalar-layer} in the remainder of this appendix. None of their numerical conclusions is used to justify the finite arithmetic that establishes them.
+
+\subsection{Proof of \texorpdfstring{\cref{prop:scalar-input}}{the scalar input}}\label{subsec:scalar-input-proof}
+Part~(1): \cref{lem:scalar-ranges} gives $\ell>0$, that is $b-r^2-d>0$, as well as $|v'-x|\le.319$, $\mathsf C\le-.341$ and the three covariance inequalities; \cref{lem:scalar-layer} gives $S_q\ge.113>0$. Part~(2): the profiles $H,H_0$ and the constant $b_m$ in \cref{lem:scalar-layer} are those of \cref{prop:scalar-input}, so its displayed inequality is the first inequality of \eqref{eq:pointwise-layer-inequalities} after moving $H_0^2/\alpha$ to the other side; its last assertion gives the second inequality, with margin $.25$. Part~(3) is \cref{prop:segment-estimate}, proved in \cref{sec:08-segments}.
 
 \subsection{Stable formulas and finite certificates}
 
 By reflection it suffices to calculate on $x\ge0$. Write $u=1-p=Y\phi$, $h=h(u)=(-\log(1-u)-u)/u^2$, with the removable value $h(0)=1/2$. The following formulas avoid cancellation between exponentially large factors:
 \[
 \begin{array}{ll}
- Y=\displaystyle\int_0^\infty \ee^{-xy-y^2/2}dy,\quad B=1-xY,& j=x^2/2+\log\sqrt{2\pi}-\log Y-p,\\
+ Y=\displaystyle\int_0^\infty \ee^{-xy-y^2/2}\,\rd y,\quad B=1-xY,& j=x^2/2+\log\sqrt{2\pi}-\log Y-p,\\
  d=B^2 j+(1-pB)^2 h,& \mathsf K=d+Y^2(j+p^2h)-1,\\
  g'=Y(Bj-(1-pB)p h),& g''=xg'-\mathsf K,\\
  R_v=v'-x=\phi/p-B/Y,& V_2=v''=2-(\phi/p)(x+\phi/p)-B/Y^2,\\
@@ -186,7 +189,7 @@ As functions of $t$, the profiles $d,\mathsf K,\mathsf C,R_v,V_2$ are analytic i
 \end{lemma}
 
 \begin{proof}
-First suppose $\Re t\ge0$, and write $x=A+iy=s\sinh t$. Then $A\ge0$, and the elementary bounds $\sin(.45)<.435$, $\tan(.45)<.5$ give
+First suppose $\Re t\ge0$, and write $x=A+\ii y=s\sinh t$. Then $A\ge0$, and the elementary bounds $\sin(.45)<.435$, $\tan(.45)<.5$ give
 \[
  y^2\le2.5+.25A^2.
 \]
@@ -201,7 +204,7 @@ where expressions containing $1/A$ are omitted at $A=0$. The corresponding tail 
 \]
 since $u(A)\ee^{A^2/8}$ decreases on $[0,\infty)$. Indeed $Au(A)\le\phi(A)$ follows by integrating the Gaussian tail, and differentiating the product proves this monotonicity.
 
-If $A\le.9$, then $A|y|<\pi/2$. Horizontal integration of $\phi$ from $iy$ to $A+iy$, starting with $\Re p(iy)=1/2$, gives $\Re p\ge1/2$. If $A\ge.9$, then
+If $A\le.9$, then $A|y|<\pi/2$. Horizontal integration of $\phi$ from $\ii y$ to $A+\ii y$, starting with $\Re p(\ii y)=1/2$, gives $\Re p\ge1/2$. If $A\ge.9$, then
 \[
  |u|\le u(.9)\ee^{1.25+.125\cdot.9^2}<.80,
  \qquad
@@ -215,12 +218,12 @@ shows analyticity and $|h|\le2.5$: the denominator has real part at least $1/2$ 
 
 We also need a nonvanishing bound for $Y$. Its Laplace transform and the characteristic function $\ee^{-A|s'|}$ of a Cauchy variable $T_A$ of scale $A$ give
 \[
- \Re Y(A+iy)=\sqrt{\pi/2}\,
+ \Re Y(A+\ii y)=\sqrt{\pi/2}\,
       \mathbb{E} \ee^{-(y+T_A)^2/2}>0.
 \]
 At $A=0$, take $T_A=0$. If $A\le2$, with probability at least $1/4$ one has $|y+T_A|\le\max(|y|,A)\le2$. For instance, when $y\ge0$ the permitted interval contains $[-A,0]$; reflection handles the other sign. Hence $\Re Y\ge\sqrt{\pi/2}\ee^{-2}/4>.02$. If $A\ge2$, the mean of the integration variable under the Laplace weight is at most $1/A$, because the Gaussian factor is a decreasing tilt of an exponential density. Consequently
 \[
- \left|\frac{Y(A+iy)}{Y(A)}-1\right|\le\frac{|y|}{A}
+ \left|\frac{Y(A+\ii y)}{Y(A)}-1\right|\le\frac{|y|}{A}
  \le\sqrt{7/8}<.936,
  \qquad
  Y(A)\ge\frac{\ee^{-1-1/(2A^2)}}{A}>\frac{.324}{A}.
@@ -245,7 +248,7 @@ Also
  |\phi/p|\le7\ee^{-.375A^2},\qquad
  |B/Y|\le100,\qquad |B/Y^2|\le10000.
 \]
-Thus $|R_v|\le107$. Since $|x|\le1.25A+1.6$ and $Ae^{-.375A^2}\le1$, $|x\phi/p|<20$, giving $|V_2|\le2+20+49+10000<11000$.
+Thus $|R_v|\le107$. Since $|x|\le1.25A+1.6$ and $A\ee^{-.375A^2}\le1$, $|x\phi/p|<20$, giving $|V_2|\le2+20+49+10000<11000$.
 
 Reflection gives the left-half bounds. On the imaginary segment in question, both $p$ and $1-p$ have real part $1/2$, and $\Re Y>0$. The formulas are therefore regular on a neighborhood of that segment. The right-half expressions and their parity reflections agree near zero and hence by analytic continuation across the segment. This proves the asserted full-strip analyticity and bounds.
 \end{proof}
@@ -374,7 +377,7 @@ Consequently $U_*<.547<.54r^2w^2$ on the finite region.
 
 As for the three inequalities sampled together with $U_*$, upper absolute errors from the chords are $<.000024,.000024,.0001$, respectively, using $.238/12800<.000019,\ .79/12800<.000062$ for the $\mathsf K,\mathsf C$ errors. Hence the margins in that table suffice. These estimates prove the finite-range part of \cref{lem:scalar-ranges}. For the restricted range $t\ge1.4$, the central sample values obey $n_{\mathsf K}\ge.00315>\mathcal{R}(.00402)$, so this sign persists between nodes. The condition $x\ge5$ is covered because $s\sinh(45/40)<5$.
 
-To interpret the two finite integral sums, let $f_i=(\mathsf K_i)_+$. Convexity of positive part bounds the positive part of a chord of $\mathsf K$ by the chord through $f_i$. Add the established value error $.238/12800$ and integrate against $dx=s\cosh t\,\rd t$. Summation by parts gives precisely the sums in \cref{lem:scalar-certificates}: the endpoint term is $x_if_i$, and the contribution of the slope $40(f_j-f_{j-1})$ on the $j$th cell is $-40(f_j-f_{j-1})(a_{t_j}-a_{t_{j-1}})$, because $\int x\,\rd t=s\cosh t$. The added constant error contributes $x_i\cdot.238/12800$. Their upper bounds are therefore valid for the full integrals, not merely for a quadrature at the nodes. It remains to control the infinite tail and the layer inequalities.
+To interpret the two finite integral sums, let $f_i=(\mathsf K_i)_+$. Convexity of positive part bounds the positive part of a chord of $\mathsf K$ by the chord through $f_i$. Add the established value error $.238/12800$ and integrate against $\rd x=s\cosh t\,\rd t$. Summation by parts gives precisely the sums in \cref{lem:scalar-certificates}: the endpoint term is $x_if_i$, and the contribution of the slope $40(f_j-f_{j-1})$ on the $j$th cell is $-40(f_j-f_{j-1})(a_{t_j}-a_{t_{j-1}})$, because $\int x\,\rd t=s\cosh t$. The added constant error contributes $x_i\cdot.238/12800$. Their upper bounds are therefore valid for the full integrals, not merely for a quadrature at the nodes. It remains to control the infinite tail and the layer inequalities.
 
 \subsection{Uniform estimates on the tails}
 
@@ -443,12 +446,12 @@ The remaining corrections in $Z$ are Gaussian. The product rule applied to $u=\p
  h-\tfrac12,\quad ph-\tfrac12,\quad p-1
        \preccurlyeq10^{-6}\xi^2P.
 \]
-Since $Z-L=-\log m-p+p^2h+\tfrac12$, these bounds imply $Z-L\preccurlyeq1.05\xi P$. We also need a bound for $Z$ itself, whose logarithmic growth prevents a uniform absolute bound on the tail. Put $H_0=4.59I+J+1.05\xi_0P$. Since $DL=1$, $D^jL=0$ for $j\ge2$, and $\xi L$ decreases on $x\ge64$, the precise bounds represented by these vectors are
+Since $Z-L=-\log m-p+p^2h+\tfrac12$, these bounds imply $Z-L\preccurlyeq1.05\xi P$. We also need a bound for $Z$ itself, whose logarithmic growth prevents a uniform absolute bound on the tail. Put $H_Z=4.59I+J+1.05\xi_0P$. Since $DL=1$, $D^jL=0$ for $j\ge2$, and $\xi L$ decreases on $x\ge64$, the precise bounds represented by these vectors are
 \[
  |D^jn|\le N_j,\qquad |D^jm|\le M_j,\qquad
- \xi|D^jZ|\le\xi_0(H_0)_j,\qquad 0\le j\le4.
+ \xi|D^jZ|\le\xi_0(H_Z)_j,\qquad 0\le j\le4.
 \]
-Thus $Z\preccurlyeq(\xi_0/\xi)H_0$. The last prefactor will cancel one power of $\xi$ when we bound the exact formulas above.
+Thus $Z\preccurlyeq(\xi_0/\xi)H_Z$. The last prefactor will cancel one power of $\xi$ when we bound the exact formulas above.
 
 \paragraph{The algebraic corrections.}
 The two corrections needed for $\mathsf K$ are $\mathcal{A}+1.5$ and $m^2+\xi n^2-1$. To bound the first, use the identity
@@ -473,9 +476,9 @@ Subtract the main term from its exact expression:
  =(h-\tfrac12)+\xi\big[
    (\mathcal{A}+\tfrac32)+(Z-L)+(m^2+\xi n^2-1)Z\big].
 \]
-The first two terms inside brackets have combined bound $11.05\xi P$; the last has bound $3.2\xi_0PH_0$. Multiplication by the outside factor $\xi$, followed by $\xi\le\xi_0$, therefore bounds the derivative vector of this remainder by $\xi$ times
+The first two terms inside brackets have combined bound $11.05\xi P$; the last has bound $3.2\xi_0PH_Z$. Multiplication by the outside factor $\xi$, followed by $\xi\le\xi_0$, therefore bounds the derivative vector of this remainder by $\xi$ times
 \[
- \xi_0 (10^{-6}P + P(11.05P+3.2P H_0)).
+ \xi_0 (10^{-6}P + P(11.05P+3.2P H_Z)).
 \]
 Its first three components are at most $(.0064,.027,.11)$, as in the first table row.
 
@@ -489,9 +492,9 @@ Isolate $-\xi/2$ in the formula for $d-\tfrac12$:
 The four terms give $d-\tfrac12\preccurlyeq\xi E_d$, where
 \[
  E_d=\tfrac12P+
-       \xi_0(10^{-6}P+10P^2+P^2N^2H_0).
+       \xi_0(10^{-6}P+10P^2+P^2N^2H_Z).
 \]
-The last term uses $\xi^2\preccurlyeq\xi^2P^2$ and $Z\preccurlyeq(\xi_0/\xi)H_0$. The first three components of $E_d$ are at most $(.51,1.02,2.1)$, proving the second row.
+The last term uses $\xi^2\preccurlyeq\xi^2P^2$ and $Z\preccurlyeq(\xi_0/\xi)H_Z$. The first three components of $E_d$ are at most $(.51,1.02,2.1)$, proving the second row.
 
 \paragraph{From $g$ to the remainder in $\mathsf C$.}
 Using $m=1-\xi n$, rewrite
@@ -501,7 +504,7 @@ Using $m=1-\xi n$, rewrite
 The product bounds give the absolute estimate $g-\tfrac14\preccurlyeq\xi_0E_g$, with the constant prefactor $\xi_0$, where
 \[
  \xi_0E_g
- =\xi_0P(\tfrac12N+.25\xi_0PN^2+.5M^2H_0).
+ =\xi_0P(\tfrac12N+.25\xi_0PN^2+.5M^2H_Z).
 \]
 This estimate is not in units of the varying $\xi$. Now $g''=\xi(D^2-D)g$, so two more $D$-derivatives and one factor $\xi$ are required. Explicitly, for $0\le j\le2$,
 \[
@@ -577,13 +580,23 @@ The first table row and $\log\sqrt{2\pi}-2+.0064<0$ give $\mathsf K\le(\log x)x^
 Combining this with the finite upper bound $.335$ gives a total less than $.422$. All derivatives needed in the finite argument are also bounded by the displayed tail estimates. Reflection completes the proof of \cref{lem:scalar-ranges}.
 \end{proof}
 
-For every integer $j\ge0$ and $x\ge1$, differentiating the Laplace integral gives
-\[
- Y^{(j)}(x)=(-1)^j\int_0^\infty y^j \ee^{-xy-y^2/2}\,\rd y,
- \qquad |Y^{(j)}(x)|\le j!x^{-j-1}.
-\]
-Together with $Y(x)\asymp x^{-1}$ on this half-line, the stable formulas, reflection, and the uniform lower bound for the radicand show that $d,g,v,\mathsf K,\mathsf C,\pi,q$ are smooth and have derivatives of at most polynomial growth. These global growth assertions concern the profiles, not the temporary factors $X,Y$ separately.
+We record the qualitative properties of the profiles used in the main text.
 
+\begin{lemma}\label{lem:profile-regularity}
+The functions $d,g,v,\mathsf K,\mathsf C,q$ are even, and $d,g,v,\mathsf K,\mathsf C,\pi,q,F$ are smooth on $\mathbb{R}$, with all derivatives of at most polynomial growth. Moreover, $d\to1/2$ at $\pm\infty$, and $b-r^2-d$ is bounded below by a positive constant.
+\end{lemma}
+
+\begin{proof}
+The reflection $x\mapsto-x$ exchanges $p$ and $1-p$, hence $X$ and $Y$, and $f$ and $j$; this gives the evenness of $d,g,v$, and hence of $\mathsf K,\mathsf C,q$. All functions in the definitions are smooth on $\mathbb{R}$, since $0<p<1$ and $\phi>0$, and the square root defining $q$ is smooth because its radicand $\ell^2$ is positive by \cref{lem:scalar-ranges}. The derivatives of $\pi$ are bounded, because all derivatives of $\operatorname{arsinh}(x/s)$ are.
+
+By evenness it suffices to bound derivatives on $[0,\infty)$. There $Y(x)=\int_0^\infty \ee^{-xy-y^2/2}\,\rd y$, so $|Y^{(j)}(x)|\le\int_0^\infty y^j\ee^{-y^2/2}\,\rd y$ for every $j$, while restricting the integral to $[0,(1+x)^{-1}]$ gives $Y(x)\ge \ee^{-3/2}/(1+x)$. Hence $Y$, $1/Y$ and $\log Y$ have derivatives of polynomial growth. Also $u=1-p=\phi Y\in(0,1/2]$ and $p\ge1/2$ have bounded derivatives, and $h$ is analytic on $|u|<1$. The stable formulas give, on $[0,\infty)$,
+\[
+ j=\tfrac{x^2}2+\log\sqrt{2\pi}-\log Y-p,\quad
+ d=B^2j+(1-pB)^2h,\quad
+ \mathsf K=d+Y^2(j+p^2h)-1,
+\]
+together with $g=(d-\mathsf K)/2$, $\mathsf C=-d+6.5g''$, and $v=\log p+\log Y+x^2/2+\log\sqrt{2\pi}$. These expressions have derivatives of polynomial growth. Moreover $B=-Y'=\int_0^\infty y\ee^{-xy-y^2/2}\,\rd y\le x^{-2}$, $j=O(x^2)$ and $u\to0$, so $d\to h(0)=1/2$. The radicand $b-r^2-d$ is therefore positive, continuous, and tends to $b-r^2-\tfrac12=.0536$ at both ends, so it has a positive lower bound. Consequently $q$, and with it $F=c+2kq$, also has derivatives of polynomial growth. These assertions concern the profiles only, not the temporary factors $X,Y$ separately.
+\end{proof}
 
 \subsection{The pointwise layer inequalities}
 
@@ -592,7 +605,7 @@ We apply the real bounds separately to $t_x=\operatorname{arsinh}(x/s)$ and $t_z
 
 For $q,S_q,V_2$, take the sample minima and maxima on each closed row through index $144$, and enlarge by the errors $.000042,.003,.00101$, respectively. The last row also includes the tail bounds of \cref{lem:scalar-tail}. For $\rho$, the exact formula makes an endpoint bound possible. Put $y=\tanh^2t$ and $v_1=(1-y)/s^2$. Differentiating gives
 \[
- \frac{d}{dy}\frac{\rho^2}{r^2w^2}
+ \frac{\rd}{\rd y}\frac{\rho^2}{r^2w^2}
  =(1+v_1)^2-\frac{2(2+w^2v_1)}{s^2}
              -\frac{2y(1+v_1)}{s^2}
  \ge1-\frac6{s^2}-\frac{2(w^2+1)}{s^4}>.27.
@@ -625,7 +638,7 @@ We first enclose $H$ on this pair of rows. Its scalar part $4c+4kq+2(k-q)S$ incr
 \]
 At the same time $V_2(x)\in[V_{i_x}^-,V_{i_x}^+]$.
 
-To verify the first layer inequality, subtract its right side from its left side and use $J=H+V_2(x)-2\kappa$. Since $S_q(x),S_q(z)$ are positive, replacing their product by $S_{i_x}^+S_{i_z}^+$ gives the lower bound
+To verify the first layer inequality, subtract its right side from its left side and use $H_0=H+V_2(x)-2\kappa$. Since $S_q(x),S_q(z)$ are positive, replacing their product by $S_{i_x}^+S_{i_z}^+$ gives the lower bound
 \[
 \begin{aligned}
  \mathscr{D}_{i_x,i_z}(H,V)

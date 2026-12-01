@@ -1,7 +1,7 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
 \section{A strict segment inequality}\label{sec:08-segments}
 
-We use the constants and profiles of \cref{sec:07-scalar}. In particular, all finite decimals below are exact rationals. For an interval $[x_-,x_+]$, a bar denotes its uniform average in the physical coordinate $x$; endpoint subscripts are evaluations, not derivatives. The coordinate $t=\operatorname{arsinh}(x/s)$ and the notation $n_F=\ddot F-\tanh(t)\dot F=(s\cosh t)^2F''(x)$ are as in that Section. When a profile is written below with a $t$-coordinate argument, it means its composition with $x=s\sinh t$; for example $\mathsf K(t)$ means $\mathsf K(s\sinh t)$. A subscript $+$ or $-$ still denotes its value at the corresponding physical endpoint $x_+$ or $x_-$. \Cref{prop:segment-estimate} proves the segment estimate used in the matrix argument.
+This appendix proves the interval bound~\eqref{eq:interval-penalty} of \cref{prop:scalar-input}, restated as \cref{prop:segment-estimate}. We use the constants and profiles of \cref{sec:07-scalar}; all finite decimals are exact rationals. For an interval $[x_-,x_+]$, a bar denotes its uniform average in the physical coordinate $x$; endpoint subscripts are evaluations, not derivatives. The coordinate $t=\operatorname{arsinh}(x/s)$ and the notation $n_F=\ddot F-\tanh(t)\dot F=(s\cosh t)^2F''(x)$ are as in that appendix. When a profile is written below with a $t$-coordinate argument, it means its composition with $x=s\sinh t$; for example $\mathsf K(t)$ means $\mathsf K(s\sinh t)$. A subscript $+$ or $-$ still denotes its value at the corresponding physical endpoint $x_+$ or $x_-$.
 
 \begin{proposition}\label{prop:segment-estimate}
 Put $u=(\pi,q)$. For every pair $x_-<x_+$, define $e_K$ and $\Gamma$ as below. Then
@@ -44,11 +44,11 @@ The estimates below cover the endpoint pairs in the following order. This divisi
 \]
 The tail cases mean $l\le-1.4$, $l\ge1.4$, or $|l|<1.4$ with $y\ge3.6$. The remaining bounded region uses the auxiliary estimates in \cref{subsec:segments-auxiliary}.
 
-Since $dx=s\cosh(t)\,\rd t$, the normalized averaging density on $[l,y]$ is
+Since $\rd x=s\cosh(t)\,\rd t$, the normalized averaging density on $[l,y]$ is
 \[
  \frac{\cosh t}{2\cosh m\sinh h}.
 \]
-Identifying the two circle coordinates with a complex number and integrating $re^{iwt}\cosh t$ gives the mean $re^{iwm}(A_h+iB_h\tanh m)$, where
+Identifying the two circle coordinates with a complex number and integrating $r\ee^{\ii wt}\cosh t$ gives the mean $r\ee^{\ii wm}(A_h+\ii B_h\tanh m)$, where
 \[
  A_h=\frac{\cos(wh)+w\coth h\sin(wh)}{1+w^2},\qquad
  B_h=\frac{\coth h\sin(wh)-w\cos(wh)}{1+w^2}.
@@ -90,18 +90,18 @@ For every twice continuously differentiable profile $F$ on the segment, let $t=m
 \]
 Then
 \[
- \overline F-(F_-+F_+)/2 =-\frac{h^2}{3}\int_{-1}^1 W(\beta)\,n_F(m+h\beta)\,\frac{d\beta}2,\qquad
+ \overline F-(F_-+F_+)/2 =-\frac{h^2}{3}\int_{-1}^1 W(\beta)\,n_F(m+h\beta)\,\frac{\rd\beta}2,\qquad
  W=6\theta(1-\theta)\frac{\cosh m}{\cosh t}\frac{\sinh h}{h},
 \]
 where $n_F$ is evaluated at $x=s\sinh(m+h\beta)$. Moreover,
 \[
  0\le W\le\frac32S,\qquad
  W\le g_h(1-\beta^2),\qquad
- \int_{-1}^1W\,\frac{d\beta}{2}\le\frac S2(1+\cosh h).
+ \int_{-1}^1W\,\frac{\rd\beta}{2}\le\frac S2(1+\cosh h).
 \]
 \end{lemma}
 \begin{proof}
-The uniform trapezoidal error in the $x$ coordinate is $-(x_+-x_-)^2\int_0^1\theta(1-\theta)F''(x_-+\theta(x_+-x_-))\,\rd \theta/2$. Substitute $x_+-x_-=2s\cosh m\sinh h$ and $d\theta=h\cosh t\,\rd \beta/(2\cosh m\sinh h)$ to obtain the stated identity. For the first upper bound on $W$, rearranging its definition reduces the claim to $(\sinh t-\sinh m\cosh h)^2\ge \cosh m(\cosh m-\cosh t)\sinh^2h$. To check this inequality, regard $m,t$ as fixed and put $\zeta=\cosh h-1\ge0$. The difference of its two sides is
+The uniform trapezoidal error in the $x$ coordinate is $-(x_+-x_-)^2\int_0^1\theta(1-\theta)F''(x_-+\theta(x_+-x_-))\,\rd \theta/2$. Substitute $x_+-x_-=2s\cosh m\sinh h$ and $\rd\theta=h\cosh t\,\rd \beta/(2\cosh m\sinh h)$ to obtain the stated identity. For the first upper bound on $W$, rearranging its definition reduces the claim to $(\sinh t-\sinh m\cosh h)^2\ge \cosh m(\cosh m-\cosh t)\sinh^2h$. To check this inequality, regard $m,t$ as fixed and put $\zeta=\cosh h-1\ge0$. The difference of its two sides is
 \[
  (\sinh t-\sinh m)^2
  +2(\cosh(m-t)-1)\zeta
@@ -129,7 +129,7 @@ Suppose $h\le.16$. \Cref{lem:segment-chord} bounds $W$ by $1.507$ and its integr
 \[
  e_K+\Gamma
  \le\frac{h^2}{3}\int_{-1}^1
- U_*(m+h\beta)\,\frac{d\beta}{2}
+ U_*(m+h\beta)\,\frac{\rd\beta}{2}
  \le .54u_0.
 \]
 The coefficient $12\cdot .80/m_*^2$ in $U_*$ arises from $(F_+-F_-)^2\le4h^2\int_{-1}^1\dot F(m+h\beta)^2\,\rd \beta/2$. The other terms obey
@@ -208,7 +208,7 @@ The global oscillation also gives $b_-\le.1784^2<.032$. The one-variable $\maths
 
 In the opposite-tail case, both endpoints have $|t|\ge1.4$. Use the global bound $\overline{\mathsf K}\le.0275$ and $b_\pm\le.1784^2<.032$. The endpoint $\mathsf C$ range is now $[-.501,-.495]$, giving $-.006\le c_a\le.160$ and $|c_d|\le.003$.
 
-For clarity, to bound $e_K+\Gamma$ in these cases take intervals $\mathcal{I}_-,\mathcal{I}_+$ for $\mathsf K_-,\mathsf K_+$ and $o=|\mathsf C_+-\mathsf C_-|_{\max}$, from the one-variable bounds:
+To bound $e_K+\Gamma$ in these cases, take intervals $\mathcal{I}_-,\mathcal{I}_+$ for $\mathsf K_-,\mathsf K_+$ and $o=|\mathsf C_+-\mathsf C_-|_{\max}$, from the one-variable bounds:
 \[
  \begin{array}{c|ccc|cc}
  &\mathcal{I}_- &\mathcal{I}_+&o&\overline{\mathsf K}_{\max}
@@ -267,7 +267,7 @@ Put
  g_h=\frac34S(1+\cosh h).
 \end{gathered}
 \]
-Thus $\Gamma=d_*^K(\mathsf D(y)-\mathsf D(l))^2+d_*^C(\mathsf C(y)-\mathsf C(l))^2$. Here are concentration constants:
+Thus $\Gamma=d_*^K(\mathsf D(y)-\mathsf D(l))^2+d_*^C(\mathsf C(y)-\mathsf C(l))^2$. We use the following concentration constants:
 \[
 \begin{array}{c|c|cc}
  j & A_j(t)& \alpha_j&\beta_j\\\hline
@@ -295,14 +295,14 @@ We will use $b_a\le .0163$, and primitive bounds
 \begin{proof}
 We establish the concentration, interpolation, and primitive assertions in turn.
 
-\smallskip \noindent\textbf{Concentration from finite threshold sums.}\quad For the concentration assertion, compare with a threshold $v$: the total on any given set is at most $2Hv+I_j(v)$, where $I_j(v)=\int_0^{3.6}(A_j-v)_+ dt$ and we use $v\ge0$. The same threshold bound holds for a measurable density $0\le\vartheta\le1$ on $[0,3.6]$ with $\int_0^{3.6}\vartheta=2H$:
+\smallskip \noindent\textbf{Concentration from finite threshold sums.}\quad For the concentration assertion, compare with a threshold $v$: the total on any given set is at most $2Hv+I_j(v)$, where $I_j(v)=\int_0^{3.6}(A_j-v)_+\,\rd t$ and we use $v\ge0$. The same threshold bound holds for a measurable density $0\le\vartheta\le1$ on $[0,3.6]$ with $\int_0^{3.6}\vartheta=2H$:
 \[
  \int_0^{3.6}\vartheta(t)(A_j(t))_+\,\rd t
  \le 2Hv+I_j(v),\qquad v\ge0.
 \]
 This follows by multiplying the pointwise threshold bound by $\vartheta$.
 
-Here is a small table for this comparison on successive intervals of $1000H$ with endpoints
+The comparison uses the following thresholds on successive intervals of $1000H$ with endpoints
 \[
  0,75,150,200,250,300,350,400,540.
 \]
@@ -354,7 +354,7 @@ This is an exact integration formula for the piecewise affine interpolant of $F$
 \]
 Indeed sample errors are bounded by $G_F/12800$ for $G_F=\sup |\ddot F|$; also $|\ddot P_F|\le G_F+2L_F+o_F$ where $L_F=\sup|\dot F|,\ o_F=\operatorname{osc} F$. Differentiating the quotient, the terms besides the weighted mean of $(s')^2\ddot F$ are $2\operatorname{Cov}(s'\dot F,s'\tanh(ts'))+\operatorname{Cov}(F,(s')^2) -2\mathbb{E}_*[s'\tanh(ts')]\operatorname{Cov}(F,s'\tanh(ts'))$ in its weighted expectation $\mathbb{E}_*$. Bounding covariances by one quarter of the products of their ranges establishes this derivative estimate. Adding the error at the starred nodes and the chord error of the exact average gives the total bound $(2G_F+2L_F+o_F)/12800$. For $(F,G_F,L_F,o_F)=(\mathsf K,.238,.066,.0345)$ and $(q,.53,.193,.1784)$ this is below the first two stated errors. For $q^2$ we can use $G_F=.347,\ L_F=.099,\ o_F=.060$. Chord errors for $\mathsf K,\mathsf D,\mathsf C,q$ are bounded by $.000019,.000020,.000062,.000042$ using the one-variable estimates.
 
-Here are the sample bounds for this part. In the formulas inside the table use sampled values at $t_i$, including the starred samples for $P_F$. Put $q_M=.2559$, and define
+The sample bounds needed for this part are as follows. In the formulas inside the table use sampled values at $t_i$, including the starred samples for $P_F$. Put $q_M=.2559$, and define
 \[
 \begin{aligned}
  B_0(t)&=P(t)-(\mathsf K(t)+\mathsf K(0))/2+
@@ -463,9 +463,9 @@ using also convexity for the $q(t)^2/2$ term. This completes the proof.
 
 We first suppose $[l,y]\subset[0,3.6]$ and apply the concentration bound to $F=(A_j)_+$. The kernel $1-\beta^2$ has the layer-cake identity
 \[
- \int_{-1}^1(1-\beta^2)F(m+h\beta)\,\frac{d\beta}{2}
+ \int_{-1}^1(1-\beta^2)F(m+h\beta)\,\frac{\rd\beta}{2}
  =\int_0^1 2(u')^2
-   \left(\frac1{2u'}\int_{-u'}^{u'}F(m+h\beta)\,\rd \beta\right)du'.
+   \left(\frac1{2u'}\int_{-u'}^{u'}F(m+h\beta)\,\rd \beta\right)\rd u'.
 \]
 The expression in parentheses is the uniform mean on the interval $[m-hu',m+hu']$, whose length is $2hu'$. For $hu'\le T_0$ it is at most $\alpha_j-\beta_jhu'$. For longer intervals it is still at most $\alpha_j-\beta_jT_0$: choose a subset of length $2T_0$ with at least as large a mean and apply the concentration bound to that subset. Since $\min(hu',T_0)\ge u'\min(h,T_0)$, integration gives
 \[
@@ -508,7 +508,7 @@ For $l\ge0$ in this range put
 \[
  a_s=p/h^2+g_h L_C(h)/3,\quad z=|q_+-q_-|/(2h)\le .193,\quad v_h=h\coth h-h.
 \]
-Then $0\le p-c_a\le h^2 a_s$. To lower bound $V_q$ use that the averaging density with respect to $dt$ on $[l,y]$ is at least $v_h/(2h)$ (since $\cosh(t)/\cosh m\ge \ee^{-h}$). No monotonicity of $q$ is needed. For a nonnegative continuous function $\psi$, the derivative bound and the fundamental theorem of calculus give
+Then $0\le p-c_a\le h^2 a_s$. To lower bound $V_q$ use that the averaging density with respect to $\rd t$ on $[l,y]$ is at least $v_h/(2h)$ (since $\cosh(t)/\cosh m\ge \ee^{-h}$). No monotonicity of $q$ is needed. For a nonnegative continuous function $\psi$, the derivative bound and the fundamental theorem of calculus give
 \[
  \int_l^y\psi(q(t))\,\rd t
  \ge\frac1{.193}\int_l^y\psi(q(t))|\dot q(t)|\,\rd t
@@ -566,7 +566,7 @@ We verify that $R/h^2\le .027$, by setting $Z=z/h$. An upper bound on each inter
 16025&19288&19811&2390&42963&2195
 \end{array}
 \]
-For details put
+The entries are obtained as follows. Put
 \[
  S_u(h)=1+h^2/6+.0084h^4,\quad H_u(h)=1+h^2/2+.0421h^4,\qquad
  g_u(h)=.75 S_u(h)(1+H_u(h)).
@@ -671,7 +671,7 @@ As $p=2r^2(1-E/(1+w^2))$, this proves that $p$ is decreasing. Thus $p>.08$. Also
 \[
  R_P=\min(.0802, H^2 g_H L_C(.54)/3),\quad R_O=\min(.0802,H^2 g_H L_C(H/2)/3)
 \]
-(nonnegative or opposite signs of endpoints, respectively), using monotonicity of $h^2L_C(h/2)$ here. Then $|c_a-p-b_a|\le R_j+p+b_M$ in case $j\in\{P,O\}$, and $|c_d-p_d-b_d|\le .08+b_M$ since $|b_d|\le b_a$. Here are bounds scaled by $10^5$, rounding $p$ up, $f$ down. Column $U_P$ bounds $e_K+\Gamma$ for $l\ge0$; for $l<0$ use .01815 before scaling. Last two columns bound the remaining budgets below in the two cases:
+(nonnegative or opposite signs of endpoints, respectively), using monotonicity of $h^2L_C(h/2)$ here. Then $|c_a-p-b_a|\le R_j+p+b_M$ in case $j\in\{P,O\}$, and $|c_d-p_d-b_d|\le .08+b_M$ since $|b_d|\le b_a$. The following bounds are scaled by $10^5$, with $p$ rounded up and $f$ down. Column $U_P$ bounds $e_K+\Gamma$ for $l\ge0$; for $l<0$ use .01815 before scaling. Last two columns bound the remaining budgets below in the two cases:
 \[
 \begin{array}{rrrrrrr}
  p& f&U_P&R_P&R_O& P&O\\\hline
@@ -680,7 +680,7 @@ As $p=2r^2(1-E/(1+w^2))$, this proves that $p$ is decreasing. Thus $p>.08$. Also
 10112&4593&1937&7539&8020&2348&2276
 \end{array}
 \]
-Indeed use $p(L),f(L)$, $.01815+1/(312\sinh^2(2L))$, the displayed formulas and, for the budgets,
+These entries use $p(L),f(L)$, $.01815+1/(312\sinh^2(2L))$, the displayed formulas and, for the budgets,
 \[
  (1+\chi)f-\chi(p+b_M)-\big[(R_j+p+b_M)^2+(.08+b_M)^2\big]/(4\lambda).
 \]
@@ -688,7 +688,7 @@ For these numerical entries, Taylor polynomials through degree 20 for the trigon
 \[
  \frac{\ee^3 3^{21}}{21!}<\frac{21\cdot3^{21}}{21!}<10^{-8}.
 \]
-The bound $\ee^3<21$ follows, for example, from $e<11/4$. The last grid endpoint $.684$ exceeds $\pi/w$, so the last row is used only up to $\pi/w$; the larger endpoint provides valid radius upper bounds throughout that row. This proves \eqref{eq:s0} on this part.
+The bound $\ee^3<21$ follows, for example, from $\ee<11/4$. The last grid endpoint $.684$ exceeds $\pi/w$, so the last row is used only up to $\pi/w$; the larger endpoint provides valid radius upper bounds throughout that row. This proves \eqref{eq:s0} on this part.
 
 It remains to consider $h\ge\pi/w>.68$. The angular range bound gives $p>.077$, so the existing bounds $-.0802\le c_a\le.160$ and $0\le b_a\le b_M$ imply $|c_a-p-b_a|\le.0802+p+b_M$. For the other squared term, the sign of $d_h$ determines which estimate is stronger. If $d_h\ge0$, then $-.031\le p_d\le0$, and the bounds on $c_d$ still give $|c_d-p_d|\le.08$.
 

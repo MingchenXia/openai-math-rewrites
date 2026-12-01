@@ -1,17 +1,17 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
 \section{Introduction}\label{sec:introduction}
 
-A \emph{convex body} in $\mathbb{R}^n$ is a compact convex set with nonempty interior.  We write $|A|$ for the $n$-dimensional Lebesgue volume of a measurable set $A$, and $\langle\cdot,\cdot\rangle$ for the Euclidean inner product. For $z\in\operatorname{int}K$, define
+A \emph{convex body} in $\mathbb{R}^n$ is a compact convex set with nonempty interior. We write $|A|$ for the Lebesgue volume of a measurable set $A$ and $\langle\cdot,\cdot\rangle$ for the Euclidean inner product. For a convex body $K$ and $z\in\operatorname{int}K$, the polar body of $K$ about $z$ is
 \[
  (K-z)^\circ
  =\{y\in\mathbb{R}^n:\langle y,x-z\rangle\le1\text{ for every }x\in K\}.
 \]
-The minimum of $|(K-z)^\circ|$ is attained at a unique point $s(K)\in\operatorname{int}K$, the \emph{Santal\'o point} (a proof is included in \cref{sec:01-cones}). The volume product is
+The function $z\mapsto|(K-z)^\circ|$ attains its minimum on $\operatorname{int}K$ at a unique point $s(K)$, the \emph{Santal\'o point} of $K$ \cite{Santalo1949}; see \cref{subsec:santalo}. The \emph{volume product}
 \[
  P(K)=|K|\,|(K-s(K))^\circ|
-     =\inf_{z\in\operatorname{int}K}|K|\,|(K-z)^\circ|.
+     =\inf_{z\in\operatorname{int}K}|K|\,|(K-z)^\circ|
 \]
-It is invariant under invertible affine maps. A simplex is the convex hull of $n+1$ affinely independent points.
+is invariant under invertible affine maps. A \emph{simplex} is the convex hull of $n+1$ affinely independent points.
 
 \begin{maintheorem}\label{thm:mahler}
 For every integer $n\ge1$ and every convex body $K\subset\mathbb{R}^n$,
@@ -21,19 +21,7 @@ For every integer $n\ge1$ and every convex body $K\subset\mathbb{R}^n$,
 Equality holds if and only if $K$ is a simplex.
 \end{maintheorem}
 
-This exposition follows the proof in \cite{OpenAIMathSource}.
-
-In dimension two, Mahler proved the result for polygons and Meyer gave the equality classification for all convex bodies \cite{Mahler1938,Meyer1991}. The affine center used throughout is the Santal\'o point \cite{Santalo1949}.
-
-\subsection{Dual cones and Gaussian projections}
-
-For $z_0\in\operatorname{int}K$, take the closed cone $C$ over the slice $(K-z_0)\times\{1\}$, with positive dual cone $D$, and set $m=n+1$. For $V\in\operatorname{int}D$, its Laplace integral on $C$ is $\chi_C(V)=\int_C\ee^{-\langle V,x\rangle}\,\rd x$. Define $\chi_D(U)$ for $U\in\operatorname{int}C$ in the same way. The cone formulation reduces the volume estimate to $\chi_C(V)\chi_D(U)\geq1$ when $\langle U,V\rangle=m$ (\cref{sec:01-cones}).
-
-Moreau's decomposition produces paired nearest-point projections onto $C$ and $D$ \cite{Moreau1962}. We choose the Gaussian covariance and a bias at each real layer so that the primal projections have prescribed means on the ray through $U$. Integration in the layer parameter gives two maps into the dual cones. Change of variables bounds the Laplace integrals by their Jacobians, reducing the proof to an upper estimate for an entropy expression (\cref{sec:02-projections,sec:03-entropy}).
-
-The derivatives of the projections are a family of symmetric matrices. A Gaussian decomposition retains their common linear part and bounds the higher-degree contributions by a nonnegative defect. Comparison with spectral thresholds of the linear Gaussian matrix turns the remaining estimate into scalar inequalities, including one on each interval between two eigenvalues (\cref{sec:04-quadratic,sec:05-layers,sec:06-linear-equality}). Strictness on nontrivial intervals forces the coefficient matrices to commute in the equality case. The projection then acts coordinatewise in a fixed basis, so the cone is a product of half-lines and its bounded section is a simplex.
-
-The scalar input is stated in \cref{prop:scalar-input}. Its proofs in \cref{sec:07-scalar,sec:08-segments} give analytic estimates for the tails and finite rational certificates on bounded ranges. The certificates and their interpolation estimates together cover the full parameter domains.
+The right-hand side is the volume product of a simplex. The inequality was conjectured by Mahler \cite{Mahler1939}. In the plane, Mahler proved it for polygons \cite{Mahler1938}, and Meyer characterized the equality cases among all convex bodies \cite{Meyer1991}. This exposition follows the proof in \cite{OpenAIMathSource}.
 
 \subsection*{Functional Mahler inequality}
 
@@ -53,5 +41,30 @@ For every integer $n\ge1$ and every proper lower-semicontinuous convex function 
 The second integral is allowed to be infinite, in which case the inequality is immediate.
 \end{corollary}
 
+The constant $\ee^n$ is sharp. The deduction from \cref{thm:mahler} uses the geometric inequality in all dimensions \cite[Proposition~2(a)]{FradeliziMeyer2008}; it is given in \cref{sec:consequences}, together with an extremal potential and the equivalent entropy--transport inequality for moment measures (\cref{cor:entropy-transport}).
 
-The proof and an extremizing potential are given in \cref{sec:consequences}. The geometric-to-functional implication uses the volume bound in all dimensions \cite[Proposition~2(a)]{FradeliziMeyer2008}. \Cref{cor:entropy-transport} gives the corresponding entropy--transport inequality for moment measures.
+\subsection{Strategy of the proof}\label{subsec:strategy}
+
+\emph{Cone reduction.} Fix $z_0\in\operatorname{int}K$, put $m=n+1$, let $C\subset\mathbb{R}^m$ be the closed cone over $(K-z_0)\times\{1\}$, and let $D=C^*$ be its positive dual cone. For $V\in\operatorname{int}D$ and $U\in\operatorname{int}C$ consider the Laplace integrals
+\[
+ \chi_C(V)=\int_C\ee^{-\langle V,x\rangle}\,\rd x,\qquad
+ \chi_D(U)=\int_D\ee^{-\langle U,y\rangle}\,\rd y .
+\]
+Following \textcite{Klartag2018}, \cref{thm:mahler} reduces to the inequality $\chi_C(V)\chi_D(U)\ge1$ for $\langle U,V\rangle=m$, together with the statement that equality forces $C$ to be a linear image of the orthant $[0,\infty)^m$ (\cref{thm:cone}). Both the product and the constraint are invariant under $(C,D,U,V)\mapsto(BC,B^{-\mathsf T}D,BU,B^{-\mathsf T}V)$ for $B\in\GL_m(\mathbb{R})$.
+
+\emph{The model case.} Let $p$ be the standard Gaussian distribution function and $G$ a standard Gaussian vector in $\mathbb{R}^m$. For the orthant and $U=V=(1,\ldots,1)$, the maps $G\mapsto(-\log p(-G_i))_i$ and $G\mapsto(-\log p(G_i))_i$ push the Gaussian measure forward to the probability measures $\ee^{-\langle V,x\rangle}\rd x$ on $C$ and $\ee^{-\langle U,y\rangle}\rd y$ on $D$, and the inequality is an equality. The proof imitates these two maps for an arbitrary cone and shows that the imitation can only lose.
+
+\emph{Biased projections and transport.} Let $Z$ be a centered Gaussian vector in $\mathbb{R}^m$ whose covariance $\Sigma=I+T$ is close to the identity. For each \emph{layer} $z\in\mathbb{R}$, Moreau's decomposition splits $Z+\xi_z=X_z-Y_z$ with $X_z=\Pi_C(Z+\xi_z)\in C$ and $Y_z=\Pi_D(-Z-\xi_z)\in D$ orthogonal \cite{Moreau1962}. The bias $\xi_z$ is chosen so that $\mathbb{E}X_z$ moves along the ray through $U$ exactly as in the orthant. Weighted integrals over $z$ of $X_z$ and of $Y_z$ are maps into $C$ and $D$ whose Jacobians are weighted integrals of the projection derivatives $P_z=D\Pi_C(Z+\xi_z)$, which satisfy $0\le P_z\le I$. Change of variables and Jensen's inequality bound $\log\chi_C(V)+\log\chi_D(U)$ from below by the expected log-Jacobians minus two linear costs. After a one-dimensional comparison with the Gaussian model, the Mahler inequality becomes the inequality $\mathcal{E}\le0$ for an explicit functional $\mathcal{E}$ of the field $z\mapsto P_z$ (\cref{sec:02-projections,sec:03-entropy}). In the orthant, $P_z=\operatorname{diag}(\mathbf1_{\{-G_i\le z\}})$ is a spectral projection of the diagonal matrix $L=\operatorname{diag}(-G_i)$, and $\mathcal{E}=0$.
+
+\emph{The linear Gaussian matrix and spectral defects.} The random symmetric matrix $A=\int_{\mathbb{R}}(p(z)I-P_z)\,\rd z$ reduces to $\operatorname{diag}(-G_i)$ in the orthant. In general we write $A=L+R$, where $L=\sum_iG_iM_i$ is its Gaussian-linear part, with deterministic symmetric matrices $M_i$, and $R$ has Hermite degree at least two. Covariance identities for the Ornstein--Uhlenbeck semigroup express $\mathcal{E}$ through three kinds of terms: functionals of $L$ alone; quadratic expressions in $R$; and the defects $P_z-\mathbf1_{(-\infty,z]}(L)$ between the projection derivatives and the spectral projections of $L$ (\cref{sec:04-quadratic}). The defects define a nonnegative measure $\beta$ on pairs consisting of a layer and an eigenvalue of $L$. Pointwise scalar inequalities absorb the terms involving $R$ and the defects into an integral $-\int(W-W_0)\,\rd\beta$ with $W>W_0$, at the cost of terms in $T$ and in the commutator $[L,T]$ (\cref{sec:05-layers}). What remains is a functional of $L$ and $T$ alone.
+
+\emph{Normalization by a fixed point.} Two choices remain free: the linear position of the cone and the matrix $T$. A Brouwer fixed point argument chooses both so that $\mathbb{E}A=0$, which makes $L$ the entire affine part of $A$, and so that $T$ solves a quadratic matrix equation whose coefficients are expectations of fixed scalar profiles evaluated at $L$ (\cref{prop:normalization}). The equation is designed to cancel a term of indefinite sign involving $\sum_iM_i^2-I$.
+
+\emph{The linear field and rigidity.} The remaining functional of $L$ is computed by Gaussian integration by parts and the Dalecki\u{\i}--Kre\u{\i}n formula for derivatives of matrix functions. It becomes the integral, against a measure $\nu$ on pairs of eigenvalues of $L$, of a scalar expression attached to the segment between the two eigenvalues. A one-variable \emph{segment inequality} makes this expression strictly negative on every nondegenerate segment, so $\mathcal{E}\le0$ (\cref{sec:06-linear-equality}). In the equality case $T=0$; the measure $\nu$ lives on the diagonal, so the matrices $M_i$ commute; and $\beta=0$, so each $P_z$ is a spectral projection of $L$. Then $\Pi_C$ acts coordinatewise in a fixed basis, $C$ is a linear image of an orthant, and $K$ is a simplex.
+
+\emph{Scalar inequalities.} All of this uses finitely many explicit one-variable profiles, built from the Gaussian Mills ratio, and a fixed list of numerical parameters. Every scalar fact needed is collected in \cref{prop:scalar-input}. It is proved in \cref{sec:07-scalar,sec:08-segments} by analytic estimates on the unbounded ranges, combined with exact rational interval arithmetic and analytic interpolation on bounded ranges. The finite computations are reproduced by the programs listed in \texttt{verification/README.md}.
+
+\subsection{Organization and conventions}
+\Cref{sec:01-cones} proves the cone reduction and states the scalar input; \cref{sec:02-projections,sec:03-entropy,sec:04-quadratic,sec:05-layers,sec:06-linear-equality} follow the steps just described, and \cref{sec:06-linear-equality} ends with the proof of \cref{thm:mahler}. \Cref{sec:consequences} proves the functional consequences, and \cref{sec:07-scalar,sec:08-segments} prove the scalar input.
+
+Logarithms are natural. Inequalities between symmetric matrices refer to the quadratic form order. Finite decimals denote exact rational numbers. A \emph{smooth scalar test} is a $C^\infty$ function on $\mathbb{R}$ all of whose derivatives have at most polynomial growth.
