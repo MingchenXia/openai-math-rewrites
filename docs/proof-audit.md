@@ -14,11 +14,15 @@ All proof sections read. Checked the common incidence exceptional set and cyclic
 
 The earlier migration had corrupted the array subscript in the displayed limiting matrix. Restored the exact row and column indices; the surrounding proof had the correct sets. Checked the same delimiter pattern across the twelve pinned sources.
 
+Readability revision. All parameters are fixed once in a standing-assumptions subsection, the nine-point cubic material is grouped in one section, and the introduction sketches the strategy. The normal-limit proof no longer checks frame transitions, the square case uses one degree computation, and the τ-uniform common chart is removed: the jets are taken at the origin of entire functions, so a chart for each fixed τ suffices. The exponent windows are given by one formula, and the identity for the size of the exponent set is now proved. The interpolation lemma and the limiting-matrix formula are unchanged.
+
 ## 039 Seshadri higher dimensions
 
 All argument sections read. Checked lexicographic flag and division, finite positive exposing weights, row-product inclusion, compression, nodal branch degree via parametrization, lattice interval and order of three heights, fixed smaller interior, CRT jets, singular curve lengths, and upper volume bound.
 
 Explained why the blow-up of the embedded curve is the strict transform via the Rees algebra map.
+
+Readability revision. One least-term degeneration lemma with exposing weights now serves the flag, compression and node transfers. Openness of jet separation lets the test points avoid the coordinate axes, which replaces the torus-point asymptotics. The reshaping proof is split into planar and node lemmas, with the primitive direction fixed as (i, 8); the interval length 8T/(1+T) > 2 uses T = d²H ≥ 6. The very general locus is one countable union. The interpolation support is unchanged.
 
 ## 039 Seshadri positive characteristic
 
@@ -26,17 +30,23 @@ All argument sections read. Checked the jet matrix over the truncated power-seri
 
 Spelled out field base change of global sections and completed the nef boundary claim in the introduction.
 
+Readability revision. Openness of the jet locus is stated once and used for both the formal transfer and the geometric generic tuple. The least-exponent lemma has a direct echelon proof, and the iterated reshaping is a separate corollary. The node parametrizations and the weighted-degree bound 1/A + 1/B ≤ 5d/6 are written out. The abstract no longer mentions Hasse derivatives, which the text does not use. The interpolation support and all checked constants are unchanged.
+
 ## 039 Seshadri surfaces
 
 All argument sections read. Checked nodal divisor from the very ample square on the blow-up, intersection on the transverse branches, finite weighted transfer, diagonal slice compression, triangle width and order, subgroup averaging, exact determinant range, principal parts, effective perturbation, and field descent.
 
 Restored the pushforward explanation with the local exceptional order and normality. Standard algebraic geometry is used at the stated references.
 
+Readability revision. The reduction to equal-multiplicity jet tests now comes first and isolates the existence of jet tests as a theorem; the field-descent corollary is stated in the introduction. The quadrilateral threshold is explicit (T = d²H), the two cases of the exponent bound merge into one Minkowski-sum step, and the slice compression is an explicit global biholomorphism with limits polynomial in the parameter. Results and cited references are unchanged.
+
 ## 058 bounded domains
 
 All argument sections read. Checked finite-sheet root polynomial and the maximum argument, proper intrinsic metric, generic joint offset limits, independent supporting covectors, analytic-disc contraction and radial derivative, noncollapse, both directions of rescaled set convergence, normal families and bounded realization.
 
 Made the line restriction in the zero-free Jacobian limit explicit. Verified the three actions, divisibility convention and zero-block convention against Vey, pp. 479–481. [Vey’s paper](https://www.numdam.org/item/10.24033/asens.1200.pdf)
+
+Readability revision. Both peak-function properties now follow from the identity log|h_a| = Φ_a − Φ_a(p) − |q − p|², and the peak functions are normalized so that the conormal computation disappears. The support inequalities are derived on the model by rotation averaging, a quantitative inverse-function lemma serves both ball arguments, and the Kobayashi distance of a relatively compact subdomain replaces explicit disc chains. The sheet polynomial uses Riemann's extension theorem. The Vey statement, the divisibility and zero-block conventions, and the line restriction in the Hurwitz step are unchanged.
 
 ## 058 semialgebraic universal covers
 
@@ -50,11 +60,15 @@ Reconstructed the projection normalization, Gaussian covariance and entropy boun
 
 Corrected three instances where earlier typesetting treated a variable or a defect functional as the exponential constant. Added the moment integrability step to the entropy–transport corollary. All ten finite arithmetic programs passed when run from fresh inputs. The programs verify the specified finite inequalities. The analytic estimates and the geometric-to-functional and entropy–transport implications have separate proofs or cited theorem inputs.
 
+Readability revision. The introduction sketches the proof by ideas. The cone inequality and its equality case are stated as a theorem and proved explicitly with the main theorem. The normalization, log-Jacobian and linear-field proofs are split into lemmas, and a missing link from the appendix lemmas to the scalar input is added. Existence of the Santaló point now uses a uniform boundary estimate, and the covariance matrix equation is solved directly. Every decimal constant in the scalar and segment sections is unchanged, and `verification/` was not modified. Still to check at source: the attribution of the functional equivalence in the consequences section to Gozlan, and its pinpoint "Theorem 1.3 in the author manuscript" of Fradelizi–Gozlan–Zugmeyer.
+
 ## 087 symmetric Mahler
 
 All argument sections read. Checked the lens convexity and boundary distribution, homogeneous flux and d! normalization, minor mass and radial Fatou bounds, boundary ties, simplex maximizers and approximation, product-neighborhood deficit passage, common supporting witness, uniform endpoint comparison, three-ball criterion and Hanner recursion.
 
 Wrote the support-function normalization and separation explicitly in the median step. The proof uses the finite-dimensional classification in Hansen and Lima, Corollary 7.4. [Hansen and Lima](https://doi.org/10.1007/BF02392457)
+
+Readability revision. The lens map is univalent because Re F′ > 0 on the disc, and its image is identified with the region between the computed boundary graphs by a connected-component argument; this replaces the tangent-angle and argument-principle proof. The no-extra-ties lemma is now a real-variable argument using λ″ < 0 and two applications of Fubini's theorem. Polytope approximation is factored into one lemma, and the median step is written with the forced distances. Fixed an equation reference that pointed to the integral formula instead of the definition of the feasible union. External inputs are unchanged.
 
 ## 087 symmetric polar products
 
@@ -62,17 +76,23 @@ All proof sections read. Verified radial and angular derivatives, uniform endpoi
 
 Fixed mismatched embedding symbol, stale step reference and broken capacity sentence. Compared the exact strict hypotheses and the closed-source convention of the optional packing corollary with the pinned upstream packing theorem. Its independent proof is outside these twelve manuscripts.
 
+Readability revision. The holomorphic-ball proof is split into radial-model, regularized-maximum and Moser lemmas, and the slice estimate into tip and endpoint-integral lemmas. T and the inclusion of the lens in the disc are read off the defining series. The phase map is an embedding of the whole strip domain because its horizontal slices are convex, and the auxiliary parameter η is removed: the support bound h_K(p) < S_k uses τ < 1 directly. No results changed.
+
 ## 091 logarithmic Brunn–Minkowski
 
 All proof sections read. Compact moment construction, uniform coercivity and local ellipticity, adjoints and parity, cutoff powers and L² splitting, tensor trace invariance and symmetrization, joint Hilbert-space estimate, slab limits, Wulff and Lₚ deductions.
 
 Clarified cutoff estimates. Replaced the density classification argument by convolution with uniform measure on a ball and outer dilations, valid for singular measures. Berman–Berndtsson Theorem 1.1, Klartag Proposition 2/Remark 1, Wang Corollary 2.3, Saroglou Theorem 3.1, and local elliptic regularity checked at source. The published books and papers are used as theorem inputs.
 
+Readability revision. The corollaries are stated in the introduction with a proof sketch, and the standing notation is collected once. The gradient identity for the test fields follows from the commutator [∂_l, ∂_k*] = τ_kl. The density cutoff estimates are unified in one Caccioppoli inequality, and the density proof ends with "an even, centred affine function vanishes". The tensor normalization is an index-type invariance argument. Fixed a missing backslash that printed "qquad" in the L_p proof. Cited inputs are unchanged.
+
 ## 166 Erdős distinct distances
 
 Checked the least-dimension reduction, the endpoint selection, the global and local evaluation parameters, and the sampling rank inequality. Read through the isolated-component interpolation, positive-characteristic multiplicity compression, common regular equations, degree and tangent constraints for evaluation flats, the two rich-motion counts, terminal-curve deletion, and rank propagation at common and separated scales. In particular, traced where strict exponent margins are required and where the proof instead uses regularity and curve lifting.
 
 Made explicit why distinct retained neighbors supply distinct local flats. Checked the Guth–Katz incidence statement with its plane cap and k ≥ 3 threshold against the published theorem. Our review of the long scale and incidence arguments was a check of the manuscript’s proof. [Guth–Katz, Theorem 4.5](https://annals.math.princeton.edu/wp-content/uploads/annals-v181-n1-p02-p.pdf)
+
+Readability revision. The introduction states the theorem first, explains why only a constant-factor loss is allowed, and sketches the four parts of the proof. The sparse-cones theorem is stated once. Five copies of the envelope rank-propagation argument and two copies of the separator-counting induction are now single lemmas, and two inline re-derivations cite the existing polar-curve and Sylvester-minor lemmas. The Guth–Katz input and all finite constants are unchanged.
 
 ## Reproducible checks
 
