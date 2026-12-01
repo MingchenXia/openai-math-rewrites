@@ -1,270 +1,187 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
-\section{Eliminating positive-dimensional centers}
+\section{Minimizers are centered at the point}
 \label{sec:centers}
 
-A minimizing pair consists of a monomial test and a basis attaining the infimum. The point-center theorem concerns every such pair. This matters in \cref{sec:isolation}, where we construct a second test with the same discrepancy and normalized section orders.
+Throughout this section $P$ is not generated at $x$, and $t_0$, $\kappa$, $a_*$, $a^*$, $m_0$ are as in \cref{lem:min-coercivity}. We fix $k$ with $kL$ very ample and embed $X$ by $|kL|$.
 
 \begin{proposition}\label{prop:point-center}
-Suppose that $P$ is not generated at $x$. There is a real number $0<t<n+1$ such that, for arbitrarily large integers $m$, the infimum $f_{m,t}(x)$ is attained and every minimizing monomial pair has center exactly $\{x\}$.
+There is $t\in[t_0,n+1)$ such that, for infinitely many $m\geq m_0$, every pair minimizing $f_{m,t}(x)$ has center $\{x\}$. (Such pairs exist by \cref{prop:minimizers}.)
 \end{proposition}
 
-\subsection{A uniform estimate on restriction spaces}
+Suppose that a minimizer has a center $W$ of dimension $d>0$. We bound a weighted mean tangential degree $T_m$ of its initial exponents in two ways. Minimality, tested by tilting the valuation in the directions of $W$ at a very general point, gives $T_m\leq d/t$ (\cref{lem:first-variation}). Growth of the sections restricted to $W$, transferred to all slices of initial exponents by Brunn--Minkowski and compared with the minima in lower degrees, gives a lower bound that exceeds $d/t$ when $t$ is close to $n+1$ (\cref{lem:moment-lower}). The essential point is that the growth constants are independent of $W$, because $W$, the model, and the valuation may all change with $m$.
 
-Fix a positive integer $k$ such that $kL$ is very ample, and use its complete system to embed $X$ in a projective space. For an integral $d$-dimensional closed subvariety $W\subset X$, put
+\subsection{Restricted sections}
+For an integral closed subvariety $W\subset X$, put
 \[
  I_W(h)=\dim_{\mathbb{C}}\im\bigl(R_h\longrightarrow H^0(W,hL|_W)\bigr).
 \]
 
 \begin{lemma}\label{lem:uniform-restrictions}
-For each $1\le d\le n$, there are constants $C_d$ and $H_d$, depending only on $(X,L,k,d)$, such that
+For each $1\leq d\leq n$ there is a constant $C_d$, depending only on $X$, $L$, $k$, and $d$, such that for every integral closed subvariety $W\subset X$ of dimension $d$ and every $h\geq C_d$,
 \begin{equation}\label{eq:uniform-restrictions}
- \bigl(d!I_W(h)\bigr)^{1/d}\ge h-C_d
- \qquad(h\ge H_d)
+ I_W(h)>0\qquad\text{and}\qquad\bigl(d!I_W(h)\bigr)^{1/d}\geq h-C_d.
 \end{equation}
-for every integral $d$-dimensional closed subvariety $W\subset X$.
 \end{lemma}
 
 \begin{proof}
-Put $D_0=k^d$. A general linear projection $\pi:W\to\mathbb P^d$ is finite of degree $(kL)^d\cdot W\ge D_0$. Write $K=\mathbb C(\mathbb P^d)$ and let $s_0$ be the first of the projection coordinates. In the affine chart $s_0\ne0$, the geometric generic fiber consists of distinct points, by separability. Choose $D_0$ of them and an affine linear function taking distinct values on the chosen points. Such a function exists over an algebraic closure of $K$, since equality of any two values cuts out a proper hyperplane in the space of affine linear functions. Its first $D_0$ powers, starting with the constant $1$, interpolate arbitrary values on these points.
-
-If $V$ denotes the space of ambient forms of degree $D_0-1$, the restriction map
+Put $D_0=k^d$. A general linear projection $W\to\mathbb{P}^d$, given by sections $\tau_0,\ldots,\tau_d$ of $kL$, is finite of degree $(kL)^d\cdot W\geq D_0$. Let $K=\mathbb{C}(\mathbb{P}^d)$. In characteristic zero the geometric generic fiber consists of distinct points; choose $D_0$ of them and an affine linear function, in the coordinates of the chart $\tau_0\neq0$ and with coefficients in $\overline{K}$, taking distinct values on them. Its powers of exponent less than $D_0$ interpolate arbitrary values on these points. Homogenized, they lie in $\mathcal{V}\otimes\overline{K}$, where $\mathcal{V}$ is the space of ambient forms of degree $D_0-1$, so the $K$-linear map
 \[
- V\otimes_{\mathbb C}K\longrightarrow\mathbb C(W),
- \qquad F\longmapsto F/s_0^{D_0-1},
+ \mathcal{V}\otimes_{\mathbb{C}}K\longrightarrow\mathbb{C}(W),
+ \qquad F\longmapsto F/\tau_0^{D_0-1},
 \]
-therefore has rank at least $D_0$. Indeed, after scalar extension to an algebraic closure of $K$, the powers just used lie in its image by homogenization. Choose $D_0$ forms in $V$ with independent images over $K$. Multiplying them by the forms of degree $q-D_0+1$ in the projection coordinates yields a direct sum of $D_0$ copies of that base space in the degree-$qk$ restriction space. Any relation, divided by $s_0^q$, would be a relation over $K$ among the chosen independent elements. It follows that, for $q\ge D_0$,
+has rank at least $D_0$. Choose $F_1,\ldots,F_{D_0}\in\mathcal{V}$ with $K$-independent images. Multiplying them by the forms of degree $q-D_0+1$ in $\tau_0,\ldots,\tau_d$, which restrict injectively to $W$, gives elements of the restriction space in degree $qk$, and they are independent: dividing a relation by $\tau_0^q$ gives a relation over $K$ among the $F_\mu/\tau_0^{D_0-1}$. Hence, for $q\geq D_0$,
 \[
- I_W(qk)\ge D_0\binom{q-D_0+1+d}{d},
+ I_W(qk)\geq D_0\binom{q-D_0+1+d}{d}>0,
  \qquad
- \bigl(d!I_W(qk)\bigr)^{1/d}\ge k(q-D_0).
+ \bigl(d!I_W(qk)\bigr)^{1/d}\geq k(q-D_0).
 \]
-
-In each residue class $r$ modulo $k$, fix a positive integer $h_r$ such that $h_rL$ is globally generated. For $h=qk+h_r$, multiplication by a section of $h_rL$ which is nonzero on $W$ injects the degree-$qk$ restriction space into the degree-$h$ one. Here we use that $W$ is integral. Thus $C_d=H_d=kD_0+\max_r h_r$ suffice for all $W$.
+For each residue class modulo $k$ fix a positive integer $h_r$ in it with $h_rL$ globally generated. For $h=qk+h_r$, multiplication by a section of $h_rL$ that does not vanish identically on the integral variety $W$ injects the restriction space in degree $qk$ into that in degree $h$. Thus $C_d=kD_0+\max_rh_r$ works.
 \end{proof}
 
-\subsection{A minimizing test and its tangent directions}
+\subsection{Coordinates at a very general point of the center}\label{subsec:center-setup}
+Fix $t\in[t_0,n+1]$ and $m\geq m_0$, and let $(v,\mathbf{s})$ be a pair minimizing $f_{m,t}(x)$ whose center $W$ has dimension $d>0$. Write $v=v_{Z,u}$ as in \cref{def:monomial}, with model $\pi\colon Y\to X$ and divisors $E_1,\ldots,E_r$. Since $\pi(Z)=W$, we have $r=\codim Z\leq n-d$.
 
-Assume from now on that $P$ is not generated at $x$. Fix $t\in[t_0,n+1]$ and a sufficiently large degree $m$ in the ranges of \cref{prop:minimizers}, and write $f_j=f_{j,t}(x)$. Suppose that a minimizing monomial pair has test $v$ and center $W$ of dimension $d>0$. We derive upper and lower bounds for its weighted tangential moment, keeping $m$ and $t$ fixed in this calculation. Let $Z$ be the closure of its defining stratum on a smooth model $Y\to X$, and let $r$ be the number of its positive weights. Put $k'=n-d$, so $r\le k'$. For the local estimates below, keep this test, its model, and the coordinates chosen below fixed; section spaces in every degree $j$ use the same Taylor order.
-
-Choose a very general smooth point $y\in W$ satisfying \cref{lem:specialization} in degree $m$:
+\emph{The point.} Let $Z^\circ\subset Z$ be the dense open subset where the $E_j$ cross normally and which meets no component of $K_{Y/X}$ other than the $E_j$. By generic smoothness, $Z^\circ\to W$ is smooth and surjective over a dense open subset of the smooth locus of $W$. Choose there a very general point $y$, so that by \cref{lem:specialization}
 \begin{equation}\label{eq:center-specialization}
- f_{m,t}(y)\ge f_{m,t}(x).
+ f_{m,t}(y)\geq f_{m,t}(x),
 \end{equation}
-The very general condition and the smooth open sets used below can be met simultaneously over $\mathbb{C}$. Above $y$ choose a point $z$ of the open stratum of $Z$ where $Z\to W$ is smooth, avoiding all additional components of the relative canonical divisor. Generic smoothness allows these choices. Take regular parameters at $z$ in three groups:
+and a point $z\in Z^\circ$ over $y$.
+
+\emph{The coordinates.} Choose $s_0,\ldots,s_d\in H^0(X,kL)$ with $s_0(y)\neq0$, $s_i(y)=0$, such that the restrictions of $s_i/s_0$ are local parameters of $W$ at $y$, and put $y_i=\pi^*(s_i/s_0)$ for $1\leq i\leq d$. As $Z\to W$ is smooth at $z$, the $y_i|_Z$ extend to a regular system of parameters of $Z$ at $z$ by functions $w_1,\ldots,w_{n-r-d}$. Together with local equations $x_1,\ldots,x_r$ of the $E_j$, these give a regular system of parameters $(x,w,y)$ of $\mathcal{O}_{Y,z}$. Expand sections of $jL$ at $z$ in the pullback of the $j$-th power of a fixed local frame of $L$ at $y$, and write the exponent of $x^aw^by^\beta$ as $(p,\beta)$, with transverse part $p=(a,b)\in\mathbb{Z}^{n-d}_{\geq0}$ and tangential part $\beta\in\mathbb{Z}^d_{\geq0}$. By \cref{lem:monomial-local}, $v(s)$ is the least value of
+\[
+ \ell(p)=\langle u,a\rangle
+\]
+over the exponents occurring in $s$. The terms of $s$ with $a=0$ form the expansion of $s|_Z$, which is the pullback of $s|_W$ and hence a series in $y$ alone. In other words, terms with $\ell(p)=0$ have $p=0$, and they constitute the restriction of $s$ to $W$.
+
+\emph{The order.} Compare exponents first by $\ell(p)$, then by $|\beta|_1$, and finally by the graded lexicographic order on $(p,\beta)$. As there are finitely many $a$ below any bound on $\ell$, this is an additive well-order. Let $\inn(s)$ be the smallest exponent occurring in $s$, and $\Gamma_j=\{\inn(s):0\neq s\in R_j\}$.
+
+\begin{lemma}\label{lem:center-basis}
 \begin{enumerate}
- \item the $r$ parameters defining the positive-weight crossing
- components;
- \item $k'-r$ parameters along the fiber of $Z\to W$;
- \item $d$ parameters pulled back from affine linear projective
- coordinates on $W$ vanishing at $y$.
+\item $\#\Gamma_j=N_j$, and $\Gamma_j+\Gamma_q\subset\Gamma_{j+q}$.
+\item If $\inn(s)=(p,\beta)$, then $v(s)=\ell(p)$.
+\item If $\mathbf{s}'$ is a basis of $R_m$ with distinct initial exponents, then $(v,\mathbf{s}')$ is again a minimizing pair.
 \end{enumerate}
-For the last group, choose $d$ independent differentials from the fixed $kL$ embedding. Complete them by the fiber parameters using the smoothness of $Z\to W$.
+\end{lemma}
 
-The point $z$ lies in the open positive-support stratum, the positive equations change only by units, and the complementary parameters have weight zero. By \cref{lem:monomial-local}, the original weighted order is therefore unchanged and can be computed from Taylor series at $z$.
+\begin{proof}
+The elimination argument of \cref{lem:min-initials} only uses that the order is an additive well-order (compare \cite[Proposition~2.6]{KK12}), and products of sections are expanded in products of frames; this gives (1). Since the order compares $\ell$ first, (2) follows. For (3), the smallest initial exponent in a linear combination of elements of $\mathbf{s}'$ does not cancel, so by (2) the value of $v$ on the combination is the least value on the participating elements. Hence for every $c$ the elements of $\mathbf{s}'$ with $v\geq c$ span $\{s\in R_m:v(s)\geq c\}$, while any basis has at most that many elements with $v\geq c$. So the values $v(s'_i)$, sorted decreasingly, dominate those of $\mathbf{s}$ termwise, and $F_{m,t}$ decreases in each of them.
+\end{proof}
 
-Choose a local frame of $L$ near $y$ and pull it back to $Y$. The terms of a section with all first $r$ exponents zero are its restriction to $Z$. Since that restriction comes from $W$, its Taylor expansion depends only on the last $d$ parameters.
-
-Write Taylor exponents as
-\[
- (p,\beta)\in\mathbb{Z}_{\ge0}^{k'}\times\mathbb{Z}_{\ge0}^{d},
-\]
-and let $\ell(p)$ be their old weighted order; the middle parameters have weight zero. Order monomials first by increasing $\ell(p)$, then by increasing $|\beta|_1$, and finally by a fixed additive monomial well-order, such as total degree followed by lexicographic order. This combined order is a well-order: below any fixed weighted bound there are only finitely many exponent choices in the positive-weight variables; the tangential total degree and the last tie-break then have least elements. It is also additive.
-
-Let $\Gamma_j$ be the set of possible initial exponents of nonzero sections of $R_j$ in these coordinates. The leading coefficient has one-dimensional leaves, so elimination gives
-\begin{equation}\label{eq:center-semigroup}
- \#\Gamma_j=N_j,
- \qquad \Gamma_j+\Gamma_q\subset\Gamma_{j+q}.
-\end{equation}
-The cardinality follows by the elimination argument in the proof of \cref{lem:min-initials}; compare the one-dimensional-leaf count in \cite[Proposition~2.6]{KK12}. Multiplication adds initials because the order is additive and the local frames in all degrees are powers of the same frame.
-
-Take a degree-$m$ basis representing the distinct elements of $\Gamma_m$. In any linear combination, the least initial exponent among the participating basis elements cannot cancel. Since the order first compares $v$-values, the basis elements with $v$-value at least $c$ span the filtration subspace $\{s:v(s)\ge c\}$ for every $c$. Any basis has at most that many elements above the same threshold. Thus the sorted $v$-values of the chosen basis are at least those of the original basis term by term. The exponential objective decreases with each $v$-value, so the new pair still realizes the minimum. For this fixed test and reference degree $m$, put
+From now on $\mathbf{s}$ has distinct initial exponents, and we put, for this fixed $v$ and $m$,
 \begin{equation}\label{eq:center-q-b}
- Q_j=\sum_{(p,\beta)\in\Gamma_j}\ee^{-\ell(p)/m}.
+ Q_j=\sum_{(p,\beta)\in\Gamma_j}\ee^{-\ell(p)/m},
+ \qquad
+ T_m=\frac{1}{mQ_m}\sum_{(p,\beta)\in\Gamma_m}|\beta|_1\,\ee^{-\ell(p)/m}.
 \end{equation}
-In particular,
+By \cref{lem:center-basis}(2), $F_{m,t}(v,\mathbf{s})=N_m^{-1}\ee^{A(v)/t}Q_m$, so minimality reads
 \begin{equation}\label{eq:center-q-minimum}
- Q_m=N_m f_m \ee^{-{A}(v)/t}.
+ Q_m=N_m f_{m,t}(x)\,\ee^{-A(v)/t}.
 \end{equation}
-We first use minimality to bound the weighted mean tangential degree in $\Gamma_m$ from above.
 
-Perturb $v$ at $z$ by giving weight $\epsilon$ to each of the $d$ tangential parameters and weight $\epsilon^2$ to each of the $k'-r$ fiber parameters, while leaving its positive weights unchanged. For $\epsilon>0$ this is an allowed monomial test $v_\epsilon$ with center $z$ on the model and center $y$ on $X$. Since the added coordinate divisors have discrepancy one near $z$,
-\begin{equation}\label{eq:center-discrepancy-variation}
- {A}(v_\epsilon)={A}(v)+d\epsilon+(k'-r)\epsilon^2.
-\end{equation}
-For a section of the chosen basis with initial exponent $(p,\beta)$,
-\begin{equation}\label{eq:center-order-variation}
- v_\epsilon(s)=\ell(p)+\epsilon|\beta|_1+O(\epsilon^2)
- \qquad(\epsilon\downarrow0).
-\end{equation}
-To justify this for Taylor series, fix the section. There are only finitely many positive-coordinate exponent choices below any fixed old weighted bound, so there is a positive gap from its least old weight to the next larger weight in a bounded interval. Nonnegativity of every exponent then excludes higher old weights from the minimum for sufficiently small $\epsilon$. Among terms of least old weight, the least tangential total degree determines the coefficient of $\epsilon$; its value is $|\beta|_1$. Remaining differences affect only the $\epsilon^2$ coefficient. One term realizing both least quantities provides a finite upper bound for that coefficient. The claim follows. There is no need to choose $\epsilon$ uniformly as $m$ varies: the differentiation is performed for one fixed finite basis at a time.
+\begin{lemma}\label{lem:first-variation}
+$T_m\leq d/t$.
+\end{lemma}
 
-Let $F(\epsilon)$ be the objective of that basis and $v_\epsilon$ in degree $m$. By \eqref{eq:center-specialization},
+\begin{proof}
+For $\epsilon>0$ let $v_\epsilon$ be the monomial valuation with weights $u$ on $x_1,\ldots,x_r$ and $\epsilon$ on $y_1,\ldots,y_d$, along the component $\Phi$ through $z$ of the locus $\{x=y=0\}$. This is an instance of \cref{def:monomial}: at $z$ the $x_j$ and $y_i$ are part of a regular system of parameters, and every component of $K_{Y/X}$ through $z$ is one of the $E_j$. In particular the prime divisors defined by the $y_i$ near $z$ have log discrepancy one, and
 \[
- F(\epsilon)\ge f_{m,t}(y)\ge f_{m,t}(x)=F(0).
+ A(v_\epsilon)=A(v)+d\epsilon.
 \]
-Its right derivative at zero is therefore nonnegative. Differentiating using \eqref{eq:center-discrepancy-variation} and \eqref{eq:center-order-variation}, and canceling positive common factors, gives
-\begin{equation}\label{eq:center-variation-upper}
- T_m:=\frac{\displaystyle\sum_{(p,\beta)\in\Gamma_m}
-                 |\beta|_1\ee^{-\ell(p)/m}}
-                {mQ_m}
-       \le\frac dt.
-\end{equation}
+Near $z$, $\Phi$ lies in the fiber of $Z\to W$ over $y$, so $c_X(v_\epsilon)=\{y\}$, and $(v_\epsilon,\mathbf{s})$ is a pair at $y$. By \cref{lem:monomial-local}, $v_\epsilon(s)$ is the least value of $\ell(p)+\epsilon|\beta|_1$ over the exponents occurring in $s$. Let $\inn(s)=(p_0,\beta_0)$. The terms of $s$ with $\ell(p)=\ell(p_0)$ have $|\beta|_1\geq|\beta_0|_1$, and since $\ell$ takes discrete values, the other terms have $\ell(p)\geq\ell(p_0)+g_s$ for some $g_s>0$. Hence
+\[
+ v_\epsilon(s)=v(s)+\epsilon|\beta_0|_1\qquad(0<\epsilon\leq g_s/(|\beta_0|_1+1)).
+\]
+For small $\epsilon$, this holds for all elements of $\mathbf{s}$ at once, and \eqref{eq:center-specialization} gives
+\[
+ \frac{\ee^{(A(v)+d\epsilon)/t}}{N_m}\sum_{(p,\beta)\in\Gamma_m}\ee^{-(\ell(p)+\epsilon|\beta|_1)/m}
+ =F_{m,t}(v_\epsilon,\mathbf{s})\geq f_{m,t}(y)\geq f_{m,t}(x)=F_{m,t}(v,\mathbf{s}).
+\]
+The right derivative at $\epsilon=0$ of the left side is therefore nonnegative, that is, $\sum_{\Gamma_m}\ee^{-\ell(p)/m}(d/t-|\beta|_1/m)\geq0$, which is the claim.
+\end{proof}
 
-\subsection{Growth forced by restricted sections}
-
-We now bound the same moment $T_m$ from below. Restrictions to $W$ give many pure tangential initials; multiplication by their sections forces every nonempty transverse slice to grow with the degree. For a fixed transverse exponent $p$, define
+\subsection{Growth of slices}
+For $p\in\mathbb{Z}^{n-d}_{\geq0}$ and $j\geq0$ consider the slice
 \[
  G_p(j)=\{\beta:(p,\beta)\in\Gamma_j\},
  \qquad b_p(j)=\bigl(d!\#G_p(j)\bigr)^{1/d},
 \]
-with $b_p(j)=0$ for an empty slice. The restriction observation above implies
-\[
- \#G_0(h)\ge I_W(h).
-\]
-Indeed a nonzero restriction has old weight zero and no fiber variables; elimination within the restriction space gives distinct pure tangential initials. \Cref{lem:uniform-restrictions} consequently gives
-\begin{equation}\label{eq:center-pure-growth}
- b_0(h)\ge h-C_d
-\end{equation}
-for all sufficiently large $h$, uniformly in the center and the test.
+so that $Q_j=\sum_p\ee^{-\ell(p)/m}b_p(j)^d/d!$.
 
-There is also a useful exact inclusion in bounded degree. Set $h_0=kd$. Write the selected affine projective coordinates as $s_i/s_0$, with $s_0(y)\ne0$ and $s_i(y)=0$, for $1\le i\le d$. For $\beta\in\{0,1\}^d$, the section
-\[
- \prod_{i=1}^d s_i^{\beta_i}\,s_0^{d-|\beta|_1}\in R_{h_0}
-\]
-has initial exponent $(0,\beta)$. The change from the projective trivialization to our local frame is a unit, whose initial exponent is zero. Hence
-\begin{equation}\label{eq:center-cube}
- \{0,1\}^d\subset G_0(h_0).
-\end{equation}
-
-The cube inclusion turns the continuous Brunn--Minkowski inequality into the discrete estimate needed here. If $A,C$ are nonempty finite subsets of $\mathbb{Z}^d$, then
-\[
- (A+[0,1]^d)+(C+[0,1]^d)
- \subset A+C+\{0,1\}^d+[0,1]^d.
-\]
-The volume of a finite lattice set thickened by the unit cube is its cardinality, since different cubes have disjoint interiors. The Brunn--Minkowski inequality \cite[Theorem~4.1]{gardner2002}, applied to these finite unions of cubes, gives
+\begin{lemma}\label{lem:discrete-bm}
+For nonempty finite sets $A,A'\subset\mathbb{Z}^d$,
 \begin{equation}\label{eq:discrete-bm}
- \#(A+C+\{0,1\}^d)^{1/d}
- \ge (\#A)^{1/d}+(\#C)^{1/d}.
+ \#(A+A'+\{0,1\}^d)^{1/d}\geq(\#A)^{1/d}+(\#A')^{1/d}.
 \end{equation}
+\end{lemma}
 
-Apply this with $A=G_p(j)$ and $C=G_0(h-h_0)$. Equations \eqref{eq:center-semigroup} and \eqref{eq:center-cube} show that their sum with the cube lies in $G_p(j+h)$. Thus, whenever $G_p(j)$ is nonempty and $h$ is sufficiently large,
+\begin{proof}
+For a finite set $S\subset\mathbb{Z}^d$ the volume of $S+[0,1]^d$ is $\#S$. Since $(A+[0,1]^d)+(A'+[0,1]^d)=A+A'+\{0,1\}^d+[0,1]^d$, the claim is the Brunn--Minkowski inequality \cite[Theorem~4.1]{gardner2002} for these finite unions of cubes.
+\end{proof}
+
+\begin{lemma}\label{lem:slice-growth}
+Put $h_0=kd$ and $C'_d=C_d+h_0$. If $G_p(j)\neq\emptyset$ and $h\geq C'_d$, then
 \begin{equation}\label{eq:center-slice-growth}
- b_p(j+h)\ge b_p(j)+h-C'_d,
- \qquad C'_d=C_d+h_0.
+ b_p(j+h)\geq b_p(j)+h-C'_d.
 \end{equation}
-The constants and degree threshold remain independent of $j$, $p$, the center, and its chosen coordinates.
+\end{lemma}
 
-To sum these slice-growth estimates with the exponential weights, put
-\[
- B_j=\frac1{d!}\sum_p \ee^{-\ell(p)/m}b_p(j)^{d+1},
-\]
-using the same fixed test and reference degree $m$ as in \eqref{eq:center-q-b}. All these sums are finite. For sufficiently large $h$, we have $h-C'_d\ge0$. Convexity of the $(d+1)$st power and \eqref{eq:center-slice-growth} yield
-\begin{equation}\label{eq:center-b-growth}
- B_{j+h}\ge B_j+(d+1)(h-C'_d)Q_j.
-\end{equation}
-Only slices present at degree $j$ are needed in deriving this estimate; new slices make a nonnegative contribution. The coefficient $Q_j$ appears because $b_p(j)^d/d!=\#G_p(j)$.
+\begin{proof}
+First, $\#G_0(h')\geq I_W(h')$ for all $h'$. Indeed, if $s|_W\neq0$, the terms of $s$ with $\ell(p)=0$ are the expansion of $s|_W$, so $\inn(s)=(0,\beta)$ with $\beta$ the initial exponent of $s|_W$ for the induced order on $\mathbb{Z}^d_{\geq0}$; the elimination argument in the restriction space produces $I_W(h')$ distinct such $\beta$. Second, $\{0,1\}^d\subset G_0(h_0)$: for $\beta\in\{0,1\}^d$ the section $\prod_is_i^{\beta_i}\,s_0^{d-|\beta|_1}\in R_{h_0}$ is a unit times $y^\beta$, and its initial exponent is $(0,\beta)$ because every exponent is at least $0$ in an additive well-order. Now apply \cref{lem:discrete-bm} to $A=G_p(j)$ and $A'=G_0(h-h_0)$, which is nonempty with $(d!\#A')^{1/d}\geq h-C'_d$ by \cref{lem:uniform-restrictions}. By \cref{lem:center-basis}(1), $A+A'+\{0,1\}^d\subset G_p(j+h)$, and \eqref{eq:discrete-bm}, multiplied by $(d!)^{1/d}$, gives \eqref{eq:center-slice-growth}.
+\end{proof}
 
-The power $d+1$ in $B_j$ relates slice size to tangential moment. For any finite $A\subset\mathbb{Z}_{\ge0}^d$, let $b=(d!\#A)^{1/d}$. Among measurable subsets of the positive orthant of volume $\#A$, the simplex
-\[
- \{u_i\ge0: u_1+\cdots+u_d\le b\}
-\]
-minimizes the integral of $u_1+\cdots+u_d$. This follows directly by comparing the integrand inside and outside this sublevel set. Its integral is $d b^{d+1}/((d+1)d!)$. On the other hand, the integral over $A+[0,1]^d$ is $\sum_{\beta\in A}(|\beta|_1+d/2)$. Enlarging $d/2$ to $d$, applying the resulting inequality slice by slice, and inserting the weights gives
-\begin{equation}\label{eq:center-moment}
- \sum_{(p,\beta)\in\Gamma_m}
- \ee^{-\ell(p)/m}(|\beta|_1+d)
- \ge \frac{d}{d+1}B_m.
-\end{equation}
-
-\subsection{The limiting contradiction}
-
-For each fixed center dimension $d>0$, the preceding bounds hold for every minimizing pair in the indicated ranges, with slice-growth constants independent of its center and degree. We now complete the proof of \cref{prop:point-center}. By \cref{prop:ordinary-gap,prop:minimizers}, there is a common interval of values of $t$ immediately below $n+1$ on which the minima, for sufficiently large degrees, are bounded away from zero and one, and their discrepancies lie in a fixed compact interval $[a_*,a^*]\subset(0,\infty)$. In particular,
-\[
- I_*:=\int_0^1 s^n
-       \exp\!\left(\frac{(1-s)a_*}{n+1}\right)\,\rd s
-       >\frac1{n+1}.
-\]
-Choose once and for all $t<n+1$ in that interval sufficiently close to $n+1$ that
-\begin{equation}\label{eq:center-choose-t}
- I_*>\frac1t.
-\end{equation}
-Keep this choice of $t$ in $f_j=f_{j,t}(x)$. Put $c=\liminf_{j\to\infty}f_j>0$, and choose an increasing sequence of degrees $m$ for which $f_m\to c$.
-
-Suppose, seeking a contradiction, that infinitely many of these degrees admit a minimizing monomial pair with positive-dimensional center. Choose one such pair in each degree and pass to a subsequence on which the center dimension is a fixed $d>0$. The centers, valuations, and models are allowed to vary along this subsequence.
-
-Apply the preceding construction to each chosen pair. Its test and coordinates may change with $m$, while all auxiliary degrees $j$ for that $m$ use that one test and coordinate system.
-
-Fix an integer $l\ge2$. For $1\le i\le l$, put $j_i=\lfloor mi/l\rfloor$, so $j_l=m$. \Cref{tab:constants} summarizes the dependencies and order of choices established above.
-
-\begin{table}[tbp]
-\centering
-\small
-\begin{tabular}{@{}p{.25\textwidth}p{.68\textwidth}@{}}
-\toprule
-Data & Dependence and order of choice \\
-\midrule
-$k$, $C_d$, $H_d$, $C'_d$ & Depend only on $(X,L)$ and $d$ after
-  fixing a very ample multiple $kL$; independent of the center,
-  its degree and singularities, and the test. \\[3pt]
-$t_0$, $a_*$, $a^*$ & Fixed by \cref{lem:min-coercivity} at the
-  hypothetical base point $x$; uniform in all sufficiently large degrees
-  and $t\in[t_0,n+1]$. \\[3pt]
-$t$, then $m$ & First choose one $t<n+1$ using $a_*$; then take a
-  subsequence on which $f_{m,t}(x)$ approaches its positive lower limit.
-  Centers and models may vary with $m$. \\[3pt]
-$\epsilon$; then $l$ & Differentiate at $\epsilon=0$ for each fixed
-  finite basis. In the partition estimate, let $m\to\infty$ at fixed
-  $l$, and only afterwards let $l\to\infty$. \\
-\bottomrule
-\end{tabular}
-\caption{Uniform quantities and the order of limits in the center argument.}
-\label{tab:constants}
-\end{table}
-
-As $m$ tends to infinity on our chosen subsequence, all increments $j_{i+1}-j_i$ tend to infinity. Thus \eqref{eq:center-b-growth} applies successively. Starting with $B_{j_1}\ge0$ and then using \eqref{eq:center-moment} yields
+\begin{lemma}\label{lem:moment-lower}
+Let $l\geq2$ and suppose $\lfloor m/l\rfloor\geq C'_d$. With $j_i=\lfloor mi/l\rfloor$,
 \begin{equation}\label{eq:center-partition-bound}
  T_m+\frac dm
- \ge d\sum_{i=1}^{l-1}
+ \geq d\sum_{i=1}^{l-1}
        \frac{j_{i+1}-j_i-C'_d}{m}\,
        \frac{Q_{j_i}}{Q_m}.
 \end{equation}
-The uniformity of $C'_d$ is indispensable here, since the center and the model may depend on $m$.
+\end{lemma}
 
-For the auxiliary degrees, the test $(j/m)v$ is admissible at $x$, because its center is still $W$. Its discrepancy is $j{A}(v)/m$, and its section orders divided by $j$ are $v(s)/m$. Applied to the basis with initials $\Gamma_j$, the definition of $f_j$ therefore gives
-\begin{equation}\label{eq:center-q-compare}
- Q_j\ge N_j f_j \ee^{-j{A}(v)/(mt)}
- \quad\text{for all sufficiently large }j.
+\begin{proof}
+Let $B_j=\frac1{d!}\sum_p\ee^{-\ell(p)/m}b_p(j)^{d+1}$. For $h\geq C'_d$, convexity, $(b+\Delta)^{d+1}\geq b^{d+1}+(d+1)b^d\Delta$ for $b,\Delta\geq0$, and \cref{lem:slice-growth} give
+\begin{equation}\label{eq:center-b-growth}
+ B_{j+h}\geq B_j+(d+1)(h-C'_d)Q_j,
 \end{equation}
-This comparison occurs at $x$ and does not require the chosen point $y$ to satisfy specialization in degree $j$. Only the degree-$m$ variation used \eqref{eq:center-specialization}.
+where only slices that are nonempty in degree $j$ are used. Since $j_{i+1}-j_i\geq\lfloor m/l\rfloor$, iterating from $B_{j_1}\geq0$ yields $B_m\geq(d+1)\sum_{i=1}^{l-1}(j_{i+1}-j_i-C'_d)Q_{j_i}$.
 
-Combining \eqref{eq:center-q-compare} with \eqref{eq:center-q-minimum}, we have
+The exponent $d+1$ relates slice sizes to tangential moments. For a finite set $A\subset\mathbb{Z}^d_{\geq0}$ with $b=(d!\#A)^{1/d}$, the set $A+[0,1]^d$ and the simplex $\{u\geq0:|u|_1\leq b\}$ both have volume $\#A$, and the simplex minimizes the integral of $|u|_1$ among subsets of the orthant of that volume, being a sublevel set of $|u|_1$. Hence
+\[
+ \sum_{\beta\in A}\Bigl(|\beta|_1+\frac d2\Bigr)=\int_{A+[0,1]^d}|u|_1\,\rd u\geq\frac{d}{d+1}\,\frac{b^{d+1}}{d!}.
+\]
+Applying this to every slice of $\Gamma_m$ and summing with weights $\ee^{-\ell(p)/m}$,
+\begin{equation}\label{eq:center-moment}
+ mQ_mT_m+dQ_m=\sum_{(p,\beta)\in\Gamma_m}\ee^{-\ell(p)/m}(|\beta|_1+d)
+ \geq \frac{d}{d+1}B_m.
+\end{equation}
+Combining the two estimates and dividing by $mQ_m$ proves \eqref{eq:center-partition-bound}.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{prop:point-center}}{the proposition}}
+Since $a_*>0$,
+\[
+ I_*:=\int_0^1 s^n
+       \exp\!\left(\frac{(1-s)a_*}{n+1}\right)\rd s
+       >\frac1{n+1}.
+\]
+Choose $t\in[t_0,n+1)$ so close to $n+1$ that
+\begin{equation}\label{eq:center-choose-t}
+ I_*>\frac1t,
+\end{equation}
+and write $f_j=f_{j,t}(x)$. By \cref{lem:min-coercivity}, $\underline{f}:=\liminf_jf_j\geq\kappa>0$; choose degrees $m\to\infty$ with $f_m\to\underline{f}$. Suppose, for a contradiction, that infinitely many of these degrees admit a minimizing pair with positive-dimensional center. Passing to a subsequence, we may fix the dimension $d>0$ of the center and, in each degree, one such pair, to which we apply \cref{subsec:center-setup} with its own model, valuation, and coordinates.
+
+For a degree $j<m$ with $N_j>0$, the valuation $(j/m)v$ still has center $W\ni x$ and log discrepancy $jA(v)/m$, and on a basis of $R_j$ with initial exponents $\Gamma_j$ its values divided by $j$ are $\ell(p)/m$. The definition of $f_j$ therefore gives $Q_j\geq N_jf_j\ee^{-jA(v)/(mt)}$; this uses only that the center contains $x$, not the specialization \eqref{eq:center-specialization}. With \eqref{eq:center-q-minimum},
 \begin{equation}\label{eq:center-ratio}
  \frac{Q_{j_i}}{Q_m}
- \ge\frac{N_{j_i}}{N_m}\frac{f_{j_i}}{f_m}
+ \geq\frac{N_{j_i}}{N_m}\,\frac{f_{j_i}}{f_m}\,
       \exp\!\left(\left(1-\frac{j_i}{m}\right)
-                         \frac{{A}(v)}{t}\right).
+                         \frac{A(v)}{t}\right).
 \end{equation}
-For each fixed $i\in\{1,\ldots,l-1\}$, the Hilbert asymptotic gives
-\[
- \frac{N_{j_i}}{N_m}\longrightarrow(i/l)^n.
-\]
-Also $j_i\to\infty$, $f_m\to c$, and $c=\liminf_j f_j>0$, so
-\[
- \liminf_{m\to\infty}\frac{f_{j_i}}{f_m}\ge1.
-\]
-This does not require the degrees $j_i$ themselves to belong to the subsequence realizing the liminf. Finally, ${A}(v)\ge a_*$ and $t<n+1$ imply
-\[
- \exp\!\left(\left(1-\frac{j_i}{m}\right)
-                         \frac{{A}(v)}{t}\right)
- \ge
- \exp\!\left(\left(1-\frac{j_i}{m}\right)
-                         \frac{a_*}{n+1}\right).
-\]
-All summands in \eqref{eq:center-partition-bound} are nonnegative for large $m$, and their number is fixed. Taking the liminf therefore gives
+Fix $l\geq2$ and let $m\to\infty$ along the subsequence. For each $1\leq i<l$, $N_{j_i}/N_m\to(i/l)^n$ by \eqref{eq:hilbert-X}; $\liminf f_{j_i}/f_m\geq1$ because $f_m\to\underline{f}=\liminf_jf_j>0$ (the degrees $j_i$ need not belong to the subsequence); and the exponential factor is at least $\exp((1-j_i/m)a_*/(n+1))$ because $A(v)\geq a_*$ by \cref{prop:minimizers} and $t<n+1$. Since $C'_d$ does not depend on $m$, all summands in \eqref{eq:center-partition-bound} are eventually nonnegative, and their number is fixed, so \cref{lem:moment-lower} gives
 \begin{equation}\label{eq:center-riemann-lower}
  \liminf_{m\to\infty}T_m
- \ge \frac dl\sum_{i=1}^{l-1}(i/l)^n
+ \geq \frac dl\sum_{i=1}^{l-1}\left(\frac il\right)^n
                \exp\!\left(\frac{(1-i/l)a_*}{n+1}\right).
 \end{equation}
-Only now let $l$ tend to infinity. The right side tends to $dI_*$, which is strictly greater than $d/t$ by \eqref{eq:center-choose-t}. This contradicts \eqref{eq:center-variation-upper}.
-
-There can consequently be only finitely many degrees on the selected subsequence admitting a positive-dimensional minimizing monomial center. A nonzero test has a nonempty closed center, and every center under consideration contains $x$. In all remaining degrees that center must therefore be exactly $\{x\}$, proving \cref{prop:point-center}.
+Only now let $l\to\infty$: the right side tends to $dI_*>d/t$, contradicting \cref{lem:first-variation}. Hence only finitely many degrees of the subsequence admit a minimizing pair with positive-dimensional center. In the others every minimizing pair has a nonempty closed center containing $x$ of dimension zero, that is, $\{x\}$. This proves \cref{prop:point-center}.
