@@ -4,7 +4,7 @@
 A domain is \emph{divisible} if a group of holomorphic automorphisms acts properly with the discrete topology and has a compact covering set. In the coordinate order of \eqref{eq:model}, Vey's theorem takes the following form.
 
 \begin{theorem}\label{thm:model-symmetry}
-Let $D\subset\mathbb{C}^m\times\mathbb{C}^k$ be a connected domain biholomorphic to a bounded domain.  Suppose that $D$ contains a point $(0,w)$ and is invariant under
+Let $D\subset\mathbb{C}^m\times\mathbb{C}^k$ be a connected domain biholomorphic to a bounded domain. Suppose that $D$ contains a point $(0,w)$ and is invariant under
 \[
  (z,w)\longmapsto(z,w+a),\qquad
  (z,w)\longmapsto(\ee^{\ii\theta}z,w),\qquad
@@ -16,17 +16,16 @@ for every $a\in\mathbb{R}^k$, $\theta\in\mathbb{R}$, and $r>0$. If $D$ is divisi
 These are Vey's divisible $S$-domains of exponent $1/2$, with the variable blocks reversed. Homogeneity is his Theorem~1, and symmetry is the consequence stated immediately afterward \cite[p.~479]{Vey1970}. The zero-block convention is on pp.~480--481 of the same paper.
 
 \begin{proof}[Completion of the proof of \cref{thm:main}]
-For positive-dimensional $U$, \cref{thm:quadratic-model} gives the realization
-\[
- D=\{(z,w):\Imop w-H(z,z)\in C\}.
-\]
-The group action transfers to $D$ by conjugacy, so $D$ is divisible. For $a_0\in C$, the point $(0,\ii a_0)$ lies in $D$. Real translation of $w$ and scalar unit rotation of $z$ preserve $\Imop w-H(z,z)$. The dilation $(z,w)\mapsto(\sqrt r\,z,rw)$ multiplies this vector by $r$, preserving its membership in $C$.
+If $U$ is a point, there is nothing to prove. Otherwise $U$ is smooth by \cref{prop:smoothness}, and \cref{thm:quadratic-model} shows that $U$ is biholomorphic to the domain $D$ of \eqref{eq:model}, on which $\Gamma$ acts properly discontinuously with compact quotient. Thus $D$ is divisible, and it is connected. For $y\in C$ the point $(0,\ii y)$ lies in $D$. Real translations of $w$ and the rotations $z\mapsto\ee^{\ii\theta}z$ preserve $\Imop w-H(z,z)$, and the dilation $(z,w)\mapsto(r^{1/2}z,rw)$ multiplies it by $r$, which preserves membership in the cone $C$.
 
-For the bounded realization put $u_j=\ell_j(w)$, using the complex-linear extensions of the independent supports in \eqref{eq:strict-supports}. On $D$ they satisfy $\Imop u_j>c\|z\|^2\ge0$. Apply the Cayley transform in the $u_j$ coordinates and divide the $z$ block by $u_1+\ii$:
+It remains to realize $D$ as a bounded domain. By \eqref{eq:strict-supports}, every point of $D$ satisfies
+\[
+ \Imop w_\mu=\bigl(\Imop w-H(z,z)\bigr)_\mu+H_\mu(z,z)>c|z|^2\ge0\qquad(1\le\mu\le k).
+\]
+Apply the Cayley transform to each $w_\mu$ and divide the $z$ block by $w_1+\ii$:
 \[
  (z,w)\longmapsto
- \left(\frac{u_1-\ii}{u_1+\ii},\ldots,\frac{u_k-\ii}{u_k+\ii},
-              \frac{z}{u_1+\ii}\right).
+ \left(\frac{w_1-\ii}{w_1+\ii},\ldots,\frac{w_k-\ii}{w_k+\ii},\ \frac{z}{w_1+\ii}\right).
 \]
-The first $k$ coordinates lie in the unit disc. If $y=\Imop u_1$, the last block has norm at most $\sqrt{y/c}/(1+y)\le1/(2\sqrt c)$. The inverse Cayley maps recover the $u_j$, and their independence recovers $w$. Multiplying the last block by $u_1+\ii$ recovers $z$. These inverses are holomorphic on an open neighborhood of the image, so the map is a biholomorphism onto a bounded domain. If $m=0$, the last block is absent. \Cref{thm:model-symmetry} applies, and the zero-dimensional case is a point.
+The first $k$ coordinates lie in the unit disc. With $y_1=\Imop w_1$, the last block has norm at most $\sqrt{y_1/c}/(1+y_1)\le1/(2\sqrt c)$. This map is a biholomorphism of $\{w_\mu\ne-\ii\ \text{for all}\ \mu\}$ onto $\{\omega\in\mathbb{C}^k:\omega_\mu\ne1\ \text{for all}\ \mu\}\times\mathbb{C}^m$, with inverse $w_\mu=\ii(1+\omega_\mu)/(1-\omega_\mu)$ and $z=(w_1+\ii)\cdot(\text{last block})$. Hence $D$ is biholomorphic to a bounded domain; if $m=0$, the last block is absent. \Cref{thm:model-symmetry} now shows that $D$, and hence $U$, is biholomorphic to a bounded symmetric domain.
 \end{proof}

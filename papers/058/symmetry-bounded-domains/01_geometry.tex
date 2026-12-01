@@ -1,109 +1,113 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
-\section{Smoothness and a proper intrinsic distance}\label{sec:geometry}
+\section{Smoothness and the Kobayashi distance}\label{sec:geometry}
 
-We first establish two consequences of boundedness and cocompactness that do not use semialgebraicity: the open set is smooth, and analytic discs cannot escape it during a deformation whose boundaries remain inside.  These facts will allow us to work at the boundary without assuming its regularity. The peak-function localization has its classical predecessor in Rosay's argument at a strictly pseudoconvex boundary point \cite[Section~3, Lemma~2]{Rosay1979}. Here a finite-projection argument allows the localization to begin before the open set is known to be smooth.
+This section uses boundedness and cocompactness, but not semialgebraicity. We show that $U$ is smooth and that its Kobayashi distance is proper, and we deduce that analytic discs cannot leave $U$ during a deformation whose boundaries stay in $U$. The last fact will let us work at $\partial U$ without knowing anything about its regularity. The localization by peak functions goes back to Rosay's argument at a strictly pseudoconvex boundary point \cite[Section~3, Lemma~2]{Rosay1979}; a finite projection lets it start before $U$ is known to be smooth.
 
-Embed the initial reduced affine variety in $\mathbb{C}^N$ in coordinates in which $U$ is bounded.  Its closure $\overline U$ is compact.  There is a compact set $K\subset U$ such that $\Gamma K=U$.  Indeed, the quotient map is open, and the images of relatively compact open neighborhoods in $U$ cover $U/\Gamma$; finitely many suffice.  Their closures give $K$.  This argument does not require the action to be free.
+Throughout, $X\subset\mathbb{C}^N$ denotes the ambient reduced affine algebraic set, embedded so that $U$ is bounded. Thus $\overline U$ is compact. For $a,q\in\mathbb{C}^N$ we write $a\cdot q=\sum_\nu a_\nu q_\nu$. There is a compact set $K\subset U$ with $\Gamma K=U$: the quotient map $U\to U/\Gamma$ is open, so the images of finitely many relatively compact open subsets of $U$ cover $U/\Gamma$, and we let $K$ be the union of their closures. This does not require the action to be free.
 
 \begin{lemma}\label{lem:singular-montel}
-Let $W$ be an open subset of a reduced complex affine algebraic set.  The family of holomorphic functions $h$ on $W$ with $|h|\leq 1$ is locally equicontinuous.  Every sequence in this family has a subsequence converging uniformly on compact subsets to a continuous function $h_\infty$. If $h_\infty(q)=1$ at a point $q\in W$, then $h_\infty=1$ in a neighborhood of $q$.  In particular, if $W$ is connected, then $h_\infty\equiv 1$.
+Let $W$ be an open subset of a reduced complex affine algebraic set. The holomorphic functions $h$ on $W$ with $|h|\le1$ form a locally equicontinuous family, so every sequence of them has a subsequence converging locally uniformly to a continuous function $h_\infty$. If $h_\infty(q)=1$ at a point $q\in W$, then $h_\infty=1$ near $q$; in particular, $h_\infty\equiv1$ if $W$ is connected.
 \end{lemma}
 
 \begin{proof}
-We give the argument at a possibly singular and nonnormal point $q$.  Work first on one irreducible algebraic component $V_0$ through $q$, of positive dimension $d$.  Noether normalization \cite[Tag~\href{https://stacks.math.columbia.edu/tag/00OY}{00OY}]{Stacks} gives a finite algebraic map $\pi:V_0\to\mathbb{C}^d$.  Translate so that $\pi(q)=0$.  By properness and finiteness, we may restrict over a sufficiently small polydisc $B$ about $0$ and retain just the part $\Omega$ near $q$, with
+Fix $q\in W$, possibly singular and nonnormal. It suffices to argue on each of the finitely many irreducible components through $q$. A zero-dimensional component is an isolated point and needs no argument, so let $V_0$ be a component through $q$ of dimension $d\ge1$. Noether normalization \cite[Tag~\href{https://stacks.math.columbia.edu/tag/00OY}{00OY}]{Stacks} gives a finite algebraic map $\pi:V_0\to\mathbb{C}^d$, and we translate so that $\pi(q)=0$. Separating the finitely many points of $\pi^{-1}(0)$ by disjoint neighborhoods and shrinking, we obtain a polydisc $B$ about $0$ and a neighborhood $\Omega\subset W$ of $q$ in $V_0$ such that
 \[
-  \pi:\Omega\longrightarrow B\quad\hbox{proper and finite},
-  \qquad \pi^{-1}(0)\cap\Omega=\{q\},\qquad \Omega\subset W.
+ \pi:\Omega\longrightarrow B\ \text{is proper},\qquad \pi^{-1}(0)\cap\Omega=\{q\}.
 \]
-To make this restriction, take disjoint neighborhoods of the finitely many points over $0$ and shrink $B$ until its entire inverse image lies in their union.  The part near $q$ is then both open and closed in that inverse image. Outside a proper algebraic hypersurface $E$ in $B$, the restricted map is a covering with a fixed number $r\geq1$ of holomorphic sheets.  This follows also directly from separability of the finite function-field extension: discard the denominators and discriminant of a primitive element.
+Outside a proper algebraic hypersurface $\Sigma\subset B$, this map is an unbranched covering with some number $r\ge1$ of sheets.
 
-For $|h|\leq1$, form the monic polynomial of its sheet values,
+For $|h|\le1$, the polynomial of sheet values
 \[
-  P_h(z,T)=\prod_{x\in\pi^{-1}(z)\cap\Omega}(T-h(x))
-           =T^r+\sum_{\nu=0}^{r-1}a_{\nu,h}(z)T^\nu,
-  \qquad z\in B\setminus E.
+ P_h(z,T)=\prod_{x\in\pi^{-1}(z)\cap\Omega}\bigl(T-h(x)\bigr),\qquad z\in B\setminus\Sigma,
 \]
-The coefficients are single-valued holomorphic functions bounded by constants depending only on $r$.  They extend holomorphically across $E$ by the removable-singularity theorem for bounded holomorphic functions. One elementary proof uses a complex line through the point that is not contained in $E$, a small circle on that line missing $E$, and the Cauchy integral on nearby parallel circles.  Properness and continuity of $h$ give
+has holomorphic coefficients bounded by $2^r$. By Riemann's extension theorem they extend holomorphically to $B$, and properness and continuity of $h$ give $P_h(0,T)=(T-h(q))^r$. Since the sheet locus is dense, $P_h(\pi(x),h(x))=0$ for all $x\in\Omega$. Cauchy estimates for the coefficients on a smaller polydisc therefore give, for $x$ near $q$,
 \[
-                         P_h(0,T)=(T-h(q))^r.
+ |h(x)-h(q)|^r=\bigl|P_h(0,h(x))-P_h(\pi(x),h(x))\bigr|\le C|\pi(x)|
 \]
-The polynomial identity $P_h(\pi(x),h(x))=0$ holds on all of $\Omega$ by continuity, since the sheet locus is dense.  Cauchy estimates for the uniformly bounded coefficients, on a smaller polydisc, therefore yield
-\[
-  |h(x)-h(q)|^r
-   =|P_h(0,h(x))-P_h(\pi(x),h(x))|
-   \leq C\|\pi(x)\|.
-\]
-Here $C$ is independent of $h$.  This proves equicontinuity at $q$ on $V_0$. There are only finitely many components through $q$; applying the argument to each proves the assertion on their union.  A zero-dimensional component requires no argument.  Local compactness, a countable compact exhaustion, and the Arzel\`a--Ascoli theorem now give compact convergence of a subsequence.
+with $C$ independent of $h$. This proves equicontinuity at $q$, and the Arzel\`a--Ascoli theorem, applied on a compact exhaustion of $W$, gives the convergent subsequence.
 
-For the maximum assertion, use the same chart and consider the sheet average
+Now let $h_j\to h_\infty$ locally uniformly with $h_\infty(q)=1$. The sheet averages
 \[
-  b_h(z)=\frac1r\sum_{x\in\pi^{-1}(z)\cap\Omega}h(x).
+ b_j(z)=\frac1r\sum_{x\in\pi^{-1}(z)\cap\Omega}h_j(x),\qquad z\in B\setminus\Sigma,
 \]
-It extends holomorphically to $B$, satisfies $|b_h|\leq1$, and has $b_h(0)=h(q)$.  If $h_j\to h_\infty$ locally uniformly and $h_\infty(q)=1$, ordinary normal-family compactness on $B$ gives, after another extraction, a holomorphic limit of the sheet averages with value $1$ at $0$.  The usual maximum principle makes that limit identically $1$.  On every regular fiber, an average of numbers in the closed unit disc can equal $1$ only if every number equals $1$.  Thus $h_\infty=1$ on the sheet locus near $q$, hence everywhere near $q$ by continuity.  Apply this on every component through $q$.  Finally, $\{h_\infty=1\}$ is both closed and open in $W$, which proves the connected case.  No identification of weakly holomorphic functions with holomorphic functions on a nonnormal space was used.
+extend holomorphically to $B$, with $|b_j|\le1$ and $b_j(0)=h_j(q)\to1$. By Montel's theorem on $B$, a subsequence converges to a holomorphic function $b$ with $|b|\le1$ and $b(0)=1$, so $b\equiv1$ by the maximum principle. For $z\in B\setminus\Sigma$, $b(z)$ is the average of the $r$ values of $h_\infty$ on $\pi^{-1}(z)\cap\Omega$, all of which lie in the closed unit disc; hence all of them equal $1$. Thus $h_\infty=1$ on a dense subset of $\Omega$, hence on $\Omega$. Doing this on every component through $q$ gives $h_\infty=1$ near $q$. Consequently $\{h_\infty=1\}$ is open, and it is closed.
+\end{proof}
+
+The next lemma constructs the peak functions used throughout the paper.
+
+\begin{lemma}\label{lem:peak}
+Let $P$ be a polynomial that does not vanish identically on $U$, let $a\in\mathbb{C}^N$, and put
+\[
+ \Phi_a(q)=\log|P(q)|+|q|^2+\Reop(a\cdot q),
+\]
+with $\Phi_a=-\infty$ where $P=0$. Then $\Phi_a$ attains its maximum on $\overline U$. Every maximum point $p$ satisfies $P(p)\ne0$ and does not lie in the smooth locus of $U$, and the entire function
+\[
+ h_a(q)=\frac{P(q)}{P(p)}\exp\bigl((2\overline p+a)\cdot(q-p)\bigr)
+\]
+satisfies
+\begin{equation}\label{eq:peak-identity}
+ \log|h_a(q)|=\Phi_a(q)-\Phi_a(p)-|q-p|^2 .
+\end{equation}
+In particular, $h_a(p)=1$, $|h_a(q)|\le\exp(-|q-p|^2)$ for $q\in\overline U$, and the differentials of $\log|h_a|$ and $\Phi_a$ agree at $p$.
+\end{lemma}
+
+\begin{proof}
+The function $\Phi_a$ is upper semicontinuous on the compact set $\overline U$ and not identically $-\infty$, so it attains a finite maximum, necessarily at a point where $P\ne0$. Identity \eqref{eq:peak-identity} follows from $|q-p|^2=|q|^2-2\Reop(\overline p\cdot q)+|p|^2$. If $p$ were in the smooth locus of $U$, then $\Phi_a$ would be strictly plurisubharmonic on a neighborhood of $p$ in $U$, since $\log|P|$ and $\Reop(a\cdot q)$ are pluriharmonic there; it could not have a local maximum at $p$. The remaining assertions follow from \eqref{eq:peak-identity}, because $\Phi_a\le\Phi_a(p)$ on $\overline U$ and $|q-p|^2$ has vanishing differential at $p$.
 \end{proof}
 
 \begin{proposition}\label{prop:smoothness}
-If $U$ is not a point, then it is a complex manifold of positive dimension and lies in the smooth locus of a single irreducible component $V$ of the ambient variety.
+If $U$ is not a point, then $U$ lies in the smooth locus of a single irreducible component $V$ of $X$. In particular, $U$ is a connected complex manifold of positive dimension.
 \end{proposition}
 
 \begin{proof}
-Choose a positive-dimensional irreducible component $V_0$ whose smooth points not shared with another component meet $U$.  Such a component exists: these points are dense in each positive-dimensional component, whereas a zero-dimensional irreducible component is isolated and cannot meet the connected nonsingleton $U$.  There is a polynomial $P$ vanishing on the other components and on the singular locus of $V_0$, but not identically on $V_0$.  In particular, $P$ is nonzero somewhere in $U$.
+An isolated point of $X$ is open in $X$, so the connected set $U$, which is not a point, contains none. Since the smooth locus of $X$ is dense, $U$ contains a smooth point of $X$; it lies on exactly one irreducible component $V_0$, which has positive dimension. Choose a polynomial $P$ vanishing on the other components and on the singular locus of $V_0$, but not identically on $V_0$. It does not vanish identically on $U$, which contains a nonempty open subset of $V_0$. Let $p\in\overline U$ be a maximum point of $\Phi_0$ and let $h=h_0$ be the peak function of \cref{lem:peak}. Since $P(p)\ne0$, the set $X$ is smooth near $p$.
 
-Maximize $\log|P(q)|+\|q\|^2$ on $\overline U$, with value $-\infty$ at zeros of $P$.  A maximizer $p$ has $P(p)\ne0$, so it is a smooth, unshared point of $V_0$.  It belongs to $\partial U$: near such a point the function is strictly plurisubharmonic, and hence cannot have an interior maximum. The entire function
+Choose $q_j\in U$ converging to $p$, and write $q_j=\gamma_jx_j$ with $\gamma_j\in\Gamma$ and $x_j\in K$. After passing to a subsequence, $x_j\to x_*\in K$, and $h\circ\gamma_j\to h_\infty$ locally uniformly on $U$ by \cref{lem:singular-montel}. Equicontinuity at $x_*$ gives $h_\infty(x_*)=\lim_j h(q_j)=1$, so $h_\infty\equiv1$, and the peak inequality gives
 \[
-  h(q)=\frac{P(q)}{P(p)}
-          \exp\bigl(2\overline p\cdot(q-p)\bigr)
+ |\gamma_j(q)-p|^2\le-\log|h(\gamma_j(q))|\longrightarrow0
 \]
-satisfies
-\begin{equation}\label{eq:initial-peak}
-  |h(q)|\leq \exp\bigl(-\|q-p\|^2\bigr)
-  \quad(q\in\overline U),\qquad h(p)=1.
-\end{equation}
-Indeed, the logarithm of the left-hand side is at most $\|p\|^2-\|q\|^2+2\operatorname{Re}(\overline p\cdot(q-p))$.
-
-Choose $q_j\in U$ tending to $p$, and write $q_j=\gamma_j k_j$ with $k_j\in K$.  After extraction, $k_j\to k\in K$, and \cref{lem:singular-montel} gives locally uniform convergence of $h\circ\gamma_j$.  Equicontinuity at the moving points $k_j$ shows that the limit has value $1$ at $k$.  It is therefore identically $1$ on $U$. Equation~\eqref{eq:initial-peak} implies that $\gamma_j$ converges to $p$ uniformly on every compact subset of $U$.
-
-For each $q\in U$, the point $\gamma_j(q)$ eventually lies in a smooth ambient neighborhood of $p$.  Since a biholomorphism preserves smoothness of the complex space, $q$ is smooth.  A smooth point belongs to exactly one irreducible component of the ambient variety; the component is locally constant on $U$, and hence constant by connectedness.  This gives $V$.
+uniformly on compact subsets of $U$. Hence each $q\in U$ is mapped by $\gamma_j$, for large $j$, into a neighborhood of $p$ in which $X$ is smooth. As $\gamma_j$ is a biholomorphism of the open subset $U$ of $X$, the point $q$ is smooth. A smooth point lies on exactly one irreducible component, which is therefore locally constant on $U$, and constant because $U$ is connected. This is $V$.
 \end{proof}
 
-The singleton is the zero-dimensional bounded symmetric domain, so henceforth we work on this irreducible $V$ and put $n=\dim_\mathbb{C}U\geq1$.
+A point is a zero-dimensional bounded symmetric domain. From now on we assume that $U$ is not a point, let $V$ be the component of \cref{prop:smoothness}, and put $n=\dim_{\mathbb{C}}U\ge1$.
 
-We use Kobayashi's intrinsic distance, defined through holomorphic disc chains~\cite[Section~2]{Kobayashi1967}. Its contraction property is built into this definition; properness here will follow from cocompactness. Let $\rho$ denote the Poincar\'e distance on the unit disc $\mathbb{D}$.  For $x,y\in U$, define $d_U(x,y)$ as the infimum of
+\paragraph{The Kobayashi distance.}
+Let $\rho(\alpha,\beta)=\operatorname{artanh}\bigl|(\alpha-\beta)/(1-\overline\alpha\beta)\bigr|$ be the Poincar\'e distance on the unit disc $\mathbb{D}$. For a connected complex manifold $G$ and $x,y\in G$, the Kobayashi distance $d_G(x,y)$ is the infimum of
 \[
-                    \sum_{j=1}^s\rho(\alpha_j,\beta_j)
+ \sum_{j=1}^s\rho(\alpha_j,\beta_j)
 \]
-over finite chains of holomorphic maps $a_j:\mathbb{D}\to U$ with $a_1(\alpha_1)=x$, $a_s(\beta_s)=y$, and $a_j(\beta_j)=a_{j+1}(\alpha_{j+1})$.  By its definition, holomorphic maps decrease this chain-of-discs distance, and biholomorphisms preserve it.
+over all finite chains of holomorphic maps $a_j:\mathbb{D}\to G$ with $a_1(\alpha_1)=x$, $a_j(\beta_j)=a_{j+1}(\alpha_{j+1})$ and $a_s(\beta_s)=y$ \cite[Section~2]{Kobayashi1967}. It is a finite and continuous pseudodistance: two nearby points of a coordinate ball lie on one affine disc in that ball, with parameters at Poincar\'e distance tending to zero with their separation, and $G$ is connected. By construction, holomorphic maps do not increase Kobayashi distances, and biholomorphisms preserve them. By the Schwarz--Pick lemma and the triangle inequality, $\rho(h(x),h(y))\le d_G(x,y)$ for every holomorphic $h:G\to\mathbb{D}$.
 
 \begin{proposition}\label{prop:proper-distance}
-The function $d_U$ is a finite distance inducing the usual topology of $U$. Every closed $d_U$-ball is compact.
+The Kobayashi distance $d_U$ is a distance inducing the topology of $U$, and every closed $d_U$-ball is compact.
 \end{proposition}
 
 \begin{proof}
-Coordinate balls give finite disc chains locally, hence globally by connectedness.  Bounded ambient coordinate functions and the Schwarz lemma give a constant $c>0$ such that
+Each coordinate function of $\mathbb{C}^N$, divided by a bound for it on $U$, maps $U$ holomorphically into $\mathbb{D}$. Since $\rho(\alpha,\beta)\ge|\alpha-\beta|/2$ on $\mathbb{D}$, there is a constant $c>0$ with
 \begin{equation}\label{eq:distance-lower-bound}
-                         d_U(x,y)\geq c\|x-y\|.
+ d_U(x,y)\ge c|x-y|\qquad(x,y\in U).
 \end{equation}
-For example, send each bounded coordinate to $\mathbb{D}$; the Poincar\'e distance there dominates a constant times Euclidean distance, and sum along a chain. Conversely, small affine complex discs in a manifold chart give a local upper bound tending to zero with the coordinate separation.  Thus $d_U$ is a distance and induces the original topology.
+Together with the continuity of $d_U$, this shows that $d_U$ is a distance inducing the topology of $U$.
 
-Choose a relatively compact neighborhood of $K$ in $U$. Equation~\eqref{eq:distance-lower-bound} and compactness of $K$ give an $r>0$ for which every closed $r$-ball centered in $K$ lies in that neighborhood's compact closure.  Such a ball is closed in the original topology, hence compact.  Translating by $\Gamma$ shows that every closed $r$-ball in $U$ is compact, with the same $r$.
+Choose an open set $W\supset K$ with compact closure in $U$. The Euclidean distance from $K$ to $U\setminus W$ is positive, so \eqref{eq:distance-lower-bound} gives $r>0$ such that every closed $d_U$-ball of radius $r$ centered in $K$ lies in $\overline W$. Such a ball is closed in $U$, hence compact. Since $\Gamma$ acts by isometries and $\Gamma K=U$, every closed ball of radius $r$ is compact.
 
-It remains to pass from radius $r$ to arbitrary radii. If $\overline B_{d_U}(x,R)$ is compact, cover it by finitely many $r/3$-balls. For $y$ with $d_U(x,y)\le R+r/3$, join $x$ to $y$ by a disc chain of length less than $R+2r/3$, following Poincar\'e geodesics in the discs. The point at accumulated chain length $R$, or $y$ if the chain is shorter, lies in $\overline B_{d_U}(x,R)$. The chain from that point to $y$ has length less than $2r/3$. Thus $y$ belongs to the closed $r$-ball about one of the finitely many covering centers. The ball of radius $R+r/3$ is closed in this compact finite union. Induction from $R=r$ proves properness.
+It remains to pass from radius $r$ to arbitrary radii. Suppose that $\overline B_{d_U}(x,R)$ is compact, and cover it by finitely many balls of radius $r/3$. If $d_U(x,y)\le R+r/3$, join $x$ to $y$ by a disc chain of length less than $R+2r/3$, following Poincar\'e geodesics in the discs. The point at accumulated length $R$ along the chain, or $y$ if the chain is shorter, lies in $\overline B_{d_U}(x,R)$, and the rest of the chain has length less than $2r/3$. Hence $y$ lies in the closed $r$-ball about one of the finitely many covering centers. Thus $\overline B_{d_U}(x,R+r/3)$ is a closed subset of a finite union of compact sets, and induction on $R$ completes the proof.
 \end{proof}
 
-\begin{lemma}\label{lem:continuity}
-Let $\Omega$ be a smooth ambient coordinate neighborhood, and let $A:[0,1]\times\overline{\mathbb{D}}\to\Omega$ be continuous, with each $A_t=A(t,\cdot)$ holomorphic on $\mathbb{D}$.  Suppose
+\begin{lemma}[Continuity principle]\label{lem:continuity}
+Let $A:[0,1]\times\overline{\mathbb{D}}\to V_{\mathrm{reg}}$ be continuous, with each $A_\tau=A(\tau,\cdot)$ holomorphic on $\mathbb{D}$. If
 \[
-  A_t(\partial\mathbb{D})\subset U\quad(0\leq t\leq1),
-  \qquad A_0(\overline{\mathbb{D}})\subset U.
+ A_\tau(\partial\mathbb{D})\subset U\quad(0\le\tau\le1)\qquad\text{and}\qquad A_0(\overline{\mathbb{D}})\subset U,
 \]
-Then $A_t(\overline{\mathbb{D}})\subset U$ for every $t$.  In particular, this applies to continuous deformations of closed $C^1$ analytic discs; holomorphic extension through the boundary circle is not required.
+then $A_\tau(\overline{\mathbb{D}})\subset U$ for every $\tau$.
 \end{lemma}
 
+No holomorphy of $A_\tau$ across $\partial\mathbb{D}$ is required.
+
 \begin{proof}
-The set $T=\{t:A_t(\overline{\mathbb{D}})\subset U\}$ is relatively open in $[0,1]$ by compactness of the closed disc.  To see that it is closed, let $t_j\in T$ tend to $t_*$.  The boundary condition and continuity give a fixed collar $1-\varepsilon\leq|\zeta|\leq1$ whose images, for $t$ near $t_*$, lie in a compact set $L\subset U$.  Fix $\zeta_0$ in the interior of this collar and $x_0\in U$.  By \cref{prop:proper-distance}, $M=\max_{x\in L}d_U(x_0,x)$ is finite.  For each fixed $\zeta\in\mathbb{D}$, the earlier discs take values in $U$, so Schwarz contraction gives
+The set $T$ of $\tau$ with $A_\tau(\overline{\mathbb{D}})\subset U$ contains $0$, and it is open in $[0,1]$ because $\overline{\mathbb{D}}$ is compact. To see that $T$ is closed, let $\tau_j\in T$ converge to $\tau_*$. Since $A$ maps the compact set $[0,1]\times\partial\mathbb{D}$ into the open set $U$, there is a collar $1-\varepsilon\le|\zeta|\le1$ whose image $L=A([0,1]\times\{1-\varepsilon\le|\zeta|\le1\})$ is a compact subset of $U$. Fix $\zeta_0$ with $|\zeta_0|=1-\varepsilon/2$ and $x_0\in U$, and let $M=\max_{x\in L}d_U(x_0,x)$. For $\zeta\in\mathbb{D}$, the holomorphic disc $A_{\tau_j}:\mathbb{D}\to U$ gives
 \[
-  d_U(x_0,A_{t_j}(\zeta))
-            \leq M+\rho(\zeta_0,\zeta).
+ d_U\bigl(x_0,A_{\tau_j}(\zeta)\bigr)\le M+\rho(\zeta_0,\zeta).
 \]
-Properness places these values in a fixed compact subset of $U$. Their ambient limit $A_{t_*}(\zeta)$ therefore belongs to $U$. The boundary already lies in $U$, so $t_*\in T$.  Since $T$ is nonempty, open, and closed in $[0,1]$, it is all of $[0,1]$.
+By \cref{prop:proper-distance} these points lie in a fixed compact subset of $U$, so their limit $A_{\tau_*}(\zeta)$ lies in $U$. Together with $A_{\tau_*}(\partial\mathbb{D})\subset U$, this shows $\tau_*\in T$. Hence $T=[0,1]$.
 \end{proof}

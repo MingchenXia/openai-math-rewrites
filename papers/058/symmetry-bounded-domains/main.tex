@@ -40,24 +40,38 @@ We prove that a connected bounded semialgebraic open subset of a complex affine 
 
 \section{Introduction}\label{sec:introduction}
 
-Fix a closed affine embedding of a reduced complex algebraic set. Semialgebraicity and boundedness refer to this embedding, and openness refers to the complex topology. A bounded symmetric domain is a bounded connected open set in a complex vector space with a holomorphic involution at each point that fixes it in isolation.
+A \emph{bounded symmetric domain} is a bounded connected open subset of a complex vector space that admits, at each of its points, a holomorphic involution having that point as an isolated fixed point. A complex affine variety is a reduced complex algebraic set with a fixed closed embedding in some $\mathbb{C}^N$; semialgebraicity and boundedness of its subsets refer to this embedding, and openness refers to the Euclidean topology.
 
 \begin{maintheorem}\label{thm:main}
 Let $U$ be a nonempty connected semialgebraic bounded open subset of a complex affine variety. Suppose that a group $\Gamma$ of biholomorphisms acts properly discontinuously on $U$ and that $U/\Gamma$ is compact. Then $U$ is smooth and is biholomorphic to a bounded symmetric domain.
 \end{maintheorem}
 
-We regard $\Gamma$ as discrete in the properness condition. In particular, stabilizers can be finite, and a point is allowed as a zero-dimensional domain. The theorem answers Question~25 of Koll\'ar and Pardon \cite[arXiv version~2, Question~25]{KP2012}. This exposition follows \cite{OpenAIMathSource}.
+In the properness condition $\Gamma$ carries the discrete topology. The action need not be free, so stabilizers may be nontrivial finite groups, and a point counts as a zero-dimensional bounded symmetric domain. \Cref{thm:main} answers Question~25 of Koll\'ar and Pardon \cite[arXiv version~2, Question~25]{KP2012}.
 
-Wong and Rosay identify the ball from an orbit accumulating at a strongly pseudoconvex boundary point \cite{Wong1977,Rosay1979}. Vey's theorem instead identifies the bounded symmetric domains among divisible generalized Siegel domains \cite[Theorem~1 and the following paragraph]{Vey1970}. Our proof reaches such a domain from semialgebraic boundary data.
+Wong and Rosay identify the ball from an automorphism orbit accumulating at a strongly pseudoconvex boundary point \cite{Wong1977,Rosay1979}. Vey's theorem identifies the bounded symmetric domains among divisible generalized Siegel domains \cite[Theorem~1 and the following paragraph]{Vey1970}. In \cref{thm:main} nothing is assumed about the regularity of $\partial U$. Semialgebraicity takes its place, and most of the work consists in producing, from semialgebraic boundary data, a Siegel domain to which Vey's theorem applies.
 
-First, a polynomial-weighted maximum localizes automorphism orbits near a smooth point of the ambient affine variety. Cocompactness then gives smoothness of $U$ and properness of the chain-of-discs distance (\cref{sec:geometry}). In positive dimension, a semialgebraic boundary stratum supplies jointly controlled limits of normal offsets. Independent holomorphic supports bound all complex-normal directions, while attached analytic discs give interior balls of controlled radius at the rescaled scale (\cref{sec:preparation,sec:noncollapse}).
+\subsection*{Strategy of the proof}
+Assume that $U$ is not a point, and let $|\cdot|$ denote Euclidean norms.
 
-Rescaling by $t^{-1/2}$ tangentially and $t^{-1}$ normally gives a model
+\emph{Peak functions and smoothness} (\cref{sec:geometry}). If $p$ maximizes $\log|P(q)|+|q|^2$ on $\overline U$, where $P$ is a polynomial vanishing on the singular locus of the ambient variety but not on $U$, then the entire function $h(q)=P(q)P(p)^{-1}\exp\bigl(2\overline p\cdot(q-p)\bigr)$ peaks at $p$: $h(p)=1$ and $|h(q)|\le\exp(-|q-p|^2)$ on $\overline U$. Let $\gamma_j\in\Gamma$ carry points of a compact set $K$ with $\Gamma K=U$ to points converging to $p$. A Montel argument that is valid on singular spaces shows that $h\circ\gamma_j\to1$, so that $\gamma_j$ converges locally uniformly to the constant $p$. Every point of $U$ is thus carried into the smooth locus, and $U$ is a manifold. Cocompactness also makes the Kobayashi distance of $U$ proper, which yields a continuity principle for analytic discs whose boundaries stay in $U$.
+
+\emph{A well-chosen boundary point} (\cref{sec:preparation}). Decompose $\partial U$ into semialgebraic cells and take a cell $S$, of real codimension $k$, whose tangent spaces span the ambient tangent spaces over $\mathbb{C}$. Near $S$, describe points by a tangential parameter $s$ and a normal offset $v\in\mathbb{R}^k$, and let $A_s\subset\mathbb{R}^k$ be the set of offsets of points of $U$. A Puiseux theorem with parameters shows that, at almost every point of $S$, the dilated sets $t^{-1}A_s$ converge as $(s,t)\to(s_*,0)$, jointly in $s$ and $t$, to the complement of a closed cone $F$, and that $A_s$ contains analytic arcs ending at $0$. Varying the linear term of the weighted maximum above, a measure-theoretic argument finds such a point $p$ at which $k$ peak functions have independent conormal logarithmic differentials.
+
+\emph{Noncollapse} (\cref{sec:noncollapse}). Analytic discs attached, in Bishop's manner, to the interior arcs in a complex normal slice give balls in $U$ whose radii are comparable to their distance from $p$. Hence $F\ne\mathbb{R}^k$.
+
+\emph{Rescaling} (\cref{sec:scaling}). In holomorphic coordinates $(z,w)\in\mathbb{C}^m\times\mathbb{C}^k$ centered at $p$, where $m+k=\dim U$ and $T_pS=\{\Imop w=0\}$, the dilates of $U$ under $(z,w)\mapsto(t^{-1/2}z,t^{-1}w)$ converge, both from inside and from outside, to an open set one of whose connected components is
 \[
- \{(z,w)\in\mathbb{C}^m\times\mathbb{C}^k:
-   \operatorname{Im} w-H(z,z)\in C\},
+ D_0=\{(Z,W):\Imop W-P_2(Z)\in C\};
 \]
-where $m+k=\dim U$, $k\geq1$, $C\subset\mathbb{R}^k$ is a connected open cone, and $H$ is a vector of Hermitian forms. Both interior and excluded-point estimates are needed to take limits of the normalized maps and their inverses. They give a biholomorphism with the entire model (\cref{sec:scaling}). The support inequalities give a bounded realization, and the transferred compact quotient allows Vey's theorem to be applied (\cref{sec:symmetry}).
+here $P_2$ is a vector of real quadratic forms and $C$ is a connected component of the complement of a linear image of $F$. For $\gamma_j\in\Gamma$ carrying points of $K$ to points approaching $p$ at the rate $t_j$, the $k$ peak functions confine the images under $\gamma_j$ of compact sets to the parabolic region $|z|\lesssim t_j^{1/2}$, $|w|\lesssim t_j$, so the rescaled maps form a normal family. The properness of the Kobayashi distance controls their inverses, and the convergence from outside shows that the limit is a biholomorphism of $U$ onto $D_0$. A triangular change of coordinates removes the pluriharmonic part of $P_2$ and gives the model
+\[
+ D=\{(z,w)\in\mathbb{C}^m\times\mathbb{C}^k:\Imop w-H(z,z)\in C\},
+\]
+where $H$ is a vector of Hermitian forms. If $w$ is normalized so that $\rd\log h_\mu(p)=\ii\,\rd w_\mu$ for the $k$ peak functions $h_\mu$, the peak inequalities pass to the limit as $\Imop w_\mu\ge c|z|^2$.
+
+\emph{Symmetry} (\cref{sec:symmetry}). These inequalities give a bounded realization of $D$ by Cayley transforms. The model is invariant under real translations of $w$, rotations $z\mapsto \ee^{\ii\theta}z$ and dilations $(z,w)\mapsto(r^{1/2}z,rw)$, and it is divisible because $\Gamma$ acts on it. Vey's theorem then shows that it is symmetric.
+
+This exposition follows \cite{OpenAIMathSource}.
 
 \input{01_geometry}
 \input{02_preparation}
