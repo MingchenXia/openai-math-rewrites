@@ -1,16 +1,16 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
 \section{Introduction}\label{sec:introduction}
 
-Let $k$ be an algebraically closed field of characteristic $p>0$, let $X/k$ be a smooth integral projective variety of dimension $n$, and let $L$ be an ample line bundle. For $r\ge1$, write
+Let $k$ be an algebraically closed field of characteristic $p>0$, let $X/k$ be a smooth integral projective variety of dimension $n$, and let $L$ be an ample line bundle on $X$. For $r\ge1$, let
 \[
  U_r=\{(x_1,\ldots,x_r)\in X^r:x_i\ne x_j\text{ for }i\ne j\}
 \]
-for the open configuration space of ordered distinct points. Put $K_r=\overline{k(U_r)}$, and let $p_1,\ldots,p_r\in X(K_r)$ be the points specified by its geometric generic point. Define
+be the configuration space of ordered distinct points. Put $K_r=\overline{k(U_r)}$, and let $p_1,\ldots,p_r\in X(K_r)$ be the points given by the geometric generic point of $U_r$. Define
 \begin{equation}\label{eq:generic-seshadri}
  \varepsilon_r(X,L)=\inf_C
  \frac{L_{K_r}\cdot C}{\sum_{i=1}^r\mult_{p_i}C},
 \end{equation}
-where $C$ ranges over integral curves in $X_{K_r}$ meeting at least one $p_i$. Multiplicity at a point outside $C$ is zero. Throughout, we use this ordinary, curve-defined Seshadri constant.
+where $C$ ranges over the integral curves in $X_{K_r}$ through at least one $p_i$, and $\mult_{p_i}C$ is the Hilbert--Samuel multiplicity of $\mathcal{O}_{C,p_i}$, or zero if $p_i\notin C$. This is the ordinary, curve-theoretic Seshadri constant of $L$ at the geometric generic $r$-tuple. Working at the geometric generic tuple rather than at very general points keeps the definition meaningful when $k$ is countable.
 
 \begin{maintheorem}\label{thm:main}
 Let $X/k$ be a smooth integral projective variety over an algebraically closed field of characteristic $p>0$, with $\dim X=n\ge2$, and let $L$ be ample. There is an integer $r_0=r_0(X,L)$ such that
@@ -20,15 +20,15 @@ Let $X/k$ be a smooth integral projective variety over an algebraically closed f
 \]
 \end{maintheorem}
 
-This exposition follows the proof in \cite{OpenAIMathSource}.
+The inequality $\le$ holds at any $r$ distinct points and comes from the volume of $L$ (\cref{lem:volume-bound}); the content of the theorem is the lower bound. In terms of the blow-up $\pi$ of $X_{K_r}$ at $p_1,\ldots,p_r$, with exceptional divisors $E_i$, the theorem says that the class $\pi^*L_{K_r}-(L^n/r)^{1/n}\sum_iE_i$ is nef for $r\ge r_0$; its top self-intersection is zero.
 
+\subsection*{Strategy}
+We follow the support method used over $\mathbb{C}$ in \cite{OpenAI2026Higher}. Fix $r$ and put $w=(L^n/r)^{1/n}$. Formal coordinates at a point of $X$ and a monomial order assign to each nonzero section of $NL$ its least exponent; these form finite sets $S_N\subset\mathbb{Z}^n$ with $\#S_N=h^0(X,NL)$ and $S_N+S_{N'}\subset S_{N+N'}$.
 
-The geometric generic formulation works over countable algebraically closed fields. On the blowup of the geometric generic tuple, the theorem gives the nef class
-\[
- \pi^*L_{K_r}-(L^n/r)^{1/n}\sum_{i=1}^r E_i
-\]
-of top self-intersection zero, where the $E_i$ are the exceptional divisors.
+\emph{Reshaping} (\cref{sec:flag,sec:reshape}). In coordinates adapted to a complete-intersection flag, $S_N$ lies in $N$ times a simplex whose intercepts have product $L^n$. For large $r$, a pair of intercepts can be replaced by $w$ and their product divided by $w$. In the branch coordinates of a node, a degree bound on the normalization confines the least exponents to a quadrilateral, which lattice changes and compressions of rows turn into a right triangle. After $n-1$ such steps we obtain exponent sets of the same sizes inside $NP_*$, where $P_*$ is the simplex with intercepts $w,\ldots,w,rw$, of volume $L^n/n!$.
 
-The proof adapts the complete-intersection flag and simplex reshaping of the complex case \cite[Sections~2--6]{OpenAI2026Higher}. In positive characteristic, formal substitution and reduction of jet matrices over $k[[s]]$ replace analytic rescaling. The equation $y^2+xy-x^3=0$ has two distinct tangent lines at the node, including in characteristic two. The branch estimate provides the two-coordinate reshaping, with jet orders expressed through powers of maximal ideals (\cref{sec:transfer,sec:flag,sec:reshape}).
+\emph{Interpolation} (\cref{sec:interpolation}). Full count and additivity force these sets to contain all lattice points of $N$ times a fixed compact subset of the interior of $P_*$, including a translate of the support of a Chinese-remainder interpolation along the last coordinate. Its monomials separate jets through order $\lfloor N\theta\rfloor$ at $r$ torus points, for fixed $\theta<w$ and large $N$.
 
-For fixed sufficiently large $r$, put $w=(L^n/r)^{1/n}$. The reshaped monomial spaces have supports in dilates of a simplex with intercepts $w,\ldots,w,rw$. Their graded addition law fills compact interior regions in large degree. The Chinese remainder theorem along the last coordinate gives jet separation up to order $\lfloor N\theta\rfloor$ for every fixed $0<\theta<w$ in large degree $N$ (\cref{sec:interpolation}). For each degree, the transferred rank condition holds at the geometric generic tuple because it holds on a nonempty open subset. \Cref{sec:positivity} turns these jet orders into intersection bounds and lets $\theta$ increase to $w$.
+\emph{Transfer and conclusion} (\cref{sec:transfer,sec:positivity}). Each operation on exponent sets transfers jet separation from the new monomials back to the old functions. Hence $H^0(X,NL)$ separates these jets at $r$ points of $X$, and so at the geometric generic tuple, because jet separation is an open condition. This gives $\varepsilon_r(X,L)\ge\lfloor N\theta\rfloor/N$; we let $N\to\infty$ and $\theta\to w$.
+
+Three points need care in positive characteristic. The analytic weighted degeneration used over $\mathbb{C}$ \cite[Proposition~5.7]{Ito2013} is replaced by the substitution $z_a\mapsto s^{\lambda_a}(Q_a+\delta_a)$ into truncated polynomial rings over $k[[s]]$. After normalization by powers of $s$, the jet matrix of the sections reduces modulo $s$ to that of their leading monomials, so full rank lifts (\cref{lem:formal-transfer}); jets are truncated Taylor expansions (Hasse derivatives), and no factorials occur. The usual node $y^2=x^2(x+1)$ has a single tangent line in characteristic two; we use $y^2+xy=x^3$, whose tangent lines $y=0$ and $x+y=0$ are distinct in every characteristic (\cref{lem:nodal-bound}). Finally, rows compressed by orders of vanishing need not consist of consecutive integers; only their length is used (\cref{lem:compression}). This exposition follows the proof in \cite{OpenAIMathSource}.

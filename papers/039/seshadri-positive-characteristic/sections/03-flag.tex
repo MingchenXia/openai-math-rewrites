@@ -1,18 +1,18 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
 \section{An initial simplex from a flag}\label{sec:flag}
 
-We now apply the leading-term construction to the section ring of $L$. A complete-intersection flag gives a particularly simple bound on the exponents: a simplex whose volume equals the leading coefficient of the Hilbert polynomial.  We give the complete argument for the flag construction of \cite[Section~3]{OpenAI2026Higher}.
+We now apply the least-exponent construction to the section ring of $L$. In coordinates adapted to a complete-intersection flag, the exponents lie in a simplex whose volume is the leading coefficient of the Hilbert polynomial. This is the flag construction of \cite[Section~3]{OpenAI2026Higher}; we give the complete argument.
 
-For positive real numbers $a_1,\ldots,a_d$, write
+For positive real numbers $a_1,\ldots,a_n$, write
 \[
- \Delta(a_1,\ldots,a_d)
- =\left\{x\in\mathbb{R}_{\geq0}^d:
-       \sum_{i=1}^d\frac{x_i}{a_i}\leq1\right\}.
+ \Delta(a_1,\ldots,a_n)
+ =\left\{x\in\mathbb{R}_{\geq0}^n:
+       \sum_{i=1}^n\frac{x_i}{a_i}\leq1\right\}
 \]
-Its volume is $\prod_i a_i/d!$.  We use additive notation $NL$ for $L^{\otimes N}$.
+for the simplex with intercepts $a_1,\ldots,a_n$. Its volume is $\prod_i a_i/n!$. We use the same notation in any number of variables, as in $\Delta(A,B)\subset\mathbb{R}^2$, and additive notation $NL$ for $L^{\otimes N}$.
 
 \begin{proposition}\label{prop:initial-simplex}
-Let $X$ be a smooth integral projective $n$-dimensional variety over an algebraically closed field, with $n\geq2$, and let $L$ be ample.  Put $V=L^n$, and choose an integer $D\geq1$ such that $DL$ is very ample. There is a graded family of finite sets $S_N\subset\mathbb{Z}_{\geq0}^n$ such that
+Let $X$ be a smooth integral projective $n$-dimensional variety over an algebraically closed field, with $n\geq2$, and let $L$ be ample. Put $V=L^n$, and choose an integer $D\geq1$ such that $DL$ is very ample. There is a graded family of finite sets $S_N\subset\mathbb{Z}_{\geq0}^n$ such that
 \begin{align}
  S_N&\subset NP_0,
  &P_0&=\Delta(1/D,\ldots,1/D,D^{n-1}V),
@@ -25,28 +25,22 @@ For every $N,r\geq1$ and $m\geq0$, if $M(S_N)$ separates jets through order $m$ 
 \end{proposition}
 
 \begin{proof}
-Bertini's theorem for hyperplane sections, valid in every characteristic for a projective embedding over an algebraically closed field, gives sections $\sigma_1,\ldots,\sigma_{n-1}\in H^0(X,DL)$ whose successive zero loci form a smooth integral flag
+Bertini's theorem for hyperplane sections, valid in every characteristic for a projective embedding over an algebraically closed field, gives sections $\sigma_1,\ldots,\sigma_{n-1}\in H^0(X,DL)$ whose successive zero loci form a flag
 \[
- X=X_0\supset X_1\supset\cdots\supset X_{n-1}=C_0.
+ X=X_0\supset X_1\supset\cdots\supset X_{n-1}=C_0
 \]
-See \cite[Tags~\href{https://stacks.math.columbia.edu/tag/0FD6}{0FD6} and~\href{https://stacks.math.columbia.edu/tag/0G4G}{0G4G}]{Stacks} for the smoothness and integrality assertions. At each step the variety being cut has dimension at least two.  Choose $x\in C_0(k)$ and a local frame $e$ of $L$ near $x$.  The functions $z_i=\sigma_i/e^D$, $i<n$, form part of a regular system of parameters at $x$; complete them by $z_n$.  These parameters identify $\widehat{\mathcal{O}}_{X,x}$ with $k[[z_1,\ldots,z_n]]$.
+of smooth integral subvarieties, $\dim X_i=n-i$; see \cite[Tags~\href{https://stacks.math.columbia.edu/tag/0FD6}{0FD6} and~\href{https://stacks.math.columbia.edu/tag/0G4G}{0G4G}]{Stacks}. Integrality uses that each variety being cut has dimension at least two. Choose $x\in C_0(k)$ and a local frame $e$ of $L$ near $x$. The functions $z_i=\sigma_i/e^D$, $i<n$, cut out the smooth flag near $x$, so they form part of a regular system of parameters at $x$; complete them by $z_n$. These parameters identify $\widehat{\mathcal{O}}_{X,x}$ with $k[[z_1,\ldots,z_n]]$ and $\widehat{\mathcal{O}}_{X_i,x}$ with $k[[z_{i+1},\ldots,z_n]]$.
 
-Expand every section of $NL$ using the frame $e^N$, and let $S_N$ be the set of lexicographically least exponents of the nonzero expansions. The expansion map is injective: a section with zero germ is zero by integrality, and the local ring injects into its completion. \Cref{lem:least-terms} therefore gives $\#S_N=h^0(X,NL)$ and the graded property.  The Hilbert polynomial of the ample line bundle gives the last equality in \eqref{eq:initial-dimension}.  A basis with distinct least exponents, \cref{lem:exposing-weights}(i), and \cref{lem:formal-transfer} with $h=n$ prove the jet-transfer assertion.
+Expand every section of $NL$ in the frame $e^N$, and let $S_N$ be the set of lexicographically least exponents of the nonzero expansions. The expansion map is injective, because $X$ is integral and the local ring injects into its completion. \Cref{lem:least-terms} therefore gives $\#S_N=h^0(X,NL)$ and the graded property, and the Hilbert polynomial of $L$ gives the asymptotic formula in \eqref{eq:initial-dimension}. A basis of $H^0(X,NL)$ with distinct least exponents, a weight vector from \cref{lem:exposing-weights}(i), and \cref{lem:formal-transfer} with $h=n$ prove the jet-transfer assertion.
 
-It remains to prove the simplex bound.  Let $\alpha=(\alpha_1,\ldots,\alpha_n)\in S_N$, coming from a nonzero section $s$.  We successively divide by the equations of the flag and restrict to the next member.  The details matter because the lexicographic order first measures vanishing along an entire divisor, not just at the chosen point.
+It remains to prove the simplex bound. The lexicographic order first measures the order of vanishing along the whole divisor $X_1$, not only at $x$, so we can peel off one member of the flag at a time. Let $\alpha\in S_N$ be the least exponent of a nonzero section $s$. We show by induction on $i$ that there is a nonzero section $s_i$ of $(N-D\sum_{a\le i}\alpha_a)L$ on $X_i$ whose expansion at $x$ has least exponent $(\alpha_{i+1},\ldots,\alpha_n)$; for $i=0$ take $s_0=s$. Every exponent occurring in $s_{i-1}$ has first entry at least $\alpha_i$. If $\alpha_i>0$, the restriction of $s_{i-1}$ to $X_i$, obtained by setting $z_i=0$, therefore has zero expansion, so it vanishes by the injectivity of expansions on the integral variety $X_i$. Since $X_i$ is the effective Cartier divisor of $\sigma_i|_{X_{i-1}}$, we may divide $s_{i-1}$ by $\sigma_i$; this subtracts $DL$ from the line bundle and divides the expansion by $z_i$. Repeating this $\alpha_i$ times gives a section on $X_{i-1}$ with least exponent $(0,\alpha_{i+1},\ldots,\alpha_n)$. Restricting to $X_i$ keeps exactly the terms free of $z_i$, including this least term with its nonzero coefficient, and gives $s_i$.
 
-Suppose we have reached a nonzero section on $X_{i-1}$ with least exponent $(\alpha_i,\ldots,\alpha_n)$ in its formal expansion at $x$. If $\alpha_i>0$, restriction of this section to $X_i$ has zero formal expansion.  Injectivity into the completed local ring, followed by integrality of $X_i$, shows that this restriction is identically zero. The exact sequence for the effective Cartier divisor $X_i\subset X_{i-1}$ therefore allows division by $\sigma_i|_{X_{i-1}}$.  Repeating this argument $\alpha_i$ times, and then restricting to $X_i$, gives a nonzero section whose least exponent is $(\alpha_{i+1},\ldots,\alpha_n)$.  Nonvanishing follows from the nonzero coefficient of the original least term.  Each division subtracts $DL$ from the line bundle.
-
-After these steps, the resulting nonzero section on $C_0$ belongs to
-\[
- \left(N-D\sum_{i<n}\alpha_i\right)L|_{C_0}
-\]
-and has order exactly $\alpha_n$ at $x$.  Since $L\cdot C_0=D^{n-1}V$, comparison with the degree of its zero divisor gives
+For $i=n-1$, the section $s_{n-1}$ is a nonzero section of $(N-D\sum_{a<n}\alpha_a)L|_{C_0}$ with order exactly $\alpha_n$ at $x$. Since $L\cdot C_0=D^{n-1}V$, comparison with the degree of its zero divisor gives
 \[
  \alpha_n\leq
- \left(N-D\sum_{i<n}\alpha_i\right)D^{n-1}V.
+ \Bigl(N-D\sum_{a<n}\alpha_a\Bigr)D^{n-1}V.
 \]
-Equivalently, $D\sum_{i<n}\alpha_i+\alpha_n/(D^{n-1}V)\leq N$, which is \eqref{eq:initial-simplex}.
+Equivalently, $D\sum_{a<n}\alpha_a+\alpha_n/(D^{n-1}V)\leq N$, which is \eqref{eq:initial-simplex}.
 \end{proof}
 
-The intercepts of $P_0$ have product $V$.  The next section changes them, two at a time, without changing this product, the numbers of exponents, or backward jet transfer.
+The intercepts of $P_0$ have product $V$. The next section changes them, two at a time, without changing this product, the cardinalities, or backward jet transfer.
