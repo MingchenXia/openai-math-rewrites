@@ -2,9 +2,9 @@
 \section{Polynomial interpolation, regularity, and multiplicity}
 \label{sec:poly-section}
 
-We record the algebraic facts used below, with their degree dependence.  The ambient dimension in this section is denoted by $n$ and is fixed.  Constants written $C_n$ depend only on $n$; they may be increased between statements. Varieties are reduced unless a local quotient or an intersection scheme is explicitly specified.  The degree of an affine variety is the degree of its projective closure.  For a family of distinct irreducible components of one dimension, its degree is the sum of their degrees.  Components are counted only once, even if they occur in more than one defining system.
+This section collects the algebraic tools used later, with explicit dependence of all degrees on the data. The ambient dimension is denoted by $n$; it is fixed, and unrelated to the number of points in \cref{thm:main}. Constants $C_n,c_n$ depend only on $n$ and may change between statements. Varieties are reduced unless a local quotient or an intersection scheme is specified. The degree of an affine variety is the degree of its projective closure, and the degree of a family of distinct irreducible varieties of one dimension is the sum of their degrees; a component occurring in several defining systems is counted once.
 
-The section supplies interpolation from defining equations, restriction-rank bounds from component degrees, common equations with controlled exceptional degree, and tests for high multiplicity and projection loss.  We first prove isolated-point interpolation.  Applying it on generic fibers will then give the rank and regularity estimates.
+The basic tool is interpolation at the isolated points of a system of equations (\cref{lem:poly-interpolation}), whose degree bound depends only on the degrees of the equations. Applied on generic fibers of a projection, it gives lower bounds for restriction ranks in terms of component degrees (\cref{lem:poly-hilbert}), a propagation inequality for envelopes (\cref{lem:poly-propagation}), common equations with independent differentials, and the pooling of proper cuts, the last two with controlled exceptional degree (\cref{lem:poly-regularity,lem:poly-pooling}). The section ends with multiplicity estimates: a compression lemma that trades vanishing order for degree (\cref{lem:poly-compression}), and the degree lost under projection from a point (\cref{lem:poly-projection}).
 
 For a subset $T\subset\mathbb{C}^n$, put
 \[
@@ -15,17 +15,29 @@ Here $I(T)$ consists of the polynomials vanishing on $T$.  The degree-$D$ envelo
 \[
  \Env_D(T)=\{x:f(x)=0\text{ for every }f\in I(T)_{\le D}\}.
 \]
-Its defining collection can be replaced by a finite basis of $I(T)_{\le D}$.  Directly from the definition,
+Its defining collection can be replaced by a finite basis of $I(T)_{\le D}$, and directly from the definition,
 \begin{equation}\label{eq:poly-envelope-equality}
  H_{\Env_D(T)}(D)=H_T(D).
 \end{equation}
 For a projective set we use restrictions of homogeneous polynomials of exact degree $D$.  Dehomogenizing in any affine chart meeting every component gives the same rank: homogenization identifies polynomials of degree at most $D$ with homogeneous polynomials of degree $D$, and a polynomial vanishes on a component if and only if it vanishes on a dense affine part of that component.  We always choose charts generically for the finitely many points and components under discussion.
 
-We use the following forms of the elementary intersection facts.  A proper hypersurface section of a pure $k$-dimensional variety of degree $a$, by a polynomial of degree $q$, has reduced support of pure dimension $k-1$ and degree at most $aq$; the section may be empty in an affine chart.  Successive proper sections obey the corresponding product bound. More generally, the degrees, with local intersection multiplicities, of isolated components of an intersection are at most the B\'ezout product, even if the same equations have larger components elsewhere.  One obtains this latter form by taking generic linear combinations locally at the isolated components, perturbing to proper intersections, and specializing: the isolated intersection multiplicities are positive and persist in the specialization, whereas intersections on other components can only add to the total.  We will never replace an isolated component by a subvariety lying inside a larger component.
+We use the following forms of B\'ezout's inequality, all instances of the refined B\'ezout theorem \cite[Theorem~12.3 and Example~12.3.1]{Ful}. A proper hypersurface section of a pure $k$-dimensional variety of degree $a$, by a polynomial of degree $q$, has reduced support of pure dimension $k-1$ and degree at most $aq$; it may be empty in an affine chart. Successive proper sections obey the corresponding product bound. More generally, the isolated components of an intersection of hypersurfaces, counted with their local intersection multiplicities, have total degree at most the product of the degrees, even if the same equations have larger components elsewhere. For isolated complete intersections of hypersurfaces in a regular ambient space, the intersection multiplicity equals the length of the local quotient, the hypersurfaces being Cohen--Macaulay \cite[Example~12.3.7(ii)--(iii)]{Ful}.
 
-These intersection bounds are the componentwise refined B\'ezout inequality \cite[Theorem~12.3 and Example~12.3.1]{Ful}. For isolated complete intersections of hypersurfaces in a regular ambient space, intersection multiplicity equals local quotient length. The hypersurface factors are Cohen--Macaulay, as required in \cite[Example~12.3.7(ii)--(iii)]{Ful}.
+\subsection{Separators and the distance set}
 
-\subsection{Separators supplied by the distance set}
+A finite set is easy to count on varieties once each of its points can be separated from the others by a polynomial of controlled degree.
+
+\begin{lemma}\label{lem:poly-separator-count}
+Let $\mathcal{P}$ be a finite subset of $\mathbb{C}^n$ or of $\mathbb{P}^n$, and let $L\ge1$. Suppose that each $\lambda\in\mathcal{P}$ has a polynomial of degree at most $L$, homogeneous in the projective case, which is nonzero at $\lambda$ and vanishes at every other point of $\mathcal{P}$. Then every pure $a$-dimensional variety $Y$ contains at most $C_n\deg(Y)L^a$ points of $\mathcal{P}$.
+\end{lemma}
+
+\begin{proof}
+It suffices to treat irreducible $Y$, and we induct on $a$. For $a=0$, $Y$ is a point. Let $a\ge1$, and suppose that $Y$ contains some $\lambda\in\mathcal{P}$, with separator $f$. Since $f(\lambda)\ne0$, the section $Y\cap Z(f)$ is proper: it is empty or of pure dimension $a-1$, it has degree at most $L\deg Y$, and it contains every other point of $Y\cap\mathcal{P}$. By induction,
+\[
+ |Y\cap\mathcal{P}|\le 1+C_n(L\deg Y)L^{a-1},
+\]
+and increasing the constant proves the claim. No general-position assumption on $\mathcal{P}$ is needed.
+\end{proof}
 
 \begin{lemma}\label{lem:poly-separators}
 Let $P\subset\mathbb{R}^n$ be finite and let $M=1+|\Delta(P)|$.  Each $p\in P$ has a polynomial $s_p$ of degree at most $2(M-1)$ such that
@@ -45,20 +57,12 @@ For $p\in P$ define
  s_p(x)=\prod_{\rho\in\Delta(P)}
        \frac{\sum_{j=1}^n(x_j-p_j)^2-\rho^2}{-\rho^2}.
 \]
-Every denominator is nonzero.  The stated values on the real sample follow even though we subsequently regard $s_p$ as a polynomial over $\mathbb{C}$.
-
-We prove \eqref{eq:poly-physical-count} by induction on $u$ and add over the irreducible components of $V$.  For $u=0$ the number of points is at most $a$.  Suppose $V$ is irreducible of positive dimension and contains a sample point $p$.  The polynomial $s_p$ does not vanish identically on $V$, because it is nonzero at $p$, and it vanishes at every other sample point of $V$.  Its proper section has degree at most $2Ma$.  The induction hypothesis therefore gives
-\[
- |P\cap V|\le 1+C_n(2Ma)M^{u-1}.
-\]
-Increasing the dimension-dependent constant proves the claim.  This argument requires no smoothness or general-position assumption on the sample points.
-
-Finally use the polynomials
+Every denominator is nonzero, and $s_p$ takes the stated values on $P$. The bound~\eqref{eq:poly-physical-count} follows from \cref{lem:poly-separator-count} with $L=2M$. Finally, the polynomials
 \begin{equation}\label{eq:poly-exact-isolation}
  1-\sum_{p\in P}s_p(x),\qquad
- (x_j-p_j)s_p(x)\quad(p\in P,\ 1\le j\le n).
+ (x_j-p_j)s_p(x)\quad(p\in P,\ 1\le j\le n)
 \end{equation}
-They vanish at every point of $P$.  At any common zero, the first equation forces some $s_p$ to be nonzero, and the corresponding $n$ coordinate equations then force $x=p$.  Thus there are no additional zeros.
+vanish at every point of $P$.  At any common zero, the first equation forces some $s_p$ to be nonzero, and the corresponding $n$ coordinate equations then force $x=p$.  Thus there are no additional zeros.
 \end{proof}
 
 \subsection{Interpolation at isolated points}
@@ -99,7 +103,7 @@ Arbitrary values and all first partial derivatives can be prescribed simultaneou
 \end{lemma}
 
 \begin{proof}
-Fix an isolated point $z$ of the original system.  Its local defining ideal is primary to the maximal ideal at $z$.  We may choose $c$ constant linear combinations $f_1,\ldots,f_c$ of the given equations whose local ideal has finite colength.  To see this, choose the combinations successively, avoiding the finitely many minimal primes of the preceding proper intersections other than the maximal ideal.  The original ideal is not contained in any of those primes.  Over an infinite field the forbidden coefficient vectors form a finite union of proper linear subspaces, so each choice is possible.  Each $f_i$ still has degree at most $L$.  The same avoidance can be imposed simultaneously at any finite list of isolated points.  Thus a generic choice of $c$ combinations is a local parameter sequence at every point of that list, although the argument below only needs this property at $z$.
+Fix an isolated point $z$ of the original system.  Its local defining ideal is primary to the maximal ideal at $z$.  We may choose $c$ constant linear combinations $f_1,\ldots,f_c$ of the given equations whose local ideal has finite colength.  To see this, choose the combinations successively, avoiding the finitely many minimal primes of the preceding proper intersections other than the maximal ideal.  The original ideal is not contained in any of those primes.  Over an infinite field the forbidden coefficient vectors form a finite union of proper linear subspaces, so each choice is possible.  Each $f_i$ still has degree at most $L$.
 
 Introduce two sets of variables $Y,Z$.  Telescoping one coordinate at a time gives a divided-difference matrix $Q(Y,Z)$ such that
 \begin{equation}\label{eq:poly-divided-difference}
@@ -111,11 +115,11 @@ Every entry has degree at most $L-1$ in $Y$, and hence $\det Q(Y,Z)$ has degree 
 \]
 If $y\ne z$ is any common zero of the original system, then $f(y)=0$ and one coordinate of $y-Z$ is a unit in $A_z$.  Multiplying $Q(y,Z)(y-Z)=0$ by the adjugate of $Q(y,Z)$ shows that
 \[
- \det Q(y,Z)=0\quad\hbox{in }A_z.
+ \det Q(y,Z)=0\quad\text{in }A_z.
 \]
 This works for every such $y$, whether or not it is isolated.
 
-On setting $Y=z$ in \eqref{eq:poly-divided-difference}, we obtain $f(Z)=Q(z,Z)(Z-z)$.  \cref{lem:poly-socle}, after translation, says that $\det Q(z,Z)$ is nonzero in $A_z$.  Choose an $F$-linear functional $\lambda:A_z\longrightarrow F$ which is nonzero on this element. Applying $\lambda$ coefficientwise to $\det Q(Y,Z)$ and normalizing produces a polynomial $s_z$ of the required degree, with $s_z(z)=1$ and $s_z(y)=0$ at every other common zero.
+On setting $Y=z$ in \eqref{eq:poly-divided-difference}, we obtain $f(Z)=Q(z,Z)(Z-z)$, so \cref{lem:poly-socle}, after translation, shows that $\det Q(z,Z)$ is nonzero in $A_z$; the local ring $A_z$ need not be reduced.  Choose an $F$-linear functional $\lambda:A_z\longrightarrow F$ which is nonzero on this element. Applying $\lambda$ coefficientwise to $\det Q(Y,Z)$ and normalizing produces a polynomial $s_z$ of the required degree, with $s_z(z)=1$ and $s_z(y)=0$ at every other common zero.
 
 Here are explicit first-order interpolants, which also show that the number of points does not enter the degree bound.  The polynomial
 \[
@@ -129,10 +133,6 @@ has zero value at every selected point, derivative $1$ in coordinate $j$ at $z$,
 
 The exact-isolation Equations \eqref{eq:poly-exact-isolation}, with these normalized $s_z$ and the set $S$, now have degree at most $c(L-1)+1$ and have precisely $S$ as their common zero set.  The empty selection is isolated by the equation $1=0$.
 \end{proof}
-
-\begin{remark}\label{rem:poly-no-thickness-assumption}
-The local quotient $A_z$ need not be reduced.  The determinant in \cref{lem:poly-socle} records its nonzero top class, and a linear functional extracts a polynomial which separates the underlying point. Thus \cref{lem:poly-interpolation} does not assume that the original equations have independent differentials, and it makes no assertion about the thickness of other components.
-\end{remark}
 
 \begin{lemma}
 \label{lem:poly-union-interpolation}
@@ -168,7 +168,7 @@ More generally, the lower assertions hold with $L$ replaced by $L_* =\sum_\nu L_
 \end{lemma}
 
 \begin{proof}
-We first justify the upper bound with its precise leading coefficient. On a projective closure, polynomial restrictions inject into the global sections of $\mathcal{O}_V(D)$.  A general hyperplane avoids the associated components and has reduced pure-dimensional intersection with a reduced variety; this is the reduced hyperplane-section form of Bertini's Theorem in characteristic zero.  To see the reduced-scheme assertion, the universal hyperplane incidence is a projective-space bundle over the reduced variety, hence is reduced.  Its generic fiber over the dual projective space is reduced by localization and is geometrically reduced in characteristic zero.  The openness of reduced fibers \cite[Tag~0578]{stacksproject} gives the assertion for a general hyperplane.  Avoiding the components gives pure codimension one, and the section has degree $a$.  The restriction exact sequence gives
+We first justify the upper bound with its precise leading coefficient. On a projective closure, polynomial restrictions inject into the global sections of $\mathcal{O}_V(D)$. A general hyperplane $H$ contains no component of $V$, and $V\cap H$ is reduced of pure dimension $k-1$ and degree $a$: the universal hyperplane section is a projective-space bundle over $V$, hence reduced, so its generic fiber is geometrically reduced in characteristic zero, and reducedness of fibers is an open condition \cite[Tag~0578]{stacksproject}.  The restriction exact sequence gives
 \[
  h^0(V,\mathcal{O}_V(D))\le
  h^0(V,\mathcal{O}_V(D-1))+
@@ -195,7 +195,7 @@ The equations on the generic fiber have degree at most $L$ in $y$. \Cref{lem:pol
  \sum_i\left(\sum_\alpha c_{i,\alpha}t^\alpha\right)
                 m_i\big|_{\text{generic fiber}}=0.
 \]
-Independence over $F$ forces each coefficient polynomial in $t$ to vanish, and algebraic independence of the $t_j$ forces every $c_{i,\alpha}$ to be zero.  Counting these monomials proves \eqref{eq:poly-hilbert-lower}.  Notice that no rational coefficient has been cleared: only ordinary transverse monomials were selected.
+Independence over $F$ forces each coefficient polynomial in $t$ to vanish, and algebraic independence of the $t_j$ forces every $c_{i,\alpha}$ to be zero.  Counting these monomials proves \eqref{eq:poly-hilbert-lower}.
 
 We explain the passage to degree $L$, since the lower bound above initially starts at a constant multiple of $L$.  In a monomial order refining total degree, the standard monomials of $I(V)$ form a set closed under division, and their number of degree at most $D$ is $H_V(D)$.  Fix an integer $b\ge1$.  The map
 \[
@@ -226,6 +226,26 @@ In particular these statements apply to the components of $\Env_L(T)$.
 For the lower bound, $H_V(L)$ is at least the rank of each pure dimensional subfamily.  \cref{lem:poly-hilbert} bounds each of those below by $c_na_kL^k$; taking a maximum loses at most the fixed factor $n+1$.  For the upper bound, restriction to the entire union injects into the direct sum of its restrictions to the pure-dimensional subfamilies.  Apply \eqref{eq:poly-hilbert-upper} to each.
 \end{proof}
 
+The following consequence is used repeatedly to propagate rank lower bounds from one degree to a larger one.
+
+\begin{lemma}\label{lem:poly-propagation}
+Let $Y\subset\mathbb{C}^n$ be any set, let $T\ge1$ be an integer, and put $V=\Env_T(Y)$. For $0\le h\le n$, let $V_h$ be the union of the $h$-dimensional irreducible components of $V$.
+\begin{enumerate}[label=(\roman*)]
+\item For every set $S\subset V_h$ and every integer $0\le T'\le T$,
+\[
+ H_Y(T)\ge c_n\Bigl(\frac{T}{T'+1}\Bigr)^hH_S(T').
+\]
+\item Every irreducible $h$-dimensional variety contained in $V_h$ is a component of $V$. If $\mathcal{Z}$ is a finite family of such varieties, then $H_Y(T)\ge c_n\deg\bigl(\bigcup\mathcal{Z}\bigr)T^h$.
+\end{enumerate}
+The same statements hold in projective space, with homogeneous restriction ranks.
+\end{lemma}
+
+\begin{proof}
+Let $a_h=\deg V_h$. Since $V$ is defined by equations of degree at most $T$, \cref{cor:poly-envelope} and~\eqref{eq:poly-envelope-equality} give $H_Y(T)=H_V(T)\ge c_na_hT^h$. On the other hand, \eqref{eq:poly-hilbert-upper} gives $H_S(T')\le H_{V_h}(T')\le a_h\binom{T'+h}{h}\le a_h(T'+1)^h$, which proves~(i). An irreducible $h$-dimensional variety contained in $V_h$ lies in one of its irreducible components, which also has dimension $h$, and therefore equals it. Hence the members of $\mathcal{Z}$ are distinct components of $V_h$, their total degree is at most $a_h$, and (ii) follows.
+\end{proof}
+
+In applications, $Y$ is a finite set of points, each assigned an irreducible variety $Z\subset V$ through it of dimension at least $k$, and for each such $Z$ we choose one irreducible component of $V$ containing it. Since $V$ has components of at most $n+1$ dimensions, some dimension $h\ge k$ receives at least a $1/(n+1)$ fraction of the points, with respect to any prescribed weights. Part~(i) then transfers a rank bound for that fraction from degree $T'$ to degree $T$ with exponent $h$. If $h=k$, the assigned varieties of that fraction are components of $V$, and part~(ii) bounds the rank below by their degree.
+
 \subsection{Common regular equations and pooled proper cuts}
 
 The rank bounds have two uses.  They give common equations with independent differentials on most components, and they combine separate proper cuts into one polynomial.  Both conclusions measure the exceptional family by its degree, so that later mass bounds can control the points lying on it.
@@ -246,7 +266,7 @@ There is a finite set of these equations and a polynomial of degree at most $C_n
 \begin{proof}
 There is nothing to prove when $k=n$: the only possible nonempty family is the full ambient space, with codimension zero.  Otherwise choose the generic base and transverse coordinates used in \cref{lem:poly-hilbert}, and keep the notation $K=\mathbb{C}(t)$ and $F=\overline K$.  Let $b$ be the total degree of the components on which the asserted generic Jacobian rank fails.  Their geometric generic fibers contribute $b$ of the $a$ sheets.
 
-We give the vector-space argument carefully.  Write
+Write
 \[
  W_D=\mathbb{C}[t,y]_{\le D},\qquad
  E_D:W_D\longrightarrow F^a,
@@ -340,7 +360,7 @@ Fix $z\in S$.  The order of $f^m$ at $z$ is at least $mr\ge np$. Every monomial 
 \]
 Modulo $J_z$, the identity $h_i(X)^p\equiv h_i(z)^p$ holds.  The monomials $X^i$, with every digit below $p$, form a basis of the quotient by $J_z$: translating the usual basis $(X-z)^i$ is an invertible triangular change of basis.  Reducing \eqref{eq:poly-frobenius-decomposition} modulo $J_z$ therefore gives $h_i(z)=0$ for every $i$.  This applies at every point of $S$. Evaluation at $x_*$ shows that at least one $h_i(x_*)$ is nonzero, because $f(x_*)^m\ne0$.  That $h_i$ proves the assertion in characteristic $p$.
 
-We include a concrete specialization argument to transfer this fixed degree assertion to $\mathbb{C}$.  Put $q=\lfloor(n+1)E/r\rfloor$ and suppose that no degree-$q$ polynomial separates the given $S=\{z_1,\ldots,z_s\}$ from $x_*$.  In the finite-dimensional space of polynomials of degree at most $q$, this says that evaluation at $x_*$ belongs to the linear span of the evaluations at the $z_j$.  Thus there are $\lambda_1,\ldots,\lambda_s\in\mathbb{C}$ with
+We transfer this assertion to $\mathbb{C}$ by specialization.  Put $q=\lfloor(n+1)E/r\rfloor$ and suppose that no degree-$q$ polynomial separates the given $S=\{z_1,\ldots,z_s\}$ from $x_*$.  In the finite-dimensional space of polynomials of degree at most $q$, this says that evaluation at $x_*$ belongs to the linear span of the evaluations at the $z_j$.  Thus there are $\lambda_1,\ldots,\lambda_s\in\mathbb{C}$ with
 \begin{equation}\label{eq:poly-failed-separation}
  x_*^\alpha=\sum_{j=1}^s\lambda_j z_j^\alpha
             \qquad(|\alpha|\le q).

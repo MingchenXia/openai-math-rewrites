@@ -7,7 +7,7 @@ In this section a rigid motion is an affine map $g(x)=Sx+h$, where $S\in O(3)$; 
  X_g=\{x\in X:g(x)\in Y\},
  \qquad k_g(X,Y)=|X_g|.
 \]
-When $X=Y=P$, write simply $k_g$. We shall prove the following finite statement.  Its hypothesis holds eventually along the contradiction sequences used in the main proof.
+When $X=Y=P$, write simply $k_g$. This section proves the following finite statement, which is used in \cref{sec:reduction} when $d=3$; its hypothesis holds eventually in the regime~\eqref{eq:red-regime}.
 
 \begin{theorem}
 \label{thm:mot-rich}
@@ -24,13 +24,13 @@ If $M\le A$, then the motions satisfying $k_g\ge C_{\mathrm{rich}}A$ form a fini
 The same estimate holds with $k_g=|gP\cap Q|$ for any rigidly congruent copy $Q$ of $P$.
 \end{theorem}
 
-In particular, the constants in \eqref{eq:mot-rich-sum} do not depend on the rate at which $M/A$ tends to zero.  The finite hypothesis $M\le A$ will be used only through the elementary line cap
+The constants in \eqref{eq:mot-rich-sum} do not depend on the rate at which $M/A$ tends to zero. The hypothesis $M\le A$ is used only through the elementary line cap
 \begin{equation}
 \label{eq:mot-physical-line-cap}
  |P\cap L|\le 2M\le2A
- \qquad\text{for every affine line }L.
+ \qquad\text{for every affine line }L,
 \end{equation}
-Indeed, after fixing a point of $P\cap L$, each nonzero distance from it occurs at most twice on $L$.  Thus the sharper bound $1+2(M-1)$ also holds.
+which holds because each distance from a fixed point of $P\cap L$ occurs at most twice on $L$.
 
 We shall prove the same assertion for two clouds $X,Y$ of at most $N$ points, with $A=N^{2/3}$, whenever every line contains at most $2A$ points of either cloud: the motions with $k_g(X,Y)\ge C_{\mathrm{rich}}A$ form a finite set, and their squared match counts satisfy \eqref{eq:mot-rich-sum} with $k_g(X,Y)$ in place of $k_g$.  Both orientations remain included.  The line cap above supplies this hypothesis for $P$ and every congruent copy.  We will divide the clouds into small regions so that each motion has matches in a controlled number of region pairs.  Within each pair, a local estimate handles motions whose matches are not concentrated on a line; we count the remaining local contributions through lines in the full clouds and their possible images.
 
@@ -71,7 +71,7 @@ We shall also need an effective notion of richness for planes. For a finite clou
 \]
 Only planes containing a noncollinear triple can have positive effective size, so the planes counted in the next lemma form a finite family.
 
-The next lemma is motivated by the nondegenerate rich-plane bounds of Elekes and T\'oth \cite{elekestoth2005}.  Its effective-size formulation in the high-richness range and the double-counting proof below are local; we do not invoke their theorem verbatim.
+The next lemma is a variant, with a self-contained proof, of the nondegenerate rich-plane bounds of Elekes and T\'oth \cite{elekestoth2005}.
 
 \begin{lemma}
 \label{lem:mot-effective-planes}
@@ -131,8 +131,8 @@ There are absolute constants $C_{\mathrm{loc}},K_{\mathrm{loc}}>0$ such that, if
 Both orientation classes are counted.
 \end{lemma}
 
-\begin{proof}[Proof of \cref{lem:mot-local}]
-We first prove the general-type case by a polynomial argument. Every non-line-type match set contains a noncollinear triple. The images of an ordered noncollinear triple determine a spatial isometry up to two choices, and determine it uniquely if its orientation is specified.  Thus all motion lists considered in the proof of \cref{lem:mot-local} are finite.
+\begin{proof}
+We first prove the general-type case by a polynomial argument. Every non-line-type match set contains a noncollinear triple. The images of an ordered noncollinear triple determine a spatial isometry up to two choices, and determine it uniquely if its orientation is specified.  Thus all motion lists considered in this proof are finite.
 
 Separate the two orientations.  Composing the second cloud with a fixed reflection when necessary reduces either list to reversing motions $g(x)=Sx+h$, with $\det S=-1$.  Next rotate the second cloud generically, applying the same rotation to every motion in the finite list.  We may and do arrange that:
 \begin{enumerate}
@@ -295,7 +295,7 @@ In particular the matches of any motion occur in at most $K_{\mathrm{part}}r$ pa
 \end{lemma}
 
 \begin{proof}
-Put $\mu=N/r\ge1$.  Choose a containing half-open cube and subdivide a dyadic cube whenever it contains more than $\mu$ sample points.  Call these subdivided cubes heavy.  The procedure terminates: distinct points in a finite cloud have positive minimum separation, so sufficiently small cubes contain at most one point. If the root cube is light, it alone is the required partition.
+Put $\mu=N/r\ge1$; the construction is illustrated in \cref{mot:partition-figure}.  Choose a containing half-open cube and subdivide a dyadic cube whenever it contains more than $\mu$ sample points.  Call these subdivided cubes heavy.  The procedure terminates: distinct points in a finite cloud have positive minimum separation, so sufficiently small cubes contain at most one point. If the root cube is light, it alone is the required partition.
 
 Otherwise the heavy cubes form a finite rooted tree, with edges to heavy children.  Let $L$ be the number of its leaves and $B$ the number of its vertices with at least two heavy children. The heavy leaves are disjoint and each contains more than $\mu$ points, so $L<r$.  The elementary rooted-tree identity gives $B\le L-1$.  Vertices with exactly one heavy child break into maximal chains.  Each chain ends at a different branching vertex or heavy leaf, so there are at most $B+L$ such chains.
 
@@ -370,7 +370,7 @@ Parametrize one such translation family by a real number $\tau$. Each pair of a 
  \le |X\cap L_1|\,|Y\cap L'_1|\le H^2,
  \qquad w_2(\tau)\le H.
 \]
-Only finitely many $\tau$ have positive first weight.  The product sum for this linear part is at most $H^3$; summing over at most four parts proves \eqref{eq:mot-parallel-weight}.  This argument sums the actual translations and introduces no discretization of the continuous family.
+Only finitely many $\tau$ have positive first weight.  The product sum for this linear part is at most $H^3$; summing over at most four parts proves \eqref{eq:mot-parallel-weight}.
 \end{proof}
 
 \begin{lemma}
@@ -391,7 +391,7 @@ In the last inequality we used the preceding bound and $2e\le q(q-1)$.  Hence th
 \subsection{Proof of the very-rich-motion estimate}
 
 \begin{proof}[Proof of \cref{thm:mot-rich}]
-We prove the stronger assertion stated at the start of the section. Let $X,Y$ be clouds of at most $N$ points, put $A=N^{2/3}$, and suppose that each line contains at most $2A$ points of either cloud. Write $k_g=k_g(X,Y)$ throughout this proof.  We prove \eqref{eq:mot-rich-sum} with this notation.  This implies the asserted result by \eqref{eq:mot-physical-line-cap}.  Alternatively, the claim for a congruent copy follows by composing the motions with the inverse of the congruence, which preserves their match counts and bijects the two orientation classes as appropriate.
+We prove the stronger assertion stated at the start of the section. Let $X,Y$ be clouds of at most $N$ points, put $A=N^{2/3}$, and suppose that each line contains at most $2A$ points of either cloud. Write $k_g=k_g(X,Y)$ throughout this proof.  We prove \eqref{eq:mot-rich-sum} with this notation.  This implies the asserted result by \eqref{eq:mot-physical-line-cap}.
 
 Fix the absolute constants
 \[
@@ -410,7 +410,7 @@ Choose $C_{\mathrm{rich}}$ sufficiently large that
 \end{equation}
 All constants on the right have already been fixed.  These choices are independent of $N$ and of the clouds.
 
-Every motion with at least $C_{\mathrm{rich}}A$ matches has a noncollinear matched triple, because the line cap is $2A$. The finite choice of source and target ordered triples and the at-most-two extensions per triple prove finiteness of the motion set in the sum.  In particular, possible continuous families of motions fixing a line are below the threshold unless they have additional noncollinear matches, in which case this same finite triple argument applies.
+Every motion with at least $C_{\mathrm{rich}}A$ matches has a noncollinear matched triple, because the line cap is $2A$. The finite choice of source and target ordered triples and the at-most-two extensions per triple prove finiteness of the motion set in the sum.
 
 Bucket the high motions by
 \[
@@ -444,7 +444,7 @@ We shall also need the full-cloud rich-line threshold $q=\eta_1b$ to be at least
  \ge\eta_1\beta t^{1/2-\alpha}
  =\eta_1\beta t^{3/7}\ge1.
 \end{equation}
-In particular these rich lines contain at least two points in every nonempty bucket.  One may also record the power margin $b\ge\beta N^{9/14}$, although only \eqref{eq:mot-rich-line-scale} is needed below.
+In particular these rich lines contain at least two points in every nonempty bucket.
 
 \paragraph{Motions with substantial non-line-type mass.}
 Let $\mathcal{G}_0$ consist of the motions in the global bucket whose retained local non-line-type counts have total at least $k/4$.  For a fixed region pair and a local richness bucket, \cref{lem:mot-local} bounds the number of non-line-type motions by $K_{\mathrm{loc}}m^3/\ell^{3/2}$.  Their local match mass is therefore at most $2K_{\mathrm{loc}}m^3/\sqrt\ell$. Summing the geometric series over $\ell=2^i b$ gives $O(m^3/\sqrt b)$ for each fixed region pair.  The bound remains valid after restriction to our global bucket.  There are at most $(19r)^2$ possible region pairs, whence
@@ -499,7 +499,7 @@ If $\mathcal{G}_1$ denotes the remaining motions, the two cases and \eqref{eq:mo
  |\mathcal{G}_1|\,k^2
  \le C\left(A^2(N/b)^4+A^3(N/b)^{7/2}\right).
 \end{equation}
-This counts both orientations.  In the parallel case it sums the whole continuous translation family through its finite positive match support, rather than assuming a bounded number of motions for the two prescribed lines.
+This counts both orientations.
 
 \paragraph{Summing the global buckets.}
 From $b=\beta A t^{-\alpha}$, with its fixed positive $\beta$, the two terms in \eqref{eq:mot-line-mass} are
@@ -526,8 +526,3 @@ Both are bounded by $O(N^{10/3})=O(N^4/A)$; in fact they save the powers $N^{-4/
 \]
 Finally $k_g<2k$ in each global bucket, so replacing its cardinality times $k^2$ by the sum of the actual $k_g^2$ costs at most a factor of four.  The two types exhaust every bucket, proving \eqref{eq:mot-rich-sum}.
 \end{proof}
-
-\begin{remark}
-\label{rem:mot-scope}
-The finite line cap is essential for the sum over motions to make sense.  For a collinear sample without such a high threshold, infinitely many rotations about its containing line fix every point.  In \cref{thm:mot-rich} each counted motion has a noncollinear matched triple, which removes this issue. For the reduction in this paper, $M=o(A)$ guarantees the finite hypothesis $M\le A$ eventually.  Deleting every existing graph edge whose endpoints are matches of the same motion above the threshold costs at most $\sum_g\binom{k_g}{2}=O(N^4/A)$.  Counting an edge for several motions can only increase this upper bound.  In the proof of \cref{lem:red-local-concentration}, the real Gram-matrix calculation uses this deletion to bound the parameters in every local maximal isotropic plane.
-\end{remark}

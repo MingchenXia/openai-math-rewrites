@@ -1,11 +1,7 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
 \section{Secants and terminal curves}\label{sec:geo-section}
 
-We work in the contradiction regime \eqref{eq:red-regime}. In particular, $N=B^d$, $A=B^2$, and $M=o(A)$. We use the flat bounds of \cref{lem:red-flat-caps}: for some fixed $c_0>0$ every proper complex affine flat contains at most $NB^{-c_0}$ sample points, a plane contains at most $B^{2+o(1)}$ sample points, and a line contains at most $2M$ sample points. The complex-flat assertion follows by taking the real affine span of its real points. Constants throughout this section depend only on $d$. For an affine point $p$, write
-\[
- \pi_p(y)=[y-p]\in\mathbb{P}^{d-1},\qquad y\ne p.
-\]
-All varieties in the geometric arguments are reduced complex varieties; their degrees are degrees of projective closures.
+This section supplies the two geometric inputs of the sparse-cones argument. \Cref{lem:geo-secants,lem:geo-generic-depth} bound, outside a negligible set of carrier pairs, the number of points that a general line joining two carriers can have on a third; this controls how many carriers share a projection from a point. \Cref{prop:geo-terminal} shows that only $o(N^2)$ pairs have their target on a physical curve whose projection from the center lies in the directional curve family of the center. Deleting these pairs in advance resolves the zero-margin endpoints in \cref{sec:sparse-cones}. We work in the regime~\eqref{eq:red-regime} and use the flat bounds of \cref{lem:red-flat-caps}; constants depend only on $d$.
 
 \subsection{The secant tangent calculation}
 
@@ -21,7 +17,7 @@ There is also the following local assertion. Suppose $p\in X$ and $q\in Y$ are s
 has differential of rank $k+l$ at $(p,q)$. Suppose a smooth local variety $W$ of dimension $k+l$ at $(p,\pi_pq)$ contains both product images $\psi(X\times Y)$ and $\psi(X\times Y')$ locally at the relevant pairs. If $z\in Y'\setminus\{p,q\}$ has $\pi_pz=\pi_pq$, then
 \begin{equation}
  \overline{T_pX}\subseteq\overline{T_qY}
- \quad\hbox{in }\mathbb{C}^d/\mathbb{C}(q-p).
+ \quad\text{in }\mathbb{C}^d/\mathbb{C}(q-p).
  \label{eq:secant-tangent-inclusion}
 \end{equation}
 Here bars denote the images of vector tangent spaces. In particular, if these images have dimensions $k=l$ and are unequal, no such $z$ exists. The same source component $X$ must occur at both roots.
@@ -30,7 +26,7 @@ Here bars denote the images of vector tangent spaces. In particular, if these im
 \begin{proof}
 Choose a direction chart by requiring one coordinate of the direction to equal one. Write $y-x=a u$ and $z-x=b u$ in that chart; the two nonzero longitudinal parameters $a,b$ are distinct. For a source velocity $\xi\in T_xX$, variation of $x$ with the other endpoint fixed has direction derivative $-\bar\xi/a$ at $y$, and $-\bar\xi/b$ at $z$. The first coordinates of these two image tangent vectors are both $\xi$. Their difference is therefore vertical and has direction component $(b^{-1}-a^{-1})\bar\xi$.
 
-At a general pair the product image has dimension $k+l$: its first coordinate records the $k$ source directions, and injectivity of the target tangent modulo the connecting line supplies $l$ vertical directions. If the further root exists generally, the two irreducible product images coincide. Indeed they have the same dimension $k+l$, and the first is contained in the second on a dense set. At a general smooth image point their tangent spaces agree. The vertical kernel of the first product image is exactly $\overline{T_yY}$. The preceding subtraction gives $\overline{T_xX}\subseteq\overline{T_yY}$ and hence $k\le l$. This calculation also proves the local assertion: the full-rank first product identifies its tangent image with $T W$, whose vertical kernel is $\overline{T_qY}$. Source variation with the second root held fixed still gives tangent vectors in $T W$. No assertion that the second root belongs to the finite sample is used.
+At a general pair the product image has dimension $k+l$: its first coordinate records the $k$ source directions, and injectivity of the target tangent modulo the connecting line supplies $l$ vertical directions. If the further root exists generally, the two irreducible product images coincide. Indeed they have the same dimension $k+l$, and the first is contained in the second on a dense set. At a general smooth image point their tangent spaces agree. The vertical kernel of the first product image is exactly $\overline{T_yY}$. The preceding subtraction gives $\overline{T_xX}\subseteq\overline{T_yY}$ and hence $k\le l$. This calculation also proves the local assertion: the full-rank first product identifies its tangent image with $T W$, whose vertical kernel is $\overline{T_qY}$. Source variation with the second root held fixed still gives tangent vectors in $T W$.
 
 When $k=l$, the projected tangents agree. Thus
 \[
@@ -59,8 +55,6 @@ pairwise disjoint within each family.  The source and target assignments may ove
 The normalized component weights are $|S_X|/n_x$ and $|T_Y|/n_y$, and a component pair has the product of its two weights. Assume $n_x,n_y\ge N\exp(-o(w))$, with $w\to\infty$ and $w\le\log B$.  Assume that every flat member is real. Suppose, when $k=l$, that for some number $e$ the number of flat members in each family is at most $e\exp(o(w))$, and that the normalized weight of each such member is at most $e^{-1}\exp(o(w))$.
 
 For every fixed $\epsilon>0$, one can discard component pairs of total product weight $o(1)$, and obtain for each remaining source component $X$ a list $\mathcal{Y}_X$ of target components, such that: for every $Y\in\mathcal{Y}_X$, at a general pair $(x,y)\in X\times Y$ both projected tangents are injective and the number of moving roots on $\bigcup_{Z\in\mathcal{Y}_X}Z$ over $\pi_xy$ is at most $\exp(\epsilon w)$. This counts the generic map degrees of all listed components sharing that projected image, and excludes the undefined root $x$.
-
-The hypotheses apply to the two carrier configurations used below: in a common window, $k=l$, $w=s$, and $e=e_j$; in separated subpower windows, $w=\log B$, and, when $k=l$, $e=B^{d-l}$.
 \end{lemma}
 
 \begin{proof}
@@ -85,18 +79,16 @@ Each has pair weight at most $t^2e^{-2}\exp(o(w))$. Summing for $t\ge\exp(\epsil
 \[
  \exp(-\epsilon w+o(w))+B^{-c_0/2}\exp(o(w))=o(1).
 \]
-Delete these pairs and, for each source, delete the corresponding targets from its list. A pair which remains belongs to an $H$ with at most $\exp(\epsilon w)$ remaining target flats. Removing targets cannot increase this number. This proves the assertion.
-
-For the announced applications, the degree and per-degree mass bounds of \cref{prop:prof-budget} give the common-window hypotheses. In subpower windows all testing degrees are $B^{1+o(1)}$, so the number of $l$-flat carriers is $B^{d-l+o(1)}$ and their normalized weights are at most $B^{-(d-l)+o(1)}$. These are the second set of hypotheses. Exceptional intersections of distinct projected images are not part of this statement: at a generic direction, only components having the same image contribute.
+Delete these pairs and, for each source, delete the corresponding targets from its list. A pair which remains belongs to an $H$ with at most $\exp(\epsilon w)$ remaining target flats. Removing targets cannot increase this number, which proves the lemma.
 \end{proof}
 
 \subsection{Deletion of assigned terminal curves}
 
-Fix, for each $p\in P$, a union $C_p$ of irreducible curves in $\mathbb{P}^{d-1}$, each spanning a projective subspace of dimension at most two, with summed degree at most
+Fix, for each $p\in P$, a directional curve family $C_p$ of degree at most
 \[
- E=\delta N/A,\qquad \delta\longrightarrow0.
+ E=\delta N/A,\qquad \delta\longrightarrow0,
 \]
-Identical components are pooled. An assignment below is partial: some sample points may be left unassigned, and no point is assigned twice.
+with identical members pooled. An assignment below is partial: some points of $P$ may be left unassigned, and no point is assigned twice.
 
 \begin{proposition}\label{prop:geo-terminal}
 Assign sample points to finitely many irreducible physical curves $Y_i$, each containing its assigned points. Pool repetitions of a curve, and require every line member to be real. Then the number of ordered pairs $(p,q)$, $p\ne q$, for which $q$ is assigned to $Y_i$ and
@@ -179,16 +171,11 @@ For each fixed ordered pair of distinct curves, degree preservation and the cent
 \paragraph{Nonlinear curves when $d=3$.}
 The degree and multiplicity analysis of curves sharing a radial projection here is closely related to the curve--cone estimates of Tidor, Yu, and Zakharov \cite[Sections~10.2--10.3]{tidoryuzakharov2026}.
 
-We first delete centers where $\operatorname{mult}_pY_i>d_i/2$. There are only boundedly many such centers for each curve. To see this, take a generic birational plane projection, preserving or increasing multiplicities at this finite list of points, as in \cref{lem:poly-projection}. For a reduced plane curve of degree $D$, intersection with a general polar derivative gives
-\begin{equation}\label{eq:geo-polar-bound}
- \sum_{z:\,\operatorname{mult}_z\ge2}
-       (\operatorname{mult}_z)^2\le 2D(D-1).
-\end{equation}
-Indeed the intersection multiplicity at a point of multiplicity $m$ is at least $m(m-1)$, and $m^2\le2m(m-1)$ for $m\ge2$. A nonlinear irreducible degree-two curve has no point of multiplicity greater than one; for all other degrees this bounds the number with multiplicity greater than half the degree by an absolute constant. The deletion therefore costs $O(\sum n_i)=O(N)$ pairs. Projection to a line requires the curve and center to lie in one fixed plane; these pairs cost $o(N^2)$ by the plane cap.
+We first delete the centers $p$ with $\mult_pY_i>d_i/2$. A nonlinear curve has fewer than eight such points. Indeed, a generic projection to a plane maps $Y_i$ birationally onto a plane curve of degree $d_i$, injectively and without decreasing multiplicities at these finitely many points (\cref{lem:poly-projection}(ii)). By \cref{lem:poly-polar}, the squares of the multiplicities $m\ge2$ of that plane curve sum to less than $2d_i^2$, whereas each point with $m>d_i/2\ge1$ contributes more than $d_i^2/4$. The deletion therefore costs $O(\sum_i n_i)=O(N)$ pairs. Projection to a line requires the curve and center to lie in one fixed plane; these pairs cost $o(N^2)$ by the plane cap.
 
-Group the remaining curves at $p$ by their common nonlinear projection $\gamma$. Let $t_i$ be the generic degree of $\pi_p:Y_i\dashrightarrow \gamma$ in this group.  The point-projection formula, obtained from the linear-system degree formula with its base-point contribution \cite[Proposition~4.4]{Ful}, and the multiplicity deletion give
+Group the remaining curves at $p$ by their common nonlinear projection $\gamma$. Let $t_i$ be the generic degree of $\pi_p:Y_i\dashrightarrow \gamma$ in this group.  The point-projection formula~\eqref{eq:poly-point-projection-formula} and the multiplicity deletion give
 \begin{equation}\label{eq:geo-map-degree-comparison}
- d_i-\operatorname{mult}_pY_i=t_i e_\gamma,
+ d_i-\mult_pY_i=t_i e_\gamma,
  \qquad d_i\le2t_i e_\gamma.
 \end{equation}
 An ordered triple $(i,j,k)$ in a group is called valid if each index occurs at most its corresponding map degree. We claim that for each fixed ordered triple of curve indices
@@ -212,7 +199,7 @@ distinct preimages other than $v$ on the respective curves. They can be chosen g
  r_j\ge t_j/2\ge d_j/(4e_\gamma),\qquad
  r_k\ge t_k/2\ge d_k/(4e_\gamma).
 \]
-If the two plane images are distinct, B\'ezout bounds the sum of their local multiplicity products at these distinct projected centers by $d_jd_k$. If they agree, then $j=k$, and the residual multiplicity is at least two: it is $t_j\ge2$ when $i\ne j$, and $t_i-1\ge2$ when all indices agree. Equation~\eqref{eq:geo-polar-bound} bounds the sum of squared residual multiplicities by $2d_j^2$. Both cases give \eqref{eq:geo-triple-center-bound}.
+If the two plane images are distinct, B\'ezout bounds the sum of their local multiplicity products at these distinct projected centers by $d_jd_k$. If they agree, then $j=k$, and the residual multiplicity is at least two: it is $t_j\ge2$ when $i\ne j$, and $t_i-1\ge2$ when all indices agree. \Cref{lem:poly-polar}, applied to this plane image of degree at most $d_j$, bounds the sum of the squared residual multiplicities by $2d_j^2$. Both cases give \eqref{eq:geo-triple-center-bound}.
 
 Discard once more groups of mass $W_{p,\gamma}\le KMe_\gamma$. Their contribution is $O(NME)=o(N^2)$. In a larger group, an invalid ordered triple must repeat an index whose map degree is at most two. Such an index has mass at most $4CMe_\gamma$ by \eqref{eq:geo-curve-mass} and \eqref{eq:geo-map-degree-comparison}. The weight of invalid triples is at most
 \[

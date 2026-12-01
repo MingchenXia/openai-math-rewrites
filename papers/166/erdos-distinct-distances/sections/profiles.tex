@@ -1,11 +1,7 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
 \section{Polynomial scale profiles}\label{sec:profiles}
 
-We work along the contradiction sequence, with
-\[
- N=|P|,\qquad B=N^{1/d},\qquad A=B^2,\qquad M=o(A).
-\]
-In this section a further parameter $\delta\to0$ is given, and $E=\delta N/A$.  The parameter will be the total directional degree in the sparse-cones argument.  All constants below may depend on $d$. Our aim is to partition the sample into pieces on which successive polynomial cutting degrees can be recorded uniformly.  The resulting profiles will bound component masses from above and polynomial restriction ranks from below.
+This section constructs the scale profiles used in the proof of \cref{thm:sc-theorem}. We work in the regime~\eqref{eq:red-regime}, and fix $\delta\to0$ and $E=\delta N/A$ as in that theorem; constants may depend on $d$. We partition almost all of $P$ into a \emph{core}, isolated by equations of low degree, and \emph{pieces}, each equipped with a chain of $d$ proper hypersurface cuts (\cref{prop:prof-partition}). Between consecutive cut degrees, polynomials that do not contain the current carriers capture only a negligible part of the piece. This \emph{no-capture} property gives degree and mass budgets for the carriers and rank lower bounds that propagate along the chain (\cref{prop:prof-budget}). It also gives regular common equations and tests for pairs of points (\cref{prop:prof-regularity,lem:prof-product-testing}). Finally, \cref{prop:prof-pair-selection} locates the covered pairs in two pieces with the same limiting profile.
 
 \subsection{Conventions and the partition}
 
@@ -38,7 +34,7 @@ The degree of cut $i$ is at most $D_i\exp(o(s))$, where $D_i=B\exp(b_i s)$.
 \item Let $b$ lie strictly between consecutive distinct limiting cut
 times, and let $j=\#\{i:b_i<b\}$ and $l=d-j$.  At each point of the piece the current system is pure of local dimension $l$.  Uniformly over polynomials of degree $O(T_s(b))$, the number of points where such a polynomial vanishes but contains none of the local carriers is $o(n)$.  The same assertion holds before the first cut whenever $T_s(b)\ge1$ and $b<b_1$, and it is automatic after the last cut.
 \end{enumerate}
-The assertions about error terms and negligible proportions hold along every sequence of pieces.  In particular, a violating choice of one piece at each index is not permitted.
+The error terms and negligible proportions are uniform over pieces: they hold along every sequence of pieces.
 \end{proposition}
 
 \begin{proof}
@@ -140,12 +136,7 @@ We prove~\eqref{eq:prof-rank-budget} by propagation through the finitely many pl
 
 On a plateau of dimension $l$, let $V$ be the testing-degree envelope of $S$. At all but $o(n)$ points of $S$, at least one local carrier is contained in $V$. Indeed, if no carrier through a point is contained, a generic linear combination of the envelope equations is proper on all those carriers and vanishes at the point. There are finitely many components and sample points, so the combination can be chosen simultaneously; no-capture then applies.
 
-For this envelope, choose at each such point one contained local carrier, and choose one irreducible component of $V$ containing each distinct carrier so chosen. Let the points inherit the component chosen for their carrier. Group all irreducible components of $V$ by dimension, counting the points by these choices; components receiving no points remain in the degree of their group. Some dimension $h\ge l$ group, of total degree $a$, covers a fixed positive fraction of $S$. Writing $S'$ for that fraction and $T=T_s(b)$, the component Hilbert bounds give
-\[
- H_S(T)=H_V(T)\gtrsim aT^h,\qquad
- H_{S'}(T')\lesssim a(T'+1)^h\quad(T'<T).
-\]
-The lower estimate uses that the group consists of components of the envelope at its defining degree $T$; the upper estimate uses only that $S'$ lies on that group.  Eliminating $a$ gives
+Choose at each such point one contained local carrier, and one irreducible component of $V$ containing each chosen carrier. As explained after \cref{lem:poly-propagation}, for some $h\ge l$ the points whose chosen component has dimension $h$ form a fixed positive fraction $S'$ of $S$, and part~(i) of that lemma gives, with $T=T_s(b)$ and $T'<T$,
 \[
  H_S(T)\gtrsim H_{S'}(T')
        \left(\frac{T}{T'+1}\right)^h.
@@ -210,7 +201,7 @@ For the next lemma, write $S_x,S_y$ for the two point sets and $n_x=|S_x|$, $n_y
 \begin{lemma}\label{lem:prof-product-testing}
 Take two pieces, or the pooled pieces described above, in a common window with the same limiting profile. On a fixed plateau, fix in each set an assignment of every point to one carrier of its original piece that contains it. These assignments precede the tests below and are retained under later restrictions. Let $X,Y$ denote the assigned carriers of a pair, and fix an interior testing time $b$. A polynomial of degree $O(T_s(b))$ captures only $o(n_xn_y)$ pairs at which it does not vanish identically on $X\times Y$. The same holds for a number of rational tests bounded independently of the sequence, provided their denominators are nonzero at the pairs concerned and their numerator polynomials have degree $O(T_s(b))$ on the chosen charts, with a common implied constant.
 
-Consequently an equation system containing the labels of a dense graph contains the complete assigned component images at all but a negligible fraction of its pairs, whenever the label map has bounded degree on these charts and the cleared numerator polynomials of all pulled-back equations have degree $O(T_s(b))$ with a common implied constant. The denominators used in these pullbacks must be nonzero at the actual pairs concerned. For any collection of rational rank tests whose size is bounded independently of the sequence and which are generically nonzero on the relevant assigned images, the tests are nonzero at all but $o(n_xn_y)$ corresponding actual pairs, provided their denominators are nonzero there and their cleared pullback numerators obey the same degree bound.
+Consequently, for a label map of bounded degree on these charts, an equation system containing the labels of a dense graph contains the complete assigned images at all but $o(n_xn_y)$ of its pairs, and boundedly many rational rank tests that are generically nonzero on the relevant assigned images are nonzero at all but $o(n_xn_y)$ of the corresponding pairs. In both assertions the cleared numerators of the pulled-back equations or tests must have degree $O(T_s(b))$, with a common implied constant, and the denominators must be nonzero at the pairs concerned.
 \end{lemma}
 
 \begin{proof}
@@ -224,7 +215,7 @@ For rank tests use their cleared pullback numerators. When a rank condition is e
 \subsection{Selecting the two windows}
 
 \begin{proposition}\label{prop:prof-pair-selection}
-For every $p\in P$, let $C_p$ be a finite family of irreducible projective curves in $\mathbb{P}^{d-1}$, each spanning a projective subspace of dimension at most two, with total degree at most $E=\delta N/A$. Suppose that $1-o(1)$ of the unordered pairs $\{p,q\}$ satisfy $\pi_p(q)\in C_p$ or $\pi_q(p)\in C_q$.  After the global terminal deletion described below, one of the following configurations occurs.
+Let $C_p$, $p\in P$, be directional curve families of degree at most $E=\delta N/A$ such that all but $o(N^2)$ unordered pairs $\{p,q\}$ satisfy $\pi_p(q)\in C_p$ or $\pi_q(p)\in C_q$. Assign each point of each non-core piece, except for a negligible set of points whose carriers are nonreal lines, to one of its carrier curves after the $(d-1)$st cut, and delete every ordered incidence $(p,q)$ whose target $q$ is assigned to a curve $Y$ with $\overline{\pi_pY}\subseteq C_p$; we call this the \emph{global terminal deletion}. Then one of the following configurations occurs.
 \begin{enumerate}
 \item A core of positive relative size is covered.
 \item Two sequences of non-core pieces have a common dyadic width
@@ -233,12 +224,10 @@ $s$, the same limiting profile, and an ordered product covered in one orientatio
 tending to infinity, both $o(\log B)$, the same limiting profile, and such a positively covered ordered product.
 \end{enumerate}
 In the common outermost window $s=\log B$, the two factors may instead be the same pool of pieces in a shrinking profile bin. That pool has size $n\ge N\sqrt\delta$, is the union of $\exp(o(s))$ pieces, and retains all the preceding degree, mass, regularity, and product-testing conclusions to exponential accuracy.  All selected incidences may be required to lie on physical lines containing at most $B^{o(1)}$ sample points.
-
-The global terminal deletion means the following.  Whenever a target point was assigned to its carrier curve after the $(d-1)$st cut, its projection from the center is not a curve contained in the center's directional family.
 \end{proposition}
 
 \begin{proof}
-Assign each point of every non-core piece to one of its carrier curves after the $(d-1)$st cut.  Omit assignments to nonreal lines. Such a line contains at most one real point, so the omitted fraction in a piece is at most
+In the global assignment, points are not assigned to nonreal lines. Such a line contains at most one real point, so the omitted fraction in a piece is at most
 \[
  \frac{e_{d-1}\exp(o(s))}{n}
  =D_d^{-1}\exp(o(s))=o(1),
@@ -247,11 +236,11 @@ using~\eqref{eq:prof-balance}.  This is uniform over pieces.  Every point is ass
 
 If the core has positive relative size, the cone over a directional family has degree $O(E)$ and dimension at most two. The core's isolation equations, restricted to its components, and B\'ezout bound its intersections with the core by $O(EL^2)$ per center.  This is $o(N)$, so neither orientation can cover a positive fraction of the core pairs.  This resolves the first alternative.  Otherwise discard the core.
 
-Here are details of the remaining selection, including the order of the limits.  First fix a precision $1/h$, and partition the compact space of normalized drop lists and values of $s/\log B\in[0,1]$ into finitely many bins of that diameter. Also bin the dyadic index modulo an integer tending to infinity with $h$.  Two independent random retained points fall in one common bin with probability bounded below by a positive constant depending only on $h$.  Thus the relative uncovered probability conditional on this agreement tends to zero for fixed $h$. Select a pair of pieces with small relative uncovered probability, and pass to an orientation containing at least half the covered pairs.  Now let $h$ tend to infinity sufficiently slowly with the sample index.  This standard diagonal choice retains conditional coverage while making the profiles and normalized widths converge to the same limits.
+For the remaining selection, first fix a precision $1/h$, and partition the compact space of normalized cut-time lists and values of $s/\log B\in[0,1]$ into finitely many bins of that diameter. Also bin the dyadic index modulo an integer tending to infinity with $h$.  Two independent random retained points fall in one common bin with probability bounded below by a positive constant depending only on $h$.  Thus the relative uncovered probability conditional on this agreement tends to zero for fixed $h$. Select a pair of pieces with small relative uncovered probability, and pass to an orientation containing at least half the covered pairs.  Now let $h$ tend to infinity sufficiently slowly with the sample index.  This standard diagonal choice retains conditional coverage while making the profiles and normalized widths converge to the same limits.
 
 The selected dyadic indices are either equal on a subsequence, or their difference tends to infinity, by their congruence condition.  In the latter case the width ratio tends to infinity. Their normalized widths have the same limit, so that limit must be zero.  This proves the two window alternatives.
 
 There is a useful refinement at the outermost window.  If its total mass tends to zero, discard it before the selection.  If its mass is bounded below on a subsequence, work only there. For each fixed precision choose a largest profile bin and use its pool as both factors.  It has a fixed positive mass at that precision, and its relative uncovered fraction tends to zero. In the diagonal choice increase precision slowly enough that its mass is at least $N\sqrt\delta$ and $N\exp(-o(\log B))$.  This is possible because $\delta\to0$. Each constituent piece has size $N\exp(-o(s))$ uniformly, so there are only $\exp(o(s))$ of them.  Their profiles differ by $o(1)$, and the conclusions for pooled families follow from \cref{prop:prof-regularity} and \cref{lem:prof-product-testing}.
 
-Finally, Szemer\'edi--Trotter, with a generic planar projection, makes the fraction of ordered pairs on lines of occupancy above a threshold $H$ arbitrarily small as $H\to\infty$: summing its dyadic rich-line estimate gives $O(N^2/H+N h_{\max})$, and the proper-flat bound gives $h_{\max}=o(N)$.  At each fixed selection precision first choose $H$ large enough for its conditioning probability.  Increase the precision sufficiently slowly that $H\le B^{o(1)}$ and all the preceding conditional errors still vanish.  This is compatible with the outer-pool mass condition. All constants and precisions are fixed before taking each asymptotic limit; the final diagonal sequence merely combines these finitely specified requirements.
+Finally, \cref{thm:ci-st} makes the fraction of ordered pairs on lines of occupancy above a threshold $H$ arbitrarily small as $H\to\infty$: summing its dyadic rich-line estimate gives $O(N^2/H+N h_{\max})$, and the proper-flat bound gives $h_{\max}=o(N)$.  At each fixed selection precision first choose $H$ large enough for its conditioning probability.  Increase the precision sufficiently slowly that $H\le B^{o(1)}$ and all the preceding conditional errors still vanish.  This is compatible with the outer-pool mass condition.
 \end{proof}

@@ -1,17 +1,9 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
-\section{The sparse-cones assertion}\label{sec:sparse-cones}
+\section{Proof of the sparse-cones theorem}\label{sec:sparse-cones}
 
-We retain the contradiction hypotheses, including the lower-dimensional induction bounds and their proper-flat consequences.  For $p\in\mathbb{R}^d$ and $y\ne p$, write $\pi_p(y)=[y-p]$. A directional curve family is a finite family of curves in $\mathbb{P}^{d-1}$; membership means membership in its union, and its total degree is the sum of the component degrees.
+This section proves \cref{thm:sc-theorem}. We work in the regime~\eqref{eq:red-regime}, with the flat bounds of \cref{lem:red-flat-caps}, and suppose that directional curve families $C_p$ as in \cref{thm:sc-theorem} exist. \Cref{prop:prof-pair-selection} reduces the problem to three configurations. The positive-mass core is already contradictory. For two pieces in a common window, we compare the restriction ranks of the labels of covered pairs: a lower bound propagated through the scale profile (\cref{lem:sc-common-rank}) against the upper bound coming from the covering curves. The comparison has a strict margin except at the outermost endpoint, which is treated by lifting covering curves to physical curves (\cref{subsec:sc-outer}). For two pieces in separated windows, the comparison is made one center at a time, using the projection depth bounds of \cref{subsec:dep-section}; the remaining zero-margin plateau is treated in \cref{subsec:sc-last-plateau}.
 
-\begin{theorem}\label{thm:sc-theorem}
-Along a sequence with $M=o(A)$, there cannot be families $C_p$, one for each $p\in P$, of irreducible projective curves, each spanning projective dimension at most two, such that
-\[
- \deg C_p\le E=\delta N/A,\qquad \delta\to0,
-\]
-and $1-o(1)$ of the unordered pairs $\{p,q\}$ satisfy $\pi_p(q)\in C_p$ or $\pi_q(p)\in C_q$.
-\end{theorem}
-
-Suppose these data exist. Apply the results of \cref{sec:profiles}. The positive-mass core alternative is already contradictory. We must treat a common window and two widely separated windows. The selected covered incidences retain the global terminal deletion and the light-line restriction in \cref{prop:prof-pair-selection}. For the common-window rank estimate we will also use auxiliary graphs of arbitrary ordered pairs $(p,q)$ with $p\ne q$ on the same selected point sets. That estimate will be proved without a coverage or light-line hypothesis.
+The selected covered incidences retain the global terminal deletion and the light-line restriction of \cref{prop:prof-pair-selection}.
 
 We use affine charts of the label map
 \begin{equation}\label{eq:sc-label-map}
@@ -23,7 +15,7 @@ For each finite family under discussion, these charts may be chosen to contain a
 
 Consider two pieces with width $s$ and the same limiting profile, or the outermost pool allowed by \cref{prop:prof-pair-selection}. Use $D_i,e_j,\sigma$ from~\eqref{eq:prof-profile-functions}. For an ordered graph $\Gamma$ on these pieces, write $H(T)=H_{\psi(\Gamma)}(T)$ for the restriction rank of its labels.
 
-We first make the passage from carrier pairs to product images precise. The same construction will be used in the rank argument and, with one fixed choice of parameters, at the outermost endpoint.  Its last estimate applies to every later choice of image subfamily.
+The next lemma passes from carrier pairs to product images. It is used both in the rank argument and, with one fixed choice of parameters, at the outermost endpoint.
 
 \begin{lemma}
 \label{lem:sc-retained-products}
@@ -69,7 +61,7 @@ We prove the uniform subfamily estimate while keeping these same lists. Images b
  \sum_{Y:\,(X,Y)\in\mathcal{R},\ Z_{X,Y}=Z}t_x(Y)
  \le \exp(\varepsilon s).
 \]
-For a general $x$, the point-projection formula gives $\deg Y-\operatorname{mult}_xY=t_x(Y)d_Z$. The multiplicity is zero unless $X=Y$.  In that case $x$ is smooth and the multiplicity is one; a coincident flat pair was deleted as tangential. Consequently $\deg Y\le2t_x(Y)d_Z$ for every target in this sum.
+For a general $x$, the point-projection formula gives $\deg Y-\mult_xY=t_x(Y)d_Z$. The multiplicity is zero unless $X=Y$.  In that case $x$ is smooth and the multiplicity is one; a coincident flat pair was deleted as tangential. Consequently $\deg Y\le2t_x(Y)d_Z$ for every target in this sum.
 
 Choose $k$ general affine hyperplanes in the source coordinates.  They meet $X$ in $\deg X$ points of the preceding open set.  Then choose $k$ general hyperplanes in the direction coordinates; on each complete fiber they give $d_Z$ points, with multiplicity.  The choices can be made so all these points lie in the selected label chart and avoid intersections between distinct images.  The resulting mixed section of $Z$ therefore has $\deg X\,d_Z$ points.  The $2k$ blockwise hyperplanes are also affine linear equations in the full label space.  Their homogenizations restrict to linear equations on the ordinary projective closure of $Z$, where all the counted affine points are isolated intersections.  The isolated-intersection form of B\'ezout bounds their total multiplicity by the ordinary degree, even if the same equations have additional components at infinity. Applying this to a reduced image subfamily and summing the preceding map-degree bound gives
 \[
@@ -78,7 +70,7 @@ Choose $k$ general affine hyperplanes in the source coordinates.  They meet $X$ 
  \le C_d\exp(\varepsilon s)
        \deg\bigl(\bigcup_{Z\in\mathcal{J}}Z\bigr).
 \]
-Multiplying the two weight bounds in \eqref{eq:sc-retained-carrier-weights} proves \eqref{eq:sc-retained-image-mass}.  No further generic-depth deletion is made when $\mathcal{J}$ is chosen.
+Multiplying the two weight bounds in \eqref{eq:sc-retained-carrier-weights} proves \eqref{eq:sc-retained-image-mass}.
 \end{proof}
 
 \begin{lemma}\label{lem:sc-common-rank}
@@ -88,7 +80,7 @@ Let $\Gamma\subset\{(p,q)\in S_x\times S_y:p\ne q\}$ be any dense graph on the s
  \sigma(b)^2\min\left(1,\frac{T_s(b)}{D_1D_2}\right)
  \exp(-o(s)).
 \end{equation}
-The convention is a lower limit after dividing the logarithm by $s$; in particular it permits any prescribed fixed positive logarithmic tolerance, uniformly for dense subgraphs.
+The factor $\exp(-o(s))$ is understood as in \cref{sec:profiles}, uniformly over dense subgraphs.
 \end{lemma}
 
 \begin{proof}
@@ -96,30 +88,29 @@ On the initial full-dimensional interval, \cref{lem:prof-product-testing}, or it
 
 On a positive-dimensional plateau after $j\ge1$ cuts put $k=d-j$.  Choose a physical regularity time between the start of this plateau and the current testing time $b$. When $k<d-1$, apply \cref{lem:sc-retained-products} with any fixed $\varepsilon>0$.  When $k=d-1$, apply \cref{prop:prof-regularity} to the union of the two physical families, discard its rank-failure and nonreal-flat points, and assign each survivor to its unique carrier from its original path.  Use the same supported extension to the original point sets before product testing, and pool equal retained carriers with their assigned masses.  The fixed tangent-flat argument and the proper-flat cap then discard carrier pairs generically tangent at either endpoint. In both cases the point and carrier-pair losses remove only a negligible fraction of the graph, and every remaining complete product image $\overline{\psi(X\times Y)}$ has dimension $2k$. Product testing forces these complete images into the testing-degree envelope at almost all remaining graph pairs.
 
-For this fixed envelope, choose one irreducible envelope component containing each distinct complete image occurring at those surviving pairs.  Let the pairs with that image inherit its choice.  Group all envelope components by dimension and count each surviving pair in the group of its chosen component; components receiving no pairs remain in the degree of their group.  Every chosen component has dimension at least $2k$, so some dimension $h\ge2k$ group carries a positive fraction of the graph.  Write $a$ for its degree and $\Gamma'$ for the graph portion it carries.
+For this fixed envelope, choose one irreducible component containing each distinct complete image occurring at those surviving pairs. Since these images have dimension $2k$, there is an $h\ge2k$ such that the pairs whose chosen component has dimension $h$ form a positive fraction $\Gamma'$ of the graph (see the remark after \cref{lem:poly-propagation}).
 
-If $h\ge2k+1$, the Hilbert bounds give
+If $h\ge2k+1$, part~(i) of \cref{lem:poly-propagation} gives
 \[
- H(T)\gtrsim aT^h,\qquad
- H_{\psi(\Gamma')}(T')\lesssim a(T'+1)^h.
+ H(T)\gtrsim\Bigl(\frac{T}{T'+1}\Bigr)^hH_{\psi(\Gamma')}(T')\qquad(T'<T).
 \]
-Borrow~\eqref{eq:sc-label-rank} from a time just before the cut starting this plateau.  The required right side grows with exponent at most $2k+1$ within the plateau, so growth with exponent $h$ suffices.  Endpoint approximation costs an arbitrarily small fixed multiple of $s$ in the logarithm.
+Borrow~\eqref{eq:sc-label-rank} for $\Gamma'$ from a time just before the cut starting this plateau. The required right side grows with exponent at most $2k+1$ within the plateau, so growth with exponent $h$ suffices. Endpoint approximation costs an arbitrarily small fixed multiple of $s$ in the logarithm.
 
-It remains to bound $a$ when $h=2k$.  Each image assigned to this group is an irreducible $2k$-fold contained in its chosen irreducible $2k$-dimensional envelope component, and therefore equals that component. If $k=d-1$, necessarily $j=1$, and the projection of a generic target hypersurface from a generic source point fills direction space.  For each source carrier $X$ the product image is thus $X\times\mathbb{P}^{d-1}$ in these label coordinates.  A positive mass of pairs requires a positive source mass.  The carrier mass budget therefore gives
+If $h=2k$, part~(ii) of \cref{lem:poly-propagation} shows that the images carrying $\Gamma'$ are components of the envelope and that $H(T)\gtrsim aT^{2k}$, where $a$ is the degree of their union. It remains to bound $a$ from below. If $k=d-1$, then $j=1$, and the projection of a generic target hypersurface from a generic source point fills direction space.  For each source carrier $X$ the product image is thus $X\times\mathbb{P}^{d-1}$ in these label coordinates.  A positive mass of pairs requires a positive source mass.  The carrier mass budget therefore gives
 \[
  a\gtrsim e_1\exp(-o(s))=D_1\exp(-o(s)).
 \]
-The resulting rank $D_1T^{2d-2}\exp(-o(s))$ is sufficient: on this plateau $T\le D_2$ to exponential accuracy and
+The resulting rank bound $D_1T^{2d-2}\exp(-o(s))$ is sufficient: on this plateau $T\le D_2$ to exponential accuracy and
 \[
  D_1^2T^{2d-2}\min(1,T/(D_1D_2))
  \le D_1T^{2d-2}.
 \]
 
-Now suppose $k<d-1$.  The images assigned to this group represent a positive amount of assigned product mass, since they carry $\Gamma'$.  Apply \eqref{eq:sc-retained-image-mass} to this subfamily. Its degree is at most $a$, so
+Now suppose $k<d-1$. The images carrying $\Gamma'$ represent a positive proportion of the assigned product mass, so \eqref{eq:sc-retained-image-mass} gives
 \[
  a\gtrsim e_j^2\exp(-\varepsilon s-o(s)).
 \]
-Since $\varepsilon$ is arbitrary, $a\ge e_j^2\exp(-o(s))$. The Hilbert lower bound now gives $H(T)\ge e_j^2T^{2k}\exp(-o(s))$, which is stronger than~\eqref{eq:sc-label-rank} on this plateau.
+Since $\varepsilon$ is arbitrary, $a\ge e_j^2\exp(-o(s))$, and hence $H(T)\ge e_j^2T^{2k}\exp(-o(s))$, which is stronger than~\eqref{eq:sc-label-rank} on this plateau.
 
 These alternatives propagate through the finitely many distinct cut times.  If the first boundary has degree $\exp(o(s))$ and there is no earlier testing time of degree at least one, use rank one there; the required boundary value is itself $\exp(o(s))$.  This also handles several simultaneous first cuts.  Every borrowed graph portion has fixed positive density after passage to a subsequence, so the induction applies to it as asserted.
 \end{proof}
@@ -133,9 +124,9 @@ Near the last cut, $\sigma(b)$ is $N$ within an arbitrarily small logarithmic to
  \min\left(\frac{A}{\delta D_d},
             \frac{A}{\delta D_1D_2}\right).
 \end{equation}
-The second term has a strict positive $s$-scale margin because $b_1+b_2<0$.  The first does also unless $s=\log B$ and $b_d=1$: if the common window is not outermost, $s\le\tfrac12\log B$, whereas in the outermost window its margin is $1-b_d$. Choosing a fixed testing time sufficiently close to the final cut therefore gives a contradiction in every other case. No comparison between $\delta$ and an uncontrolled $\exp(o(s))$ factor has been made.
+The second term has a strict positive $s$-scale margin because $b_1+b_2<0$.  The first does also unless $s=\log B$ and $b_d=1$: if the common window is not outermost, $s\le\tfrac12\log B$, whereas in the outermost window its margin is $1-b_d$. Choosing a fixed testing time sufficiently close to the final cut therefore gives a contradiction in every other case, without comparing $\delta$ with an uncontrolled factor $\exp(o(s))$.
 
-\subsection{The outermost endpoint}
+\subsection{The outermost endpoint}\label{subsec:sc-outer}
 
 Assume now $s=\log B$ and $b_d=1$.  Use the common pool supplied by \cref{prop:prof-pair-selection}; initially its size $n_0$ satisfies
 \begin{equation}\label{eq:sc-outer-pool}
@@ -188,22 +179,22 @@ For the fixed $\mathcal{R}$ and $U$ above, there is a subfamily $\mathcal{R}_{\r
 \begin{proof}
 Put $T_i=T_s(t_i)$ and form
 \[
- V=\operatorname{Env}_{T_0}(U).
+ V=\Env_{T_0}(U).
 \]
 For each distinct image $Z\subset U$, choose once an irreducible component $W(Z)$ of $V$ containing the whole image.  Every assigned pair represented by $Z$ inherits that choice.  Since $\dim Z=2k$, a chosen component has dimension at least $2k$; equality implies $W(Z)=Z$.
 
 We first show that the images assigned to larger components represent only $o(n^2)$ product mass.  Otherwise, after taking a subsequence, some dimension $h\ge2k+1$ group represents a fixed positive normalized mass. Form an auxiliary graph $\Lambda_h$ from all actual ordered pairs in those assigned products, omitting the diagonal where $\psi$ is undefined. Disjointness of the assignments makes its size equal to that product mass before the omission, and the diagonal has at most $n$ pairs. Thus $\Lambda_h$ is dense in $S\times S$.  This graph is independent of the covered graph $\Gamma$; the arbitrary-graph scope of \cref{lem:sc-common-rank} applies to it. Every label of $\Lambda_h$ lies in the chosen dimension-$h$ component containing its complete product image.
 
-Write $a_h$ for the total degree of the dimension-$h$ component group of $V$, including components receiving no images.  Its upper Hilbert bound at an earlier degree $T'$ controls $H_{\psi(\Lambda_h)}(T')$, while its lower envelope bound gives $H_V(T_0)\gtrsim a_hT_0^h$.  Borrow the common-window label rank at a time just before $\beta$, with the fixed endpoint tolerance chosen above.  If $\beta=-1$ and no earlier testing degree is at least one, use the rank-one boundary convention in \cref{lem:sc-common-rank}; then all $j$ earlier cut times equal $-1$ and the required boundary rank is one to exponential accuracy. On the final plateau $\sigma(b)=e_jT_s(b)^k$.  Propagating with $h\ge2k+1$ therefore gives
+Part~(i) of \cref{lem:poly-propagation}, applied with $Y=U$ and with the labels of $\Lambda_h$, which lie in the union of the $h$-dimensional components of $V$, gives $H_U(T_0)\gtrsim(T_0/(T'+1))^hH_{\psi(\Lambda_h)}(T')$ for $T'<T_0$. Borrow the common-window label rank at a time just before $\beta$, with the fixed endpoint tolerance chosen above.  If $\beta=-1$ and no earlier testing degree is at least one, use the rank-one boundary convention in \cref{lem:sc-common-rank}; then all $j$ earlier cut times equal $-1$ and the required boundary rank is one to exponential accuracy. On the final plateau $\sigma(b)=e_jT_s(b)^k$.  Propagating with $h\ge2k+1$ therefore gives
 \[
- H_V(T_0)\ge e_j^2T_0^{2k}
+ H_U(T_0)\ge e_j^2T_0^{2k}
  \min\left\{\frac{T_0}{T_s(\beta)},
              \frac{T_0}{D_1D_2}\right\}
        \exp(-\xi s-o(s)),
 \]
-where the fixed $\xi>0$ can be smaller than both gaps specified after \eqref{eq:sc-outer-time-choice}.  The two factors have normalized logarithms $t_0-\beta$ and $t_0-(1+b_1+b_2)$, respectively, so the lower bound has a strict positive margin.  But envelope equality and the upper Hilbert bound on the pure $2k$-dimensional family $U$ give
+where the fixed $\xi>0$ can be smaller than both gaps specified after \eqref{eq:sc-outer-time-choice}.  The two factors have normalized logarithms $t_0-\beta$ and $t_0-(1+b_1+b_2)$, respectively, so the lower bound has a strict positive margin.  But the upper Hilbert bound~\eqref{eq:poly-hilbert-upper} for the pure $2k$-dimensional family $U$ gives
 \[
- H_V(T_0)=H_U(T_0)\le C e_j^2T_0^{2k}\exp(o(s)).
+ H_U(T_0)\le C e_j^2T_0^{2k}\exp(o(s)).
 \]
 This contradiction proves the claimed product-mass deletion.
 
@@ -230,8 +221,9 @@ If $k\ge2$, every remaining physical carrier spans dimension at least $k+2$ by t
 span the $(c'-1)$-dimensional annihilator of $T_r+\mathbb{C}v$. Indeed, they lie in that annihilator, and choosing one row with nonzero value on $v$ expresses every row combination annihilating $v$ in their span.  The two projected tangent spaces are unequal exactly when the combined row spans for $r=p,q$ have rank at least $c'$.  Their $c'\times c'$ minors are polynomials of degree $O(T_s(\tau))$.  Choose a generic combination nonzero on every retained product, and apply product testing once more to remove its actual zeros.  All these tests fit in the interval reserved below $t_2$.  Since $s=\log B$ and $t_2<1$, their degrees and the common label-equation degrees are at most $B^{2-c}$ for some fixed $c>0$.  This proves the lemma.
 \end{proof}
 
-Restrict $\Gamma$ by the carrier-pair and actual-pair deletions in \cref{lem:sc-outer-regularity}.  It still has $\gtrsim n^2$ pairs.
+Restrict $\Gamma$ by the carrier-pair and actual-pair deletions in \cref{lem:sc-outer-regularity}.  It still has $\gtrsim n^2$ pairs. We show that every row of $\Gamma$ has only $o(n)$ pairs, which is a contradiction.
 
+\paragraph{Covering curves outside the label equations.}
 Fix a center $p\in S$.  If a component $\gamma$ of $C_p$ is not contained in the specialized common label equations, choose one such equation nonzero on $\gamma$.  B\'ezout bounds its intersections with $\gamma$ by $O(\deg\gamma\,B^{2-c})$.  Summing over these components gives $O(EB^{2-c})$ directions.  Each supporting physical line has at most $B^{o(1)}$ sample points, by the light-line restriction on $\Gamma$. The corresponding target fraction is therefore at most
 \[
  C\frac{EB^{2-c+o(1)}}{n}
@@ -239,13 +231,16 @@ Fix a center $p\in S$.  If a component $\gamma$ of $C_p$ is not contained in the
 \]
 This is uniform in $p$, so discarding all these incidences costs $o(n^2)$.
 
+\paragraph{Lifting the covering curves.}
 For a remaining component $\gamma\subset C_p$, take a marked pair $(p,q)$ in the graph with $\pi_p(q)\in\gamma$.  Let $X,Y$ be its unique physical carriers.  Near this label the common equations give a smooth $2k$-fold $W$, and $\psi:X\times Y\to W$ has full differential rank at $(p,q)$.  The analytic inverse function theorem therefore gives a local biholomorphism.  On the affine open containing $q$ where $\pi_p$ is regular, consider the algebraic preimage $Y\cap\pi_p^{-1}(\gamma)$. Because $\psi$ records the source coordinate, its local inverse identifies the reduced analytic germ of this preimage at $q$ with the germ of $\gamma$ at $\pi_p(q)$.  That germ is pure one-dimensional.  Algebraic and analytic local dimensions agree over $\mathbb{C}$, so an algebraic irreducible component of the preimage containing any selected inverse branch is a curve through $q$.  Let $C$ be its closure in $Y$.  The selected branch projects nonconstantly to $\gamma$; hence $\overline{\pi_pC}=\gamma$, since $\gamma$ is irreducible.
 
+\paragraph{Curve carriers.}
 If $k=1$, this curve is the target carrier $Y$ itself.  The identity with the global terminal assignment established above now gives $\overline{\pi_pY}=\gamma\subset C_p$, exactly an incidence removed by \cref{prop:prof-pair-selection}.  This resolves $k=1$.
 
+\paragraph{Carriers of dimension at least two.}
 Suppose $k\ge2$.  For each remaining marked pair over $\gamma$, choose one such irreducible lift, and pool repeated physical curves.  Retain its carrier pair $(X,Y)\in\mathcal{R}_{\rm sm}$.  The physical minor test $g_{\rm ph}(q)$ and the label and tangent tests are nonzero at its marked point, so their restrictions are nonzero on the lift and hold on a nonempty open part of it.  Choose one general direction on $\gamma$, common to this finite family, avoiding the exceptional loci, branch values, and images of intersections between distinct lifts.  Each lift then contributes its generic map degree in distinct roots, and roots from distinct lifts are also distinct.
 
-There can be at most one such root in total.  At their common label the same label equations are smooth of dimension $2k$ and contain every complete product image attached to these lifts.  All products use the same source carrier $X$: it is the unique member of the full physical family at $p$.  If two roots $q',z'$ were distinct, the first product would have full differential rank at $(p,q')$, and the complete second product would also lie in the same local label system.  The particular-pair assertion of \cref{lem:geo-secants} would then give
+We claim that there is at most one such root in total.  At their common label the same label equations are smooth of dimension $2k$ and contain every complete product image attached to these lifts.  All products use the same source carrier $X$: it is the unique member of the full physical family at $p$.  If two roots $q',z'$ were distinct, the first product would have full differential rank at $(p,q')$, and the complete second product would also lie in the same local label system.  The particular-pair assertion of \cref{lem:geo-secants} would then give
 \[
  \overline{T_pX}\subseteq\overline{T_{q'}Y}
  \quad\text{in }\mathbb{C}^d/\mathbb{C}(q'-p).
@@ -256,18 +251,16 @@ Both spaces have dimension $k$ by the two tangent-injectivity tests, so they wou
        \deg(C\longrightarrow\gamma)\le1.
 \end{equation}
 
-Finally, each lift loses at most half its physical degree under projection. If $p\in C\subset Y$, uniqueness for the full original physical family at $p$ forces $Y=X$.  The carrier $X$ is smooth at $p$, and the marked point $q\in C$ has $q-p\notin T_pX$ by the source tangent test. \Cref{cor:poly-tangent-projection} therefore gives $\operatorname{mult}_pC\le\deg C/2$.  If $p\notin C$, the multiplicity is zero.  In both cases the point-projection formula yields
+Finally, each lift loses at most half its physical degree under projection. If $p\in C\subset Y$, uniqueness for the full original physical family at $p$ forces $Y=X$.  The carrier $X$ is smooth at $p$, and the marked point $q\in C$ has $q-p\notin T_pX$ by the source tangent test. \Cref{cor:poly-tangent-projection} therefore gives $\mult_pC\le\deg C/2$.  If $p\notin C$, the multiplicity is zero.  In both cases the point-projection formula yields
 \[
  \deg\gamma\,\deg(C\to\gamma)
- =\deg C-\operatorname{mult}_pC\ge\tfrac12\deg C.
+ =\deg C-\mult_pC\ge\tfrac12\deg C.
 \]
 Together with \eqref{eq:sc-lift-map-degree}, this bounds the total degree of the lifts over $\gamma$ by $2\deg\gamma$.  Every remaining target in the row lies on a chosen lift.  The physical curve bound in \cref{lem:poly-separators}, summed over $\gamma\subset C_p$, bounds their number by $CEM$.  But
 \[
  \frac{EM}{n}\le C\sqrt\delta\,\frac MA\longrightarrow0.
 \]
 Every remaining row thus has $o(n)$ partners, contradicting the surviving $\gtrsim n^2$ graph.  This resolves the common outermost endpoint.
-
-To treat separated windows, we next bound the projected degree at the actual source centers.
 
 \input{sections/depth}
 
@@ -307,11 +300,11 @@ This has a strict positive margin near the first cut, since $b_1<0$.
 
 On a plateau of dimension $l$, consider the testing-degree envelope of the directions to the current row subset.  For each fixed assigned target carrier whose projection is not contained in this envelope, a generic linear combination of its pulled-back equations is a proper cut on that carrier.  The combination can be chosen simultaneously for the finite carrier list.  Use a slightly later interior time for the fixed pullback and pooling costs.  Every counted target on such a carrier lies in the cut.  The individual-cut conclusion of \cref{prop:prof-regularity} therefore removes only $o(|P_y|)$ such targets, uniformly in the center and the envelope.  Hence the complete projection of the assigned carrier is contained in the envelope at almost all remaining counted targets.
 
-For this fixed envelope, choose one irreducible component containing each distinct projected carrier occurring at those targets, and let the targets inherit the choice for their projected carrier.  Group all envelope components by dimension, counting targets by these choices; components receiving no targets remain in the degree of their group.  Some group of dimension $h\ge l$ carries a fixed positive fraction of the target mass.
+For this fixed envelope, choose one irreducible component containing each distinct projected carrier occurring at those targets. As explained after \cref{lem:poly-propagation}, there is an $h\ge l$ such that the targets whose chosen component has dimension $h$ carry a fixed positive fraction of the target mass.
 
-If $h>l$, that group borrows the preceding bound with growth exponent $h\ge l+1$.  This preserves the required growth exponent of $\sigma T$ on the plateau.  Approximate the preceding endpoint closely enough that the lost logarithmic tolerance is a small fraction of the existing $c$.
+If $h>l$, part~(i) of \cref{lem:poly-propagation} lets these targets borrow the bound from the preceding plateau with growth exponent $h\ge l+1$. This preserves the required growth exponent of $\sigma T$ on the plateau. Approximate the preceding endpoint closely enough that the lost logarithmic tolerance is a small fraction of the existing $c$.
 
-If $h=l$, each projected carrier assigned to this group equals its chosen envelope component, since both are irreducible of dimension $l$. The projected degree lower bound~\eqref{eq:sc-projected-degree-interface} and the envelope Hilbert bound give
+If $h=l$, part~(ii) of \cref{lem:poly-propagation} shows that the projected carriers of these targets are components of the envelope, and together with the projected degree bound~\eqref{eq:sc-projected-degree-interface} it gives
 \[
  H(T)\gtrsim T^l e_j/R\,\exp(-o(s)).
 \]
@@ -332,7 +325,7 @@ For directions covered by $C_p$ the upper bound is
 \end{equation}
 If the strict margin reaches the last endpoint, choose a fixed time just below it with $\sigma(b)/N\ge\exp(-c s/2)$ to exponential accuracy.  \eqref{eq:sc-strict-rank} and~\eqref{eq:sc-row-upper} then have a ratio tending to infinity, at least $\delta^{-1}\exp(c s/3)$ for large indices.  This contradicts the positive density of covered rows.
 
-\subsection{The final curve plateau for narrower centers}
+\subsection{The final curve plateau for narrower centers}\label{subsec:sc-last-plateau}
 
 At the remaining zero-margin endpoint, all but $o(|P_y|)$ of the covered targets in each typical row will have their fixed assigned terminal curve project onto a component of the covering family $C_p$.  These are exactly the incidences excluded by the global terminal deletion.
 
@@ -342,13 +335,13 @@ The only remaining case has $v/s\to0$ and a final one-dimensional target plateau
 \]
 Put $\eta=b_{\rm eq}-b_0>0$, $T_0=T_s(b_0)$, and $T_1=T_s(b_{\rm eq})=T_0\exp(\eta s)$.  Fix $0<\varepsilon<\eta$. Include this tolerance for the final plateau in the finite depth batch, and use the typical-center set for the combined batch.  Its deletion is made before the envelopes below are chosen.  Apply the preceding rank argument with this combined finite batch; its bounds then hold for every fixed positive-density restriction.  Only now, for each typical center, let
 \[
- V_p=\operatorname{Env}_{T_0}(C_p)
+ V_p=\Env_{T_0}(C_p)
 \]
 be the envelope of the entire directional family, not just of its observed incidences.  Its testing rank is at most $CE(T_0+1)$.
 
-First, a component group of $V_p$ of dimension $h\ge2$ cannot contain covered targets of mass at least $\rho|P_y|$ for any fixed $\rho>0$.  Indeed take that actual subset and borrow its strict rank bound from just before the final plateau.  The Hilbert bounds for the envelope group propagate this with exponent $h\ge2$, exactly the required exponent of $\sigma T$ on a one-dimensional plateau.  At $b_0$ sufficiently close to $b_d$ it contradicts~\eqref{eq:sc-row-upper}. If their target mass were not $o(|P_y|)$ uniformly over the typical centers, a subsequence would supply one such fixed $\rho$ and contradict this bound on the same typical-center set.  Thus we may discard all actual labels on the larger components at a cost of $o(|P_y|)$ per row, including labels at their intersections with curves; we do not try to cut those intersections by equations of possibly excessive degree.
+First, a component group of $V_p$ of dimension $h\ge2$ cannot contain covered targets of mass at least $\rho|P_y|$ for any fixed $\rho>0$.  Indeed, take that actual subset and borrow its strict rank bound from just before the final plateau. Part~(i) of \cref{lem:poly-propagation}, with $Y=C_p$, propagates this bound with exponent $h\ge2$, exactly the required exponent of $\sigma T$ on a one-dimensional plateau.  At $b_0$ sufficiently close to $b_d$ it contradicts~\eqref{eq:sc-row-upper}. If their target mass were not $o(|P_y|)$ uniformly over the typical centers, a subsequence would supply one such fixed $\rho$ and contradict this bound on the same typical-center set.  Thus we may discard all actual labels on the larger components at a cost of $o(|P_y|)$ per row, including labels at their intersections with curves; we do not try to cut those intersections by equations of possibly excessive degree.
 
-Let $\mathcal{F}_p$ be the family of every one-dimensional irreducible component of $V_p$, whether or not it is already represented by an assigned target projection.  We will impose common equations on this whole family so that they also contain any covering component through a surviving label.  The envelope Hilbert lower bound for its entire one-dimensional component group and the rank upper bound imply
+Let $\mathcal{F}_p$ be the family of every one-dimensional irreducible component of $V_p$, whether or not it is already represented by an assigned target projection.  We will impose common equations on this whole family so that they also contain any covering component through a surviving label.  Part~(ii) of \cref{lem:poly-propagation} and the rank upper bound for $C_p$ imply
 \begin{equation}\label{eq:sc-last-family-degree}
  \deg\mathcal{F}_p=O(E).
 \end{equation}
@@ -375,5 +368,5 @@ The regularity lemma supplies one polynomial $g_p$ of degree $O(T_1)$, a linear 
 At a surviving covered label, take a component $\gamma$ of $C_p$ through it.  Since $C_p\subset V_p$, this curve lies in a component of $V_p$.  That component cannot have larger dimension, by the preceding exclusion.  Hence $\gamma$ is a member of $\mathcal{F}_p$.  The common equations have full rank at the label, so this member equals the projected member of $\mathcal{F}_p$ through the same label. That member is the projection of the persistent assigned terminal curve. Thus this curve projects onto $\gamma\subset C_p$, exactly the terminal incidence removed in \cref{prop:prof-pair-selection}, a contradiction.
 
 \begin{proof}[Proof of \cref{thm:sc-theorem}]
-The profile-pair selection exhausts the possibilities. A positive core is impossible by its isolation degree. The common-window rank bound contradicts coverage except at the outermost endpoint, where the lift argument gives the contradiction.  For separated windows, strict row rank propagation contradicts coverage except on the final narrow-center curve plateau, which the preceding argument resolves by common regularity and terminal deletion.  Thus the proposed almost-complete sparse-cone coverage cannot exist.
+By \cref{prop:prof-pair-selection}, one of three configurations occurs, and a covered core of positive relative size was excluded in its proof. In a common window, comparing~\eqref{eq:sc-label-rank} with~\eqref{eq:sc-common-upper} gives a contradiction except at the outermost endpoint, which was excluded in \cref{subsec:sc-outer}. In separated windows, \cref{lem:sc-separated-rank} and~\eqref{eq:sc-row-upper} give a contradiction except on the final one-dimensional plateau with narrower centers, which was excluded in \cref{subsec:sc-last-plateau}. Hence the directional curve families $C_p$ cannot exist.
 \end{proof}

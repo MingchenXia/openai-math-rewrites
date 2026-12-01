@@ -1,18 +1,18 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
 \subsection{Projection depth for separated windows}\label{subsec:dep-section}
 
-We retain the notation and contradiction regime \eqref{eq:red-regime}. Let $P_x,P_y$ be the two pieces selected by \cref{prop:prof-pair-selection}, in separated windows of widths $v$ and $s$, respectively. Thus $v,s\to\infty$, both are $o(\log B)$, and either $v/s\to0$ or $v/s\to\infty$. The limiting normalized drop profile is the same for both pieces. Before using the target plateaux, omit from $P_y$ the points left unassigned by the global terminal assignment in \cref{prop:prof-pair-selection}. Its proof bounds their number by $o(|P_y|)$ uniformly over the pieces, so this removes $o(|P_x||P_y|)$ ordered pairs. Continue to write $P_y$ for the retained target set. It has size $N\exp(-o(s))$ and inherits the profile conclusions, since it is a $(1-o(1))$ fraction of the selected piece. The proposition below uses this retained $P_y$.
+In separated windows the rank comparison is made one center at a time, and requires a lower bound for the degree of the projections of the target carriers from a typical center. This subsection proves that bound. Let $P_x,P_y$ be the two pieces selected by \cref{prop:prof-pair-selection}, in separated windows of widths $v$ and $s$, respectively. Thus $v,s\to\infty$, both are $o(\log B)$, and either $v/s\to0$ or $v/s\to\infty$. The two pieces have the same limiting profile. Before using the target plateaux, omit from $P_y$ the points left unassigned by the global terminal assignment in \cref{prop:prof-pair-selection}. Its proof bounds their number by $o(|P_y|)$ uniformly over the pieces, so this removes $o(|P_x||P_y|)$ ordered pairs. Continue to write $P_y$ for the retained target set. It has size $N\exp(-o(s))$ and inherits the profile conclusions, since it is a $(1-o(1))$ fraction of the selected piece. The proposition below uses this retained $P_y$.
 
 For the target piece write
 \[
  D_i=B\exp(b_i s),\quad e_j=\prod_{i\le j}D_i,
  \quad l=d-j,
 \]
-and consider a positive-dimensional plateau after at least one drop. The path equations defining its current system have degrees $B\exp(O(s))$. For this plateau, fix one containing $l$-dimensional carrier for each point of $P_y$. On the final one-dimensional plateau use its carrier from the global terminal assignment. Pool repeated carriers and denote the resulting family by $\mathcal{Y}$, with disjoint assigned target sets of masses $n_Y$. Thus $\sum_{Y\in\mathcal{Y}}n_Y=|P_y|$. All later incidence and list restrictions use this fixed assignment. Our objective is a lower bound for the degree of the distinct projected components carrying any fixed positive fraction of target mass.  Several components may share a projected image, and each projection may have degree greater than one.  We control this combined multiplicity after deleting negligible incidence mass.
+and consider a positive-dimensional plateau after at least one cut. The path equations defining its current system have degrees $B\exp(O(s))$. For this plateau, fix one containing $l$-dimensional carrier for each point of $P_y$. On the final one-dimensional plateau use its carrier from the global terminal assignment. Pool repeated carriers and denote the resulting family by $\mathcal{Y}$, with disjoint assigned target sets of masses $n_Y$. Thus $\sum_{Y\in\mathcal{Y}}n_Y=|P_y|$. All later incidence and list restrictions use this fixed assignment. We bound from below the degree of the distinct projected components carrying any fixed positive fraction of target mass. Several components may share a projected image, and each projection may have degree greater than one; we control this combined multiplicity after deleting negligible incidence mass.
 
 Give a center--component incidence $(p,Y)$ normalized weight $n_Y/(|P_x||P_y|)$.  The weight of a collection is thus the probability that a uniformly chosen center and a uniformly chosen assigned target point determine an incidence in that collection.
 
-We use the following precise interpretation of exponential accuracy. An assertion with a factor $\exp(o(s))$ in a lower bound means that for every fixed $\epsilon>0$ it holds with the smaller factor $\exp(-\epsilon s)$ for all sufficiently large members of the sequence, after the stated vanishing-mass deletions. All finite choices of plateaux, density constants, and positive logarithmic tolerances can be imposed simultaneously.
+Factors $\exp(\pm o(s))$ are understood as in \cref{sec:profiles}, after the stated vanishing-mass deletions; finitely many choices of plateaux, density constants, and logarithmic tolerances can be imposed simultaneously.
 
 \begin{proposition}
 \label{prop:dep-projected-degree}
@@ -50,12 +50,12 @@ for every subcollection $\mathcal{A}$. Since $\sum_i b_i=0$ and $|P_y|=N\exp(-o(
 
 Every $Y\in\mathcal{Y}$ is an irreducible component of the fixed target path locus, by the component argument at the start of the proof of \cref{prop:prof-regularity}. Larger components elsewhere remain in the target equations.
 
-Projection from $p$ can drop the dimension of $Y$ only if its generic fiber is a line. For a fixed general smooth $y\in Y$, this puts $p$ in the proper affine tangent flat $y+T_yY$. The flat cap makes the proportion of such centers at most $B^{-c_0+o(1)}$, uniformly for each $Y$. Also, \cref{cor:poly-high-multiplicity} puts centers where $\operatorname{mult}_pY>\deg(Y)/2$ in a hypersurface of bounded degree. The initial full-dimensional no-capture property of the center piece makes their proportion $o(1)$: its initial cutoff is $B^{1+o(1)}$, well above every bounded degree. Average both conclusions with weights $n_Y/|P_y|$. They remove only $o(1)$ of the center--component incidence mass.
+Projection from $p$ can drop the dimension of $Y$ only if its generic fiber is a line. For a fixed general smooth $y\in Y$, this puts $p$ in the proper affine tangent flat $y+T_yY$. The flat cap makes the proportion of such centers at most $B^{-c_0+o(1)}$, uniformly for each $Y$. Also, \cref{cor:poly-high-multiplicity} puts centers where $\mult_pY>\deg(Y)/2$ in a hypersurface of bounded degree. The initial full-dimensional no-capture property of the center piece makes their proportion $o(1)$: its initial cutoff is $B^{1+o(1)}$, well above every bounded degree. Average both conclusions with weights $n_Y/|P_y|$. They remove only $o(1)$ of the center--component incidence mass.
 
 At every retained incidence, the point-projection formula gives
 \begin{equation}\label{eq:dep-projection-formula}
  t_p(Y)\deg\overline{\pi_pY}
-       =\deg Y-\operatorname{mult}_pY
+       =\deg Y-\mult_pY
        \ge\tfrac12\deg Y,
 \end{equation}
 where $t_p(Y)$ is the generic map degree. For a fixed $p$, group components having the same projected image $Z$ and define their depth to be the sum of their map degrees. If all retained groups have depth at most $R\exp(\eta s)$, then any subcollection of degree $a$ has projected degree at least
@@ -67,7 +67,7 @@ Thus it suffices to bound depth after negligible weighted incidence deletions. F
 Whenever the deleted incidence mass is $\alpha=o(1)$, Markov's inequality leaves all but $\sqrt\alpha$ of the centers with deleted target mass at most $\sqrt\alpha$. Every later subcollection of fixed positive mass still has positive mass after this deletion. This is the uniformity mechanism in the proposition. No union bound over the possible subcollections will be needed.
 
 \paragraph{The first-cut bound.}
-Use the system at the first plateau after a drop. Its equations have degrees at most $D_1\exp(o(s))$, and every current descendant is contained in this first system. The regularity conclusion of \cref{prop:prof-regularity} makes its relevant carrier unique and smooth at all but $o(|P_y|)$ assigned target points. For each such point $q$, centers $p$ in its affine tangent flat form a $B^{-c_0+o(1)}$ fraction of the source piece.
+Use the system on the plateau after the first cut. Its equations have degrees at most $D_1\exp(o(s))$, and every current descendant is contained in this first system. The regularity conclusion of \cref{prop:prof-regularity} makes its relevant carrier unique and smooth at all but $o(|P_y|)$ assigned target points. For each such point $q$, centers $p$ in its affine tangent flat form a $B^{-c_0+o(1)}$ fraction of the source piece.
 
 If, for a center and a current descendant $Y$, the generic joining ray were contained in the first system, then the same containment holds for every point of $Y$ where the ray is defined, by polynomial identity. At an assigned regular point $q$ the line would lie locally in its unique first carrier, so its direction would be tangent there. The preceding averaging therefore discards all such center--descendant incidences at negligible mass. On every other generic ray at least one first-system equation restricts nontrivially. Its degree bounds the number of distinct intersections with all current target components by $D_1\exp(o(s))$. In characteristic zero, the generic fibers defining the map degrees consist of distinct points. This proves the depth bound for \eqref{eq:dep-first-R}. Only regularity of the carrier is used here; the original path equations need not themselves have full Jacobian rank.
 
@@ -97,7 +97,7 @@ Divide \eqref{eq:dep-narrow-root-count} by $|P_x|$. Its value, to the stated acc
 The fixed root adds only one; $R=B^{1+o(1)}\to\infty$. For every fixed logarithmic slack $\eta>0$, Markov's inequality bounds the proportion of centers whose depth at this $Y$ exceeds $R\exp(\eta s)$ by $\exp(-\eta s+o(s))$. Weighted averaging in $Y$, followed by the row deletion already described, proves \eqref{eq:dep-narrow-R}.
 
 \paragraph{Centers in the wider window: the generic lists.}
-Suppose $v/s\to\infty$, $b_{j+1}>0$, and $l<d-1$. Choose an interior center plateau just to the right of zero, before the first strictly positive center drop. Its carrier dimension is
+Suppose $v/s\to\infty$, $b_{j+1}>0$, and $l<d-1$. Choose an interior center plateau just to the right of zero, before the first strictly positive center cut time. Its carrier dimension is
 \[
  k=\#\{i:b_i>0\}\ge l,
  \qquad k<d.
@@ -179,9 +179,9 @@ for large $B$. If both forms vanish, $S(p)=0$ and the rank decrease is $\rho\ge 
 We have shown that depth exceeding $r$ forces a matrix rank decrease of at least $r/2$.  It remains to turn this into a proper polynomial cut of degree $B\exp(O(s))$, to which center no-capture applies.
 
 \paragraph{Multiplicity compression and the center no-capture bound.}
-Choose a $\rho$-square minor $Q(x)$ nonzero generically on $X$. It has degree at most $2L^2$ and has ambient multiplicity at least $r/2$ at every excessive actual center. For clarity, at such a center the selected submatrix has rank at most $\rho-r/2$. Constant invertible row and column operations put its value into rank normal form. At least $\lceil r/2\rceil$ rows then have every entry in the ambient maximal ideal at $p$, so every determinant term belongs to its $\lceil r/2\rceil$-th power. No smoothness of $X$, or agreement between ambient generic rank and generic rank on $X$, is needed for this conclusion.
+Choose a $\rho$-square minor $Q(x)$ of $S(x)$ which is not identically zero on $X$. It has degree at most $2L^2$. At every excessive actual center $p$ we have $\operatorname{rank}S(p)\le\rho-\lceil r/2\rceil$, so \cref{lem:poly-matrix-multiplicity} shows that $Q$ vanishes to order at least $r/2$ at $p$; this needs no smoothness of $X$.
 
-Choose a test point of $X$ at which $Q$ is nonzero. The multiplicity compression lemma, \cref{lem:poly-compression}, produces a polynomial which vanishes at all these excessive centers, is nonzero at the test point, and has degree
+Choose a test point of $X$ at which $Q$ is nonzero. The compression lemma, \cref{lem:poly-compression}, produces a polynomial which vanishes at all these excessive centers, is nonzero at the test point, and has degree
 \[
  O(L^2/r)=B\exp(O(s)).
 \]
@@ -189,7 +189,3 @@ It is consequently a proper cut on $X$. For each fixed $Y$, these cuts can be ch
 
 On the remaining incidences, every group in the retained part of $\mathcal{Y}_{X(p)}$ at $p$ has depth at most $r$. Deleting further targets cannot increase depth. Apply the row deletion and \eqref{eq:dep-depth-to-degree}. Since rounding $r$ costs a factor $1+o(1)$, this proves \eqref{eq:dep-wide-R} and completes the proof of the proposition.
 \end{proof}
-
-\begin{remark}\label{rem:dep-uniformity-remark}
-The proof bounds incidence mass before discarding centers. It does not claim a uniform depth estimate for every individual original target at every center. The conclusion needed later is that, after one fixed deletion, every target subcollection of fixed positive row mass satisfies the projected-degree bound. This permits adaptive choices such as the family on which later regularity equations fail. It also explains why no bound on the number of target components enters a union bound.
-\end{remark}

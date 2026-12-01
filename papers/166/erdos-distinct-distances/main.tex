@@ -24,6 +24,9 @@
 \definecolor{figureblue}{RGB}{223,234,246}
 \definecolor{figuregray}{RGB}{242,244,247}
 \setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{.4\baselineskip plus .1\baselineskip}{-.5em}{\normalfont\itshape}}
+\makeatother
 
 \DeclareMathOperator{\Env}{Env}
 \DeclareMathOperator{\mult}{mult}

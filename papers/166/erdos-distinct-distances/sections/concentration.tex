@@ -2,7 +2,7 @@
 \section{Uniform concentration of evaluation flats}
 \label{sec:evaluation-flat-concentration}
 
-We prove the algebraic estimate used twice in the distance argument.  Its constant is uniform in the scale parameter.  The distinction between the two versions below is essential: the global family has a cardinality bound, whereas a family inside one of its flats need not have one.
+This appendix proves the concentration theorem used twice in \cref{subsec:red-concentration}: once for the family of pair flats, and once inside a single pair flat. Its constant does not depend on the scale parameter $A$. The two settings (a) and (b) below differ in an essential way: the global family has a cardinality bound, whereas the family of neighbor flats inside one flat need not.
 
 Throughout this section, varieties are reduced complex algebraic varieties.  The degree of an affine variety means the degree of its projective closure; the degree of a pure-dimensional union is the sum of the degrees of its irreducible components.  Constants denoted by $C_e$ may change from line to line and depend only on $e$.
 
@@ -13,7 +13,7 @@ Let $E$ be a complex vector space of dimension $e\geq3$, and write
 \]
 An element $z\in S$ is regarded as a skew map $E\to E^*$.  Set
 \[
- \mathcal{Q}=\{[v:y]\in\mathbf{P}(E\oplus E^*):y(v)=0\}.
+ \mathcal{Q}=\{[v:y]\in\mathbb{P}(E\oplus E^*):y(v)=0\}.
 \]
 For $\lambda=[v:y]\in\mathcal{Q}$ with $v\ne0$, define
 \begin{equation}
@@ -23,7 +23,7 @@ For $\lambda=[v:y]\in\mathcal{Q}$ with $v\ne0$, define
 \end{equation}
 Evaluation at $v$ maps $S$ onto the $r$-dimensional annihilator of $v$. Consequently $F_\lambda$ is a nonempty affine $s_0$-flat, with direction $K_v=\bigwedge^2(E/\mathbb{C}v)^*$.  Distinct parameters give distinct flats.  The common radical of the forms in $K_v$ is exactly $\mathbb{C}v$, since the quotient has dimension at least two and every nonzero vector in it is detected by an alternating form. Thus the direction of the flat recovers $[v]$. After normalizing $v$, any point $z$ of the flat recovers $y=zv$.
 
-A maximal projective linear subspace of $\mathcal{Q}$ is a $\mathbf{P}^r$.  Equivalently, it is the projectivization of an $e$-dimensional totally isotropic subspace for the quadratic form $(v,y)\mapsto y(v)$.
+A maximal projective linear subspace of $\mathcal{Q}$ is a $\mathbb{P}^r$.  Equivalently, it is the projectivization of an $e$-dimensional totally isotropic subspace for the quadratic form $(v,y)\mapsto y(v)$.
 
 \begin{theorem}
 \label{thm:conc-theorem}
@@ -31,7 +31,7 @@ Fix $C_0\geq1$.  Let $A\geq1$ and let $\mathcal{P}$ be a finite set of distinct 
 \begin{enumerate}
 \item[(i)] For every $\lambda\in\mathcal{P}$ there is a homogeneous polynomial
       of positive degree at most $C_0A$ which is nonzero at $\lambda$ and zero at every other member of $\mathcal{P}$.
-\item[(ii)] Every projective $\mathbf{P}^r\subset\mathcal{Q}$ contains at most
+\item[(ii)] Every projective $\mathbb{P}^r\subset\mathcal{Q}$ contains at most
       $C_0A^{r-1}$ members of $\mathcal{P}$.
 \end{enumerate}
 There is a constant $C=C(e,C_0)$ such that
@@ -51,7 +51,7 @@ for irreducible proper affine varieties $V\subset S$, in either of these setting
 
 For $h=0$, an irreducible variety containing an $s_0$-flat must equal that flat, so it contains at most one member of the family.  In (a) the ambient endpoint $h=r$ is supplied by the cardinality assumption.  As a useful consequence of (b), a nonzero polynomial of degree $D\leq C_0A$ contains at most $CDA^{r-1}$ of the flats in its zero set: apply \eqref{eq:conc-bound} to its irreducible hypersurface components and sum their degrees.
 
-The proof first obtains approximate equations and regular defining equations (\cref{thm:aci-theorem} and \cref{lem:conc-regularity}), then recovers controlled families of actual rulings (\cref{lem:conc-rulings}). \Cref{prop:conc-degree} bounds their degree and identifies the maximal-isotropic exception. \Cref{subsec:conc-uniform-completion} closes the resulting finite system of inequalities with constants independent of $A$.
+The proof has three parts. Walsh's approximate complete intersections (\cref{thm:aci-theorem}) and the regular equations of \cref{lem:conc-regularity} describe $V$ by equations of controlled degree. From these equations, the flats contained in $V$ are recovered through their tangent directions, by boundedly many \emph{ruling incidences} (\cref{lem:conc-rulings}). \Cref{prop:conc-degree} bounds the degrees of the corresponding parameter varieties and shows that the only parameter varieties of excess dimension are maximal isotropic subspaces. Finally, \cref{subsec:conc-uniform-completion} combines the two alternatives (low-degree or high-degree description) in a finite system of inequalities whose solution has constants independent of $A$.
 
 We normalize the number of flats contained in a variety by its degree, following Walsh's concentration parameters \cite[Section~1.1, definition of $\mathcal{D}_m$]{walsh2023}.  The controlled-ruling strategy and the isotropic exception are closely related to the three-dimensional rigid-motion analysis of Tidor, Yu, and Zakharov \cite[Sections~5--6]{tidoryuzakharov2026}.  Here the ruling geometry is that of evaluation flats of alternating forms in arbitrary fixed dimension; the required degree bound and exceptional-family classification are proved in full below.
 
@@ -63,7 +63,7 @@ We use the isolated-intersection form of B\'ezout, with local multiplicities, an
 
 \begin{lemma}
 \label{lem:conc-separators}
-Under the separator assumption of \cref{thm:conc-theorem}, an irreducible projective variety $Y\subset\mathbf{P}(E\oplus E^*)$ of dimension $a$ contains at most
+Under the separator assumption of \cref{thm:conc-theorem}, an irreducible projective variety $Y\subset\mathbb{P}(E\oplus E^*)$ of dimension $a$ contains at most
 \[
  C_{e,C_0}\deg(Y)A^a
 \]
@@ -71,12 +71,7 @@ sample parameters.  The variety $Y$ need not be contained in $\mathcal{Q}$.
 \end{lemma}
 
 \begin{proof}
-Induct on $a$.  The assertion for $a=0$ says that a point contains at most one sample parameter.  Otherwise, if $Y\cap\mathcal{P}\ne\varnothing$, choose $\lambda\in Y\cap\mathcal{P}$ and a separator $q$ for it.  Since $q(\lambda)\ne0$, the section $Y\cap Z(q)$ is proper, and it contains all the other counted parameters.  Its components have dimension $a-1$ and total degree at most $C_0A\deg Y$.  Applying the induction hypothesis to those components gives
-\[
- |Y\cap\mathcal{P}|
- \leq 1+C_{a-1}C_0\deg(Y)A^a.
-\]
-The initial $1$ is absorbed because $A\geq1$ and $\deg Y\geq1$. There are only boundedly many possible dimensions.
+Apply \cref{lem:poly-separator-count} in $\mathbb{P}(E\oplus E^*)$, with $L=C_0A$.
 \end{proof}
 
 \begin{lemma}
@@ -101,7 +96,7 @@ Put $P=I(V)$ and consider the regular local ring
 \]
 Its dimension is $c$.  Because $V$ is an isolated component of the common zero set at its generic point, $J=(f_1,\ldots,f_c)R$ is $\mathfrak{m}$-primary.  Its generators form a parameter sequence, which is regular because $R$ is Cohen--Macaulay \cite[Tags~00OQ, 00NQ, and 02JN]{stacksproject}. We first bound the length of $R/J$ by a dimensional constant.
 
-Write $k=\dim V$.  A general projective linear projection of $\overline V$ to $\mathbf{P}^k$, with center in the hyperplane at infinity disjoint from $\overline V$, is finite and has degree $\deg V$.  Finiteness follows because a positive-dimensional projective fiber would meet its hyperplane lying in the projection center. Restricting to the affine chart and changing affine coordinates gives base coordinates $t_1,\ldots,t_k$ and complementary coordinates $w_1,\ldots,w_c$.  Over $F=\mathbb{C}(t_1,\ldots,t_k)$, the generic fiber of $V$ is a closed point of $\mathbb{A}^c_F$ with residue field $K$, where $[K:F]=\deg V$.  Localizing $F[w_1,\ldots,w_c]$ at that point gives the same ring $R$.
+Write $k=\dim V$.  A general projective linear projection of $\overline V$ to $\mathbb{P}^k$, with center in the hyperplane at infinity disjoint from $\overline V$, is finite and has degree $\deg V$.  Finiteness follows because a positive-dimensional projective fiber would meet its hyperplane lying in the projection center. Restricting to the affine chart and changing affine coordinates gives base coordinates $t_1,\ldots,t_k$ and complementary coordinates $w_1,\ldots,w_c$.  Over $F=\mathbb{C}(t_1,\ldots,t_k)$, the generic fiber of $V$ is a closed point of $\mathbb{A}^c_F$ with residue field $K$, where $[K:F]=\deg V$.  Localizing $F[w_1,\ldots,w_c]$ at that point gives the same ring $R$.
 
 After extending $F$ to an algebraic closure, this point splits into $[K:F]$ points, since the extension is separable.  The sum of their local intersection multiplicities for the equations $f_i$ is $[K:F]\operatorname{length}_R(R/J)$.  They are isolated common zeros; other components of the system do not affect their isolated B\'ezout bound \cite[Theorem~12.3 and Example~12.3.1]{Ful}. The equations $f_i$ define hypersurfaces in regular local ambient rings, so these factors are Cohen--Macaulay and the isolated complete-intersection multiplicity equals the quotient length; see \cite[Example~12.3.7(ii)--(iii)]{Ful} for this identification and its Cohen--Macaulay hypothesis.  Hence
 \begin{equation}
@@ -240,29 +235,29 @@ Finally fix one incidence and a nonempty fiber of \eqref{eq:conc-parameter-map}.
 \subsection{Degree bounds and exceptional parameter families}
 \label{subsec:conc-deg-section}
 
-The ruling construction bounds the number of incidences and the degree of the set removed from $V$. For an incidence with $j=0$, its projective parameter closure $\Lambda$ has dimension $h$, so \cref{lem:conc-separators} counts at most $C\deg(\Lambda)A^h$ sample parameters. A bound $\deg\Lambda\le C_e\deg V$ would therefore give the scale required by \cref{thm:conc-theorem}. When $j=1$, the parameter variety has dimension $h+1$, and the separator bound alone would cost one extra factor of $A$. The next proposition proves that this case has $h=r-1$ and that the parameter variety is a maximal isotropic $\mathbf{P}^r\subset\mathcal{Q}$, where assumption (ii) gives the required $O(A^{r-1})$ bound. The projective incidence bundle constructed below gives the degree estimate and the tangent constraint used to classify this exceptional case.
+The ruling construction bounds the number of incidences and the degree of the set removed from $V$. For an incidence with $j=0$, its projective parameter closure $\Lambda$ has dimension $h$, so \cref{lem:conc-separators} counts at most $C\deg(\Lambda)A^h$ sample parameters. A bound $\deg\Lambda\le C_e\deg V$ would therefore give the scale required by \cref{thm:conc-theorem}. When $j=1$, the parameter variety has dimension $h+1$, and the separator bound alone would cost one extra factor of $A$. The next proposition proves that this case has $h=r-1$ and that the parameter variety is a maximal isotropic $\mathbb{P}^r\subset\mathcal{Q}$, where assumption (ii) gives the required $O(A^{r-1})$ bound. The projective incidence bundle constructed below gives the degree estimate and the tangent constraint used to classify this exceptional case.
 
 \begin{proposition}
 \label{prop:conc-degree}
 Let $V\subsetneq S$ be irreducible of dimension $k=s_0+h$, where $1\le h<r$, and let $\Gamma$ be a ruling incidence provided by \cref{lem:conc-rulings}.  Write $j\in\{0,1\}$ for the dimension of its fibers over the working open subset $\Omega\subset V$. Let $\Lambda$ be the projective closure of its parameter image
 \[
  (z,v)\longmapsto[v:zv]
- \quad\hbox{in}\quad
- \mathcal{Q}=\{[v:y]\in\mathbf{P}(E\oplus E^*):y(v)=0\}.
+ \quad\text{in}\quad
+ \mathcal{Q}=\{[v:y]\in\mathbb{P}(E\oplus E^*):y(v)=0\}.
 \]
 Then
 \[
  \dim\Lambda=h+j,
  \qquad \deg\Lambda\le C_e\deg V.
 \]
-If $j=1$, then $h=r-1$ and $\Lambda$ is a linear $\mathbf{P}^r\subset\mathcal{Q}$, hence a maximal isotropic projective subspace.
+If $j=1$, then $h=r-1$ and $\Lambda$ is a linear $\mathbb{P}^r\subset\mathcal{Q}$, hence a maximal isotropic projective subspace.
 \end{proposition}
 
 \begin{proof}
 The fibers of the parameter map are the nonempty sets $F_\lambda\cap\Omega$, of dimension $s_0$, whereas $\dim\Gamma=k+j$.  The fiber dimension theorem therefore gives $\dim\Lambda=h+j$.  We prove the degree estimate and the assertion for $j=1$ in turn.
 
 \paragraph{Compactifying the parameter space.}
-On $\mathbf{P}(E)$, let $L=\mathcal{O}_{\mathbf{P}(E)}(-1)$ be the tautological line bundle and put $Q=(E\otimes\mathcal{O})/L$.  Evaluation of a skew form on the line $L$ gives the exact sequence
+On $\mathbb{P}(E)$, let $L=\mathcal{O}_{\mathbb{P}(E)}(-1)$ be the tautological line bundle and put $Q=(E\otimes\mathcal{O})/L$.  Evaluation of a skew form on the line $L$ gives the exact sequence
 \begin{equation}
  0\longrightarrow K\longrightarrow S\otimes\mathcal{O}
  \longrightarrow Q^*\otimes L^*\longrightarrow0,
@@ -273,9 +268,9 @@ Indeed, the value of a skew form on $L$ is a map from $L$ to its annihilator $L^
 
 All projective bundles below parametrize lines.  Consider
 \begin{equation}
- B=\mathbf{P}\bigl(\mathcal{O}\oplus Q^*\otimes L^*\bigr)
-   \simeq\mathbf{P}(L\oplus Q^*),
- \qquad \rho:B\longrightarrow\mathbf{P}(E).
+ B=\mathbb{P}\bigl(\mathcal{O}\oplus Q^*\otimes L^*\bigr)
+   \simeq\mathbb{P}(L\oplus Q^*),
+ \qquad \rho:B\longrightarrow\mathbb{P}(E).
  \label{eq:conc-deg-parameter-bundle}
 \end{equation}
 The second presentation is obtained by tensoring the first bundle with $L$.  We use the line convention of \cite[Section~3.1 and Example~3.1.1]{Ful}.  Since $L\oplus Q^*$ is a subbundle of the trivial bundle with fiber $E\oplus E^*$, it induces a morphism $\mu:B\to\mathcal{Q}$.  Explicitly, write a point in the first presentation as $(L,[t:\psi])$, with $\psi:L\to L^\perp$.  For any nonzero $v\in L$,
@@ -285,11 +280,11 @@ The second presentation is obtained by tensoring the first bundle with $L$.  We 
 \end{equation}
 Both rescaling $(t,\psi)$ and replacing $v$ by another generator of $L$ leave this point unchanged.  Its quadratic value is zero because $\psi(v)$ annihilates $v$.
 
-Over $\mathcal{Q}^\circ=\{[v:y]\in\mathcal{Q}:v\ne0\}$, the inverse to $\mu$ recovers $L=\mathbb{C}v$ and $[1:\psi]$, where $\psi(v)=y$.  Thus $\mu$ is an isomorphism over this open set.  A boundary point $[0:y]$ has fiber $\mathbf{P}(\ker y)$: its preimages have $t=0$, and $L$ can be any line annihilated by $y$.
+Over $\mathcal{Q}^\circ=\{[v:y]\in\mathcal{Q}:v\ne0\}$, the inverse to $\mu$ recovers $L=\mathbb{C}v$ and $[1:\psi]$, where $\psi(v)=y$.  Thus $\mu$ is an isomorphism over this open set.  A boundary point $[0:y]$ has fiber $\mathbb{P}(\ker y)$: its preimages have $t=0$, and $L$ can be any line annihilated by $y$.
 
 Let $\mathcal{T}=\mathcal{O}_B(-1)$ be the tautological line in the \emph{first} presentation of \eqref{eq:conc-deg-parameter-bundle}, and set
 \[
- a=\rho^*c_1\bigl(\mathcal{O}_{\mathbf{P}(E)}(1)\bigr),
+ a=\rho^*c_1\bigl(\mathcal{O}_{\mathbb{P}(E)}(1)\bigr),
  \qquad b=c_1(\mathcal{T}^*),
  \qquad \ell=\mu^*c_1\bigl(\mathcal{O}_{\mathcal{Q}}(1)\bigr).
 \]
@@ -314,9 +309,9 @@ It is a vector bundle of rank $s_0+1$, with exact sequence
  \longrightarrow\mathcal{T}\longrightarrow0.
  \label{eq:conc-deg-incidence-bundle}
 \end{equation}
-Its inclusion in the trivial bundle defines a morphism $\mathbf{P}(\mathcal{U})\to\mathbf{P}(\mathbb{C}\oplus S)$. The pullback of the hyperplane class under this morphism is
+Its inclusion in the trivial bundle defines a morphism $\mathbb{P}(\mathcal{U})\to\mathbb{P}(\mathbb{C}\oplus S)$. The pullback of the hyperplane class under this morphism is
 \[
- \xi=c_1\bigl(\mathcal{O}_{\mathbf{P}(\mathcal{U})}(1)\bigr).
+ \xi=c_1\bigl(\mathcal{O}_{\mathbb{P}(\mathcal{U})}(1)\bigr).
 \]
 For a parameter represented by $(L,[1:\psi])$, choose $v\in L\setminus\{0\}$ and write $y=\psi(v)$. The projective fiber maps isomorphically to
 \begin{equation}
@@ -332,7 +327,7 @@ Thus no boundary parameter occurs over an affine point $[1:z]$.
 
 Lift the parameter image of $\Gamma$ to $B$ using the isomorphism over $\mathcal{Q}^\circ$, and denote its reduced irreducible closure by $\widetilde\Lambda$.  The map $\mu:\widetilde\Lambda\to\Lambda$ is birational.  Put
 \[
- X=\mathbf{P}(\mathcal{U}|_{\widetilde\Lambda}),
+ X=\mathbb{P}(\mathcal{U}|_{\widetilde\Lambda}),
  \qquad \pi:X\longrightarrow\widetilde\Lambda.
 \]
 The variety $X$ is irreducible and has dimension $s_0+h+j=k+j$.  The point coordinate and the lifted parameter give an embedding of $\Gamma$ as a locally closed subset of $X$: in its normalized direction chart the inverse recovers the original pair $(z,v)$.  Since the dimensions agree, this subset is dense and contains a dense open subset of $X$. The projective point map on $X$ therefore has image exactly $\overline V$.  More explicitly, its image is closed by properness; density shows that it is contained in the closure of the point image of $\Gamma$, and dominance of $\Gamma\to\Omega$ gives the opposite inclusion.  We obtain a surjective morphism
@@ -344,16 +339,16 @@ The variety $X$ is irreducible and has dimension $s_0+h+j=k+j$.  The point coord
 Here and below we also use $a,b,\ell$ for their restrictions and pullbacks to the varieties on which they occur.
 
 \paragraph{The degree of a generic point fiber.}
-Fix an affine $z\in S$.  By \eqref{eq:conc-deg-boundary}, the full incidence over $[1:z]$, before restriction to $\widetilde\Lambda$, has parameters $[v:zv]$ with $v\ne0$, and is isomorphic to $\mathbf{P}(E)$. On this projective space $\ell$ is the ordinary hyperplane class: the map $[v]\mapsto[v:zv]$ is induced by an injective linear map $E\to E\oplus E^*$.
+Fix an affine $z\in S$.  By \eqref{eq:conc-deg-boundary}, the full incidence over $[1:z]$, before restriction to $\widetilde\Lambda$, has parameters $[v:zv]$ with $v\ne0$, and is isomorphic to $\mathbb{P}(E)$. On this projective space $\ell$ is the ordinary hyperplane class: the map $[v]\mapsto[v:zv]$ is induced by an injective linear map $E\to E\oplus E^*$.
 
 Choose a dense open subset $X^\circ\subset X$ lying in the lift of $\Gamma$.  Every component of its complement has dimension at most $k+j-1$.  A component which dominates $V$ therefore has generic fiber dimension at most $j-1$; a component which does not dominate $V$ is absent over a general point.  The complement cannot supply a top-dimensional component of the generic fiber of $f$.
 
-When $j=0$, the generic fiber thus consists of at most $C_e$ points, as does the fiber of $\Gamma\to\Omega$.  When $j=1$, the generic fiber of $\Gamma\to\Omega$ is an affine line of normalized vectors.  Its closure in $\mathbf{P}(E)$ is a projective line, of degree one against $\ell$, and this is the only top-dimensional generic fiber component of $f$. These components have multiplicity one.  Indeed, the fibers on the dense open ruling incidence are smooth: its projection is finite \'etale or a smooth affine-line family.  This determines the generic multiplicity of each component, which cannot be changed by a complement of smaller fiber dimension.
+When $j=0$, the generic fiber thus consists of at most $C_e$ points, as does the fiber of $\Gamma\to\Omega$.  When $j=1$, the generic fiber of $\Gamma\to\Omega$ is an affine line of normalized vectors.  Its closure in $\mathbb{P}(E)$ is a projective line, of degree one against $\ell$, and this is the only top-dimensional generic fiber component of $f$. These components have multiplicity one.  Indeed, the fibers on the dense open ruling incidence are smooth: its projection is finite \'etale or a smooth affine-line family.  This determines the generic multiplicity of each component, which cannot be changed by a complement of smaller fiber dimension.
 
 If $d_\Gamma$ denotes the degree of the geometric generic fiber against $\ell^j$, we have proved
 \begin{equation}
  d_\Gamma\le C_e,
- \qquad d_\Gamma=1\quad\hbox{when }j=1.
+ \qquad d_\Gamma=1\quad\text{when }j=1.
  \label{eq:conc-deg-fiber-degree}
 \end{equation}
 Proper pushforward and the projection formula, applied to fundamental cycles, now give
@@ -376,7 +371,7 @@ For projective bundles of lines, the projective bundle formula is
 \end{equation}
 This formula applies equally to a vector bundle on a singular base \cite[Sections 3.1--3.3]{Ful}.  We compute it before restriction to $\widetilde\Lambda$.
 
-Dualizing the tautological sequence on $\mathbf{P}(E)$ and tensoring by $L^*=\mathcal{O}(1)$ gives
+Dualizing the tautological sequence on $\mathbb{P}(E)$ and tensoring by $L^*=\mathcal{O}(1)$ gives
 \[
  0\longrightarrow Q^*(1)
  \longrightarrow E^*\otimes\mathcal{O}(1)
@@ -466,7 +461,7 @@ If $p=\dim A_*$, then $\dim B_*=r-p$ and $\dim H_*=p$.  The plane $\Theta$ defin
 The map in \eqref{eq:conc-deg-skew-pencil} is the identity on $B_*$.  On taking the quotient by this subspace, the determinant condition is precisely
 \begin{equation}
  \det\bigl(C-D|_{A_*\times H_*}\bigr)=0
- \qquad\hbox{for every }D\in\bigwedge^2U^*.
+ \qquad\text{for every }D\in\bigwedge^2U^*.
  \label{eq:conc-deg-quotient-pencil}
 \end{equation}
 Here the restriction is regarded as a map $A_*\to H_*^*$. If $p=0$, the original map is the identity on $U^*$, a contradiction.  Thus $p>0$.
@@ -533,9 +528,9 @@ Let $B_0(x,w)=q_0(x+w)-q_0(x)-q_0(w)$ be the polarization. For $w\in L_0$, $q_0(
  \; +\;
  \{w-B_0(x_*,w)f_0:w\in L_0\}.
 \]
-This vector space has dimension $r+1$: the first summand has nonzero $e_0$ coordinate, and the second maps injectively to $L_0$.  Its quadratic form vanishes identically.  Indeed, it vanishes on the displayed affine lift, and homogeneity extends this identity to its linear span.  We have obtained a projective linear $\mathbf{P}^r\subset\mathcal{Q}$ containing a nonempty analytic open subset of the smooth irreducible variety $\Lambda$.
+This vector space has dimension $r+1$: the first summand has nonzero $e_0$ coordinate, and the second maps injectively to $L_0$.  Its quadratic form vanishes identically.  Indeed, it vanishes on the displayed affine lift, and homogeneity extends this identity to its linear span.  We have obtained a projective linear $\mathbb{P}^r\subset\mathcal{Q}$ containing a nonempty analytic open subset of the smooth irreducible variety $\Lambda$.
 
-Such an open subset is Zariski dense, since a proper algebraic subset has smaller dimension and cannot contain a smooth neighborhood.  Hence $\Lambda$ is contained in this $\mathbf{P}^r$, and equality follows from $\dim\Lambda=r$.  This proves the exceptional assertion and completes the proof.
+Such an open subset is Zariski dense, since a proper algebraic subset has smaller dimension and cannot contain a smooth neighborhood.  Hence $\Lambda$ is contained in this $\mathbb{P}^r$, and equality follows from $\dim\Lambda=r$.  This proves the exceptional assertion and completes the proof.
 \end{proof}
 
 
@@ -573,7 +568,7 @@ Suppose first that every description degree $d_i$ is at most $K_hA$. \Cref{lem:c
 \[
  \deg H\leq C_eK_hA.
 \]
-Outside it, there are boundedly many ruling incidences.  For one with $j=0$, \cref{prop:conc-degree} gives a parameter variety of dimension $h$ and degree at most $C_e\deg V$; the separator bound then counts at most $C_{e,C_0}\deg(V)A^h$ parameters on it.  For one with $j=1$, that proposition says $h=r-1$ and the parameter variety is a maximal isotropic $\mathbf{P}^r$.  Assumption (ii) counts at most $C_0A^h$ parameters on it.  Thus all represented flats together cost at most $C_{e,C_0}\deg(V)A^h$.
+Outside it, there are boundedly many ruling incidences.  For one with $j=0$, \cref{prop:conc-degree} gives a parameter variety of dimension $h$ and degree at most $C_e\deg V$; the separator bound then counts at most $C_{e,C_0}\deg(V)A^h$ parameters on it.  For one with $j=1$, that proposition says $h=r-1$ and the parameter variety is a maximal isotropic $\mathbb{P}^r$.  Assumption (ii) counts at most $C_0A^h$ parameters on it.  Thus all represented flats together cost at most $C_{e,C_0}\deg(V)A^h$.
 
 The remaining flats are in $V\cap Z(H)$.  Its components, if any, have dimension $s_0+h-1$ and total degree at most $C_eK_hA\deg V$.  They remain allowed in (b), since they are subsets of the original allowed carrier.  The definition of $R_{h-1}$ gives
 \begin{equation}
@@ -617,7 +612,7 @@ Enlarge $C$ to at least one.  Choose
 Take $K_{r-1}\geq\max(2,C_0+1)$, and successively set $K_h=\kappa K_{h+1}$ for $h=r-2,\ldots,1$.  Define barriers
 \[
  B_h=c_1K_hB_{h-1}\quad(1\leq h<r),
- \qquad B_r=B_0\quad\hbox{in Case (a)}.
+ \qquad B_r=B_0\quad\text{in Case (a)}.
 \]
 For interior indices $h<i<r$,
 \[

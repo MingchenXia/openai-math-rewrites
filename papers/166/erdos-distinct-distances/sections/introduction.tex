@@ -1,34 +1,52 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
 \section{Introduction}\label{sec:introduction}
 
-For a finite set $P\subset\mathbb{R}^d$, let $\Delta(P)$ be the set of distances $|p-q|$ with $p,q\in P$ and $p\ne q$. Erd\H{o}s asked how small $|\Delta(P)|$ can be for a set of given size \cite{erdos1946}.
+For a finite set $P\subset\mathbb{R}^d$, let
+\[
+ \Delta(P)=\{|p-q|:p,q\in P,\ p\ne q\}
+\]
+be the set of distances it determines. Erd\H{o}s asked how small $|\Delta(P)|$ can be for a set of $n$ points \cite{erdos1946}. The grid $\{1,\ldots,t\}^d$ has $n=t^d$ points, and each of its squared distances is an integer between $1$ and $d(t-1)^2$, so it determines fewer than $dn^{2/d}$ distances. In the plane, Guth and Katz proved the almost matching lower bound $cn/\log n$ \cite{guthkatz2015}. We prove the sharp bound in every higher dimension.
 
 \begin{maintheorem}\label{thm:main}
-For every integer $d\ge3$, there is a constant $c_d>0$ such that every finite set $P\subset\mathbb{R}^d$ of $n\ge2$ distinct points satisfies
+For every integer $d\ge3$, there is a constant $c_d>0$ such that every set $P\subset\mathbb{R}^d$ of $n\ge2$ points satisfies
 \[
  |\Delta(P)|\ge c_d n^{2/d}.
 \]
 \end{maintheorem}
 
-This exposition follows \cite{OpenAIMathSource}. The exponent is sharp: the grid $\{1,\ldots,t\}^d$ has $t^d$ points, and every squared distance on it is an integer between $1$ and $d(t-1)^2$. The three-dimensional bound of Tidor, Yu, and Zakharov reaches $n^{2/3-o(1)}$ \cite[Theorem~1.1]{tidoryuzakharov2026}. The constant-factor claim requires control uniform even when the deficit tends to zero more slowly than every negative power of $n$.
+Earlier lower bounds in dimensions $d\ge3$ had exponents strictly smaller than $2/d$; see \cite{AronovPachSharirTardos2004,SolymosiVu2008}. In dimension three, Tidor, Yu, and Zakharov obtained $n^{2/3-o(1)}$ \cite[Theorem~1.1]{tidoryuzakharov2026}. The new point in \cref{thm:main} is the constant factor. A counterexample sequence may have $|\Delta(P)|/n^{2/d}\to0$ more slowly than every negative power of $n$, so the proof cannot afford to lose a factor $n^{o(1)}$ anywhere unless it is compensated by a strict power saving. Where no such saving is available, exact geometric arguments replace the quantitative ones. This requirement accounts for most of the length of the paper.
 
-Suppose the theorem fails, and take the least such dimension $d\geq3$. Along a sequence of counterexamples write $N=|P|$, $B=N^{1/d}$, $A=B^2$, and $M=1+|\Delta(P)|$. Thus $N\to\infty$ and $M/A\to0$. Lower-dimensional estimates and the planar theorem of Guth--Katz control the number of points in each proper affine flat (\cref{sec:reduction,cor:ci-planar-occupancy}).
+\subsection{Strategy}
 
-\subsection{Selecting directions}
-
-For $p\ne q$ put $\pi_p(q)=[q-p]\in\mathbb{P}^{d-1}$. We select a positive fraction of the unordered pairs so that, at each $p$, the retained displacements $q-p$ admit independent evaluation by degree-$\lfloor A\rfloor$ homogeneous polynomials. Failure of the selection would assign to each $p$ a family of projective curves of total degree $o(N/A)$, each spanning at most a projective plane. These curves would cover almost every pair from at least one endpoint (\cref{thm:sc-theorem}).
-
-To exclude this configuration, partition $P$ by the degrees of successive proper hypersurface cuts (\cref{sec:profiles}). Two estimates then compare the ranks of polynomial restriction maps. The covering curves bound the rank above on each direction set. The degree of the components containing the point set bounds the rank below after radial projection. The projection can identify components, so the lower bound uses secant geometry and a separate depth estimate (\cref{sec:geo-section,subsec:dep-section}). At the first and last degree scales, where the general estimate has no strict margin, independent differentials and the deletion of assigned terminal curves give the required bounds (\cref{sec:sparse-cones}).
-
-\subsection{Intersecting flats}
-
-Take a generically rotated copy $Q$ of $P$. For $(p,q)\in P\times Q$ use the affine flat
+Suppose that \cref{thm:main} fails, and let $d\ge3$ be the least dimension in which it fails. There is then a sequence of sets $P\subset\mathbb{R}^d$ with
 \[
- F_{p,q}=\{(Z,c):Z(p+q)/2+c=(p-q)/2\},
- \qquad Z^{\mathsf T}=-Z,\quad c\in\mathbb{C}^d.
+ N=|P|\to\infty,\qquad B=N^{1/d},\qquad A=B^2=N^{2/d},\qquad M=1+|\Delta(P)|=o(A).
 \]
-Join two pairs when both physical segments were selected and their lengths agree. Cauchy--Schwarz gives order at least $N^4/M$ edges. On each $F_{p,q}$, interpolation supplies polynomial separators for its neighbour intersections. The concentration theorem for evaluation flats bounds how many neighbour intersections can lie in a low-degree zero set. An exceptional family corresponds to rich rigid motions. In dimension three, \cref{sec:mot-section} bounds the edges from those motions, so we can delete their edges while retaining a fixed fraction of the graph. In higher dimensions the number of available points already gives the required cap (\cref{sec:evaluation-flat-concentration,sec:reduction}).
+By the minimality of $d$, and by the Guth--Katz theorem for planes, every proper affine flat contains at most $NB^{-c}$ points of $P$, for a fixed $c>0$.
 
-After pruning, sample the remaining flats with one fixed inclusion probability. The global concentration estimate gives a polynomial of degree at most $\lfloor A\rfloor$ that vanishes on the sampled flats and has nonzero restriction to some retained flat. Every retained flat has enough sampled neighbours to contradict the local concentration estimate. This rank comparison is the last part of \cref{sec:reduction}. The use of fixed constants throughout is what gives a lower bound by a positive multiple of $N^{2/d}$.
+\paragraph{Flats and a sampling argument.}
+Following Elekes--Sharir \cite{elekessharir2011} and Guth--Katz, we turn equal distances into intersections of flats. Let $Q=RP$ for a generic rotation $R$. To each pair $(p,q)\in P\times Q$ we attach an affine flat $F_{p,q}$ of dimension $s_0=\binom d2$ in the space of skew forms on $\mathbb{C}^{d+1}$, in such a way that $F_{p,q}$ and $F_{p',q'}$ meet exactly when $|p-p'|=|q-q'|$ (\cref{subsec:red-flats}). Cauchy--Schwarz gives at least $N^4/M$ meeting pairs. After pruning, each of the flats meets at least $cN^2/M$ others, and $N^2/M$ exceeds $A^{d-1}$ by the unbounded factor $A/M$. Two \emph{concentration} estimates for polynomials of degree $D=\lfloor A\rfloor$ now give a contradiction.
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Global:} an irreducible variety $V$ of dimension $s_0+h$ contains at most $C\deg(V)A^h$ of the flats. Consequently $m$ flats impose at least $cmA^{s_0}$ independent conditions on polynomials of degree $D$. A single flat imposes only $O(A^{s_0})$ conditions, so a random sample containing a small fixed proportion $\theta$ of the flats imposes fewer conditions than the whole family. Hence some polynomial of degree $D$ vanishes on every sampled flat but not on some flat $F$.
+\item \emph{Local:} inside one flat $F$, the zero set of a nonzero polynomial of degree at most $A$ contains at most $CA^{d-1}$ of the intersections of $F$ with other flats.
+\end{enumerate}
+The restriction of the polynomial from (1) to $F$ vanishes on the intersections of $F$ with its sampled neighbors. There are at least $c\theta N^2/M$ of them, which is more than (2) allows. Only fixed constants enter, and this is why the argument gives $c_dn^{2/d}$ rather than $n^{2/d-o(1)}$.
 
-The rigid-motion reduction originates in Elekes--Sharir \cite{elekessharir2011}. The closest higher-dimensional antecedents are Bardwell-Evans--Sheffer \cite{BardwellEvansSheffer2019} and Tidor--Yu--Zakharov \cite[Sections~3--6 and~10.2--10.3]{tidoryuzakharov2026}. The polynomial rank estimates draw on Chardin--Philippon and Walsh \cite{chardinphilippon1999,chardinphilippon2002erratum,walsh2020,walsh2023}. The classical planar inputs used in the proof are recorded in \cref{sec:classical-incidence}.
+\paragraph{Concentration of evaluation flats.}
+Both estimates are instances of one theorem (\cref{thm:conc-theorem}) about the flats $F_\lambda=\{z:zv=y\}$ in a space of skew forms, indexed by points $\lambda=[v:y]$ of the split quadric $\{y(v)=0\}$. The bound $C\deg(V)A^h$ holds provided that (i) each parameter is separated from the others by a polynomial of degree $O(A)$, and (ii) no maximal isotropic subspace of the quadric contains too many parameters. The proof builds on Walsh's approximate complete intersections \cite{walsh2020}. On a variety with a low-degree approximate description, the contained flats are recovered from their tangent directions; a positivity computation with Segre classes bounds the degree of the resulting parameter variety; and the only parameter varieties of excess dimension turn out to be maximal isotropic subspaces. For pair flats, the parameters in such a subspace come from a single rigid motion. Hypothesis~(ii) is then automatic when $d\ge4$. When $d=3$ we first delete the edges coming from \emph{very rich} motions, those with at least $CA$ matches; \cref{thm:mot-rich} shows that these motions account for only $O(N^4/A)$ edges.
+
+\paragraph{Separators and the selection of directions.}
+Hypothesis~(i) is easy for the global flats: since $P$ determines only $M-1$ distances, each point of $P$ is separated from the others by a product of $M-1$ quadrics. Inside a flat $F_{p,q}$, however, the neighbors are indexed by the displacement directions $p'-p$ and $q'-q$. We therefore need, for each $p$, separators of degree $O(A)$ for the directions to its partners: the selected partners must have linearly independent evaluation vectors for homogeneous polynomials of degree $\lfloor A\rfloor$. \Cref{prop:red-independent-stars} selects a positive proportion of all pairs with this property. By the Hilbert-function bounds of \cref{sec:poly-section}, it suffices that every projective variety $Y\subset\mathbb{P}^{d-1}$ of dimension $a$ contain at most $C\deg(Y)A^a$ selected directions from each point. An induction on $a$, based on the orthogonality relations between points at equal distances, reduces this to curves spanning at most a projective plane. Such curves can be avoided unless the following configuration occurs.
+
+\paragraph{Sparse cones.}
+The heart of the paper is \cref{thm:sc-theorem}: one cannot assign to each $p\in P$ a family $C_p\subset\mathbb{P}^{d-1}$ of such curves, of total degree $o(N/A)$, so that almost every pair $\{p,q\}$ has $\pi_p(q)=[q-p]$ in $C_p$ or $\pi_q(p)$ in $C_q$. We compare two bounds for the restriction rank, at degree $T$, of the labels $(p,\pi_p(q))$ of covered pairs. The covering curves give an upper bound of order $N(\deg C_p)T$. For a lower bound, we partition $P$ into pieces, each carrying a chain of $d$ successive proper hypersurface cuts of degrees $D_1\le\cdots\le D_d$ such that, between consecutive cut degrees, no polynomial captures a substantial part of the piece (\cref{sec:profiles}). Writing $D_i=Be^{b_is}$, these \emph{scale profiles} satisfy
+\[
+ \textstyle\sum_ib_i=0\qquad\text{and}\qquad b_1+b_2<0.
+\]
+Rank lower bounds propagate from one cut degree to the next, and the inequality $b_1+b_2<0$ provides a strict margin in the comparison, except in two endpoint configurations where the margin is zero. There we argue exactly instead. Common smooth equations lift covering curves from direction space to physical curves; secant geometry bounds how many carrier components can share a projection (\cref{sec:geo-section}); and the pairs whose target lies on a physical curve projecting into $C_p$ are deleted in advance (\cref{prop:geo-terminal}). When the two pieces live at very different scales, the comparison is made one center at a time, using a lower bound for the degree of the projections of the carriers from a typical center (\cref{subsec:dep-section}).
+
+\subsection{Organization}
+
+\Cref{sec:reduction} carries out the reduction outlined above and proves \cref{thm:main}, assuming the sparse-cones theorem, the concentration theorem, and the rich-motion estimate. \Cref{sec:poly-section} collects the polynomial tools: interpolation at isolated points, Hilbert-function bounds in terms of component degrees, common regular equations, and multiplicity estimates. \Cref{sec:geo-section,sec:profiles,sec:sparse-cones} prove the sparse-cones theorem: secants and terminal curves, scale profiles, and the rank comparison. \Cref{sec:mot-section} proves the estimate for rich rigid motions in three dimensions. \Cref{sec:evaluation-flat-concentration} proves the concentration theorem, and \cref{sec:classical-incidence} records the classical incidence bounds that we use.
+
+This exposition follows \cite{OpenAIMathSource}. The rigid-motion reduction originates in Elekes--Sharir \cite{elekessharir2011}. The closest higher-dimensional antecedents are Bardwell-Evans--Sheffer \cite{BardwellEvansSheffer2019} and Tidor--Yu--Zakharov \cite[Sections~3--6 and~10.2--10.3]{tidoryuzakharov2026}. The polynomial rank estimates draw on Chardin--Philippon and Walsh \cite{chardinphilippon1999,chardinphilippon2002erratum,walsh2020,walsh2023}.

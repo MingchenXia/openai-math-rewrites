@@ -1,20 +1,20 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
-\section{The reduction to sparse cones and concentration}
+\section{Reduction to sparse cones and concentration}
 \label{sec:reduction}
 
-Few distances give a dense graph of equal-length pairs. We select edges with independent direction evaluations at both endpoints, then transfer the selected graph to a family of affine flats. The contradiction comes from finding a polynomial that vanishes on a small sample of the flats and on too many intersections inside some flat outside the sample.
+This section proves \cref{thm:main}, assuming three results proved later: the sparse-cones theorem (\cref{thm:sc-theorem}, stated below and proved in \cref{sec:sparse-cones}), the concentration theorem for evaluation flats (\cref{thm:conc-theorem}), and, when $d=3$, the estimate for very rich rigid motions (\cref{thm:mot-rich}). The argument has three steps. We first select a dense graph of pairs whose directions admit low-degree separators at both endpoints; this is where the sparse-cones theorem enters (\cref{subsec:red-selection}). We then transfer the selected pairs to affine flats in a space of skew forms and verify the hypotheses of the concentration theorem (\cref{subsec:red-flats,subsec:red-concentration}). Finally, a random sample of the flats gives the contradiction (\cref{subsec:red-sampling}).
 
 \subsection{The contradiction regime}
 
-Suppose that \cref{thm:main} fails, and take the least dimension $d\ge3$ in which it fails. There is then a sequence of finite sets $P\subset\mathbb{R}^d$ for which, with
+Suppose that \cref{thm:main} fails, and let $d\ge3$ be the least dimension in which it fails. Then $|\Delta(P)|/|P|^{2/d}$ has infimum zero over finite sets $P\subset\mathbb{R}^d$ with at least two points, so there is a sequence of such sets along which
 \begin{equation}\label{eq:red-regime}
  N=|P|,\qquad M=1+|\Delta(P)|,\qquad
  B=N^{1/d},\qquad A=B^2,
  \qquad N\longrightarrow\infty,\quad M/A\longrightarrow0.
 \end{equation}
-Here and below a statement along the sequence is understood after discarding finitely many terms, if necessary. The fact that $N\to\infty$ follows because a set of at least two points determines at least one distance. Adding $1$ to the number of distances does not affect the vanishing ratio.
+Indeed $N\to\infty$ because every such set determines at least one distance, and then adding $1$ to $|\Delta(P)|$ does not affect the vanishing ratio. A statement along the sequence is understood to hold for all sufficiently large terms, and we pass to subsequences without comment. Unless stated otherwise, constants $c,C>0$ depend only on $d$.
 
-For $3\le u<d$, the assertion in dimension $u$ is available by minimality of $d$. We also use the planar bound recorded in \cref{thm:ci-planar-distances}. These give the following bounds.
+By minimality of $d$, \cref{thm:main} holds in every dimension $u$ with $3\le u<d$. Together with the planar theorem of Guth and Katz (\cref{thm:ci-planar-distances}), this controls the number of points of $P$ in proper flats.
 
 \begin{lemma}\label{lem:red-flat-caps}
 In the regime~\eqref{eq:red-regime}, a real affine $u$-flat contains at most
@@ -26,152 +26,148 @@ In the regime~\eqref{eq:red-regime}, a real affine $u$-flat contains at most
   C_u M^{u/2},&3\le u<d
  \end{cases}
 \]
-points of $P$. A circle contains at most $2M$ points. In particular there is a fixed $c_0>0$ such that every proper real affine flat contains at most $N B^{-c_0}$ points for all sufficiently large terms of the sequence. The same assertion holds for a proper complex affine flat when only its real sample points are counted. Planes have the more precise bound $B^{2+o(1)}$.
+points of $P$, and a circle contains at most $2M$ points of $P$. Consequently there is a fixed $c_0>0$ such that every proper real affine flat contains at most $N B^{-c_0}$ points of $P$, and every plane contains at most $B^{2+o(1)}$ points of $P$. The same bounds hold for the real points of a proper complex affine flat.
 \end{lemma}
 
 \begin{proof}
-From a point on a line, any positive distance has at most two realizations on that line. For a circle, use a sample point on the circle: the intersection with a circle of prescribed positive radius about that point has at most two points. These observations include the sample point itself after using $M=1+|\Delta(P)|$.
+Fix a point $p$ of $P$ on a line or a circle. Every other point of $P$ on it lies at one of the $M-1$ distances from $p$, and each distance is realized at most twice on a line or circle through $p$; this gives at most $2M-1$ points. The planar bound is \cref{cor:ci-planar-occupancy}. For $3\le u<d$, the points of $P$ in a $u$-flat form a set in $\mathbb{R}^u$ whose distances are among those of $P$, so \cref{thm:main} in dimension $u$ bounds their number by $C_uM^{u/2}$.
 
-The planar bound is \cref{cor:ci-planar-occupancy}. The other bounds follow by applying the lower-dimensional assertion to the points in the flat, whose pairwise distances are among the distances of $P$. Since $M\le B^2$, the planar bound is $O(B^2\log B)$, while a proper flat of dimension $u\ge3$ contains $O(B^u)$ points. Thus, for example, $c_0=1/2$ works after advancing along the sequence. A complex affine flat containing real points contains their real affine span, whose real dimension is at most its complex dimension. Applying the real bound to that span proves the last assertion.
+Since $M\le A=B^2$ eventually, a plane contains $O(B^2\log B)$ points of $P$ and a proper flat of dimension $u\ge3$ contains $O(B^u)$ points; as $d\ge3$, we may take $c_0=1/2$. Finally, the real points of a complex affine flat lie in their real affine span, whose real dimension is at most the complex dimension of the flat.
 \end{proof}
 
-We use complex varieties for polynomial arguments. Degree means the degree of the projective closure; for a family of components of a fixed dimension it means the sum of their degrees. A projective direction from $p$ is denoted by
+\paragraph{Conventions.}
+Polynomial arguments take place over $\mathbb{C}$. Varieties are reduced unless stated otherwise. The degree of an affine variety is the degree of its projective closure, and the degree of a finite family of distinct irreducible varieties of one dimension is the sum of their degrees. For a set $T$ and an integer $D\ge0$, $H_T(D)$ is the rank of the restriction of polynomials of degree at most $D$ to $T$, and the \emph{envelope} $\Env_D(T)$ is the common zero set of the polynomials of degree at most $D$ that vanish on $T$; in projective space we use homogeneous polynomials of degree exactly $D$ (\cref{sec:poly-section}). Thus $H_{\Env_D(T)}(D)=H_T(D)$. For points $p\ne q$ we write
 \[
- \pi_p(q)=[q-p]\in\mathbb{P}^{d-1}.
+ \pi_p(q)=[q-p]\in\mathbb{P}^{d-1}
 \]
-Restriction of polynomials of degree at most $D$ to an affine set $T$ has rank $H_T(D)$. In projective space we use homogeneous polynomials of degree exactly $D$. The degree-$D$ envelope $\Env_D(T)$ is the common zero locus of all such polynomials vanishing on $T$. Its rank at that degree equals $H_T(D)$.
+for the direction from $p$ to $q$. The \emph{star} of $p$ in a graph on $P$ is the set of its neighbors, which we call its \emph{partners}. Points of $P$ are also called \emph{sample points}, to distinguish them from other points of the varieties involved.
 
-Here is the form of the sparse-cones theorem that we will use.
+\subsection{The sparse-cones theorem}
 
-\begin{quote}
-In the regime~\eqref{eq:red-regime}, one cannot assign to each $p\in P$ a union $C_p$ of irreducible projective curves, each spanning a projective space of dimension at most two, with
+A \emph{directional curve family} is a finite family of irreducible curves in $\mathbb{P}^{d-1}$, each spanning a projective subspace of dimension at most two. Its degree is the sum of the degrees of its members, and a point belongs to it if it lies on one of them. The following theorem is proved in \cref{sec:geo-section,sec:profiles,sec:sparse-cones}.
+
+\begin{theorem}[Sparse cones]\label{thm:sc-theorem}
+In the regime~\eqref{eq:red-regime}, one cannot assign to each $p\in P$ a directional curve family $C_p$ such that
 \[
- \deg C_p\le\delta N/A,\qquad\delta\to0,
+ \deg C_p\le E=\delta N/A,\qquad \delta\longrightarrow0,
 \]
-such that all but $o(N^2)$ unordered pairs $\{p,q\}$ satisfy $\pi_p(q)\in C_p$ or $\pi_q(p)\in C_q$.
-\end{quote}
-This is \cref{thm:sc-theorem}. Both the alternative between the two endpoints and the absence of a prescribed rate for $\delta$ are important.
+and all but $o(N^2)$ unordered pairs $\{p,q\}$ of distinct points of $P$ satisfy $\pi_p(q)\in C_p$ or $\pi_q(p)\in C_q$.
+\end{theorem}
 
-\subsection{A symmetric selection of directions}
+Two features of the statement are essential: a pair need only be covered from one of its endpoints, and $\delta$ may tend to zero arbitrarily slowly. These are exactly the properties of the curve families produced when the greedy selection below fails.
+
+\subsection{A symmetric selection of directions}\label{subsec:red-selection}
+
+We now select a dense graph whose stars have separators of degree $O(A)$ for their directions. We first bound the number of partners whose directions lie on a given projective variety, and then extract a subgraph with linearly independent evaluation vectors.
 
 \begin{proposition}\label{prop:red-directions}
-After passing to a subsequence, there is an undirected graph $\mathcal{G}$ on $P$ with at least $cN^2$ edges such that, for every vertex $p$ and every irreducible projective variety $Y\subset\mathbb{P}^{d-1}$ of dimension $a$,
+After passing to a subsequence, there is a graph $\mathcal{G}$ on $P$ with at least $cN^2$ edges such that, for every $p\in P$ and every irreducible projective variety $Y\subset\mathbb{P}^{d-1}$ of dimension $a$,
 \begin{equation}\label{eq:direction-count}
  \#\{q:\{p,q\}\in\mathcal{G},\ \pi_p(q)\in Y\}
  \le C\,\deg(Y)A^a.
 \end{equation}
-The positive constants $c,C$ are fixed along the subsequence.
+The constants $c,C>0$ are fixed along the subsequence.
 \end{proposition}
 
 \begin{proof}
-First discard pairs on lines containing more than $H$ sample points, where $H$ will be a sufficiently large fixed constant. A generic planar projection preserves the relevant distinct points, lines, and incidences. The rich-line consequence of \cref{thm:ci-st} therefore bounds the number of physical lines with at least $t$ points by
-\[
- C(N^2/t^3+N/t),\qquad t\ge2.
-\]
-If $L_{\max}=o(N)$ is the maximum occupancy, a dyadic sum gives
-\[
- \#\{\text{discarded pairs}\}
- \le C N^2/H+C N L_{\max}=O(N^2/H)+o(N^2).
-\]
+\emph{Step 1: a graph with light lines and no rich plane curves.} We construct, for some fixed $H,K>0$ and after passing to a subsequence, a graph $\mathcal{G}$ with at least $cN^2$ edges such that
+\begin{enumerate}[label=(\Alph*)]
+\item\label{it:red-light} every edge $\{p,q\}$ lies on a line containing at most $H$ points of $P$, and
+\item\label{it:red-curves} for every $p$ and every irreducible curve $Y\subset\mathbb{P}^{d-1}$ spanning at most a projective plane, at most $KA\deg(Y)$ partners $q$ of $p$ satisfy $\pi_p(q)\in Y$.
+\end{enumerate}
+For given $H$ and $K$, first discard all pairs lying on lines with more than $H$ points of $P$. By \cref{thm:ci-st}, at most $C(N^2/t^3+N/t)$ lines contain at least $t$ points, and every line contains at most $2M=o(N)$ points. A dyadic sum therefore bounds the number of discarded pairs by $CN^2/H+o(N^2)$. Next, at each $p$ separately, run the following greedy procedure on the remaining partners: while some irreducible curve spanning at most a projective plane contains the directions of more than $KA$ times its degree many partners that have not yet been removed, record the curve and remove those partners. Each step removes a partner, so the procedure stops, and then \ref{it:red-curves} holds at $p$ for the partners that were not removed. The partner sets charged to the recorded curves are disjoint, so the recorded curves at $p$ have total degree at most $N/(KA)$. Keep a pair $\{p,q\}$ only if it survived the line discard and $q$ was not removed at $p$ and $p$ was not removed at $q$. The resulting graph satisfies \ref{it:red-light} and \ref{it:red-curves}.
 
-At each $p$, independently of the other stars, greedily remove directions on any irreducible curve spanning at most a projective plane that currently contains more than $K A$ times its degree many partners. Each removal contains at least one previously unremoved partner, so the process terminates. Record the curves chosen in that star. Their total degree is at most $N/(KA)$, because their charged partner sets are disjoint. Now keep an unordered pair only when it survived both endpoint procedures.
+It remains to find fixed $H,K$ for which a positive proportion of all pairs survives along a subsequence. Otherwise a diagonal choice of $H,K\to\infty$, sufficiently slowly, keeps the surviving proportion tending to zero. The line discard then removes only $o(N^2)$ pairs, so all but $o(N^2)$ pairs $\{p,q\}$ have $\pi_p(q)$ on a curve recorded at $p$ or $\pi_q(p)$ on a curve recorded at $q$. The recorded curves form directional curve families of degree at most $N/(KA)=o(N/A)$, contradicting \cref{thm:sc-theorem}.
 
-There must be fixed $H,K$ and a subsequence on which a positive fraction of pairs survives. Otherwise, a diagonal choice with $H,K\to\infty$ sufficiently slowly would make the surviving fraction tend to zero, while the first, rich-line discard also has vanishing fraction. The recorded curves would then cover all but $o(N^2)$ pairs from one endpoint or the other and have total degree at most $N/(KA)=o(N/A)$ in every star. This contradicts \cref{thm:sc-theorem}. Fix such $H,K$ and a positive-density subsequence.
+\emph{Step 2: the direction count.} We prove~\eqref{eq:direction-count} by induction on $a$, allowing the constant to depend on $a$. For $a=0$ the partners in one direction lie on one line through $p$, so \ref{it:red-light} gives at most $H$ of them. Let $a\ge1$, fix $p$ and $Y$, and call a partner $q$ of $p$ with $\pi_p(q)\in Y$ \emph{counted}. Let $U$ be the real linear span of the displacements $q-p$ of the counted partners, and put $\ell=\dim U$; we may assume that there are counted partners.
 
-We prove~\eqref{eq:direction-count} by induction on $a$. For $a=0$ it is the light-line bound. Fix a variety $Y$ of dimension $a\ge1$, a center $p$, and the selected partners counted on $Y$. Let $U$ be the real linear span of their displacements from $p$, and put $\ell=\dim U$. There is nothing to prove if this collection is empty.
+Suppose first that $\ell\le3$. If $a\ge2$, all counted partners lie in the affine flat $p+U$ of dimension at most three, and \cref{lem:red-flat-caps} bounds their number by $O(A^{3/2})$ when $\ell<d$; if $\ell=d=3$, the trivial bound $N=A^{3/2}$ suffices. If $a=1$, all counted directions lie in $Y\cap\mathbb{P}(U_{\mathbb{C}})$. Either $Y\subset\mathbb{P}(U_{\mathbb{C}})$, so that $Y$ spans at most a projective plane and \ref{it:red-curves} applies, or $Y\cap\mathbb{P}(U_{\mathbb{C}})$ consists of at most $\deg Y$ points, each of which is the direction of at most $H$ partners by \ref{it:red-light}.
 
-Consider a full radius class about $p$, meaning all points of $P$ at one prescribed distance from $p$. Suppose it has $L\ge2M$ distinct orthogonal projections to $U$, and choose physical points $z_1,\ldots,z_L\in P$ in that class representing those projections. For each counted partner $q$, the distances $|q-z_i|$, including zero when it occurs, take at most $M$ values. Consequently at least
-\[
- L^2/M-L\ge L^2/(2M)
-\]
-ordered pairs $i\ne j$ have equal distance to $q$. As the $z_i$ lie in a common radius class,
+Now suppose that $\ell\ge4$. A \emph{radius class} about $p$ is the set of points of $P$ at one prescribed distance from $p$; there are at most $M$ of them. We claim that some radius class has at least $2M$ distinct orthogonal projections to $U$. Otherwise $P$ is covered by at most $2M^2$ fibers on which both the distance from $p$ and the projection to $U$ are fixed. Each fiber lies on a sphere in an affine flat of dimension $d-\ell$. If $d-\ell\ge3$, \cref{lem:red-flat-caps} bounds the fiber by $O(M^{(d-\ell)/2})$; if $d-\ell=2$ the fiber lies on a circle and has at most $2M$ points; if $d-\ell\le1$ it has at most two points. Since $\ell\ge4$, the total is $O(M^{d/2})=o(N)$ in each case, which is absurd.
+
+Choose points $z_1,\ldots,z_L\in P$ of one radius class with distinct projections to $U$, where $L\ge2M$. For a counted partner $q$, the distances $|q-z_i|$, including zero if it occurs, take at most $M$ values, so at least $L^2/M-L\ge L^2/(2M)$ ordered pairs $i\ne j$ satisfy $|q-z_i|=|q-z_j|$. Since $|z_i-p|=|z_j-p|$, expanding $|q-z_i|^2=|(q-p)-(z_i-p)|^2$ shows that
 \[
  |q-z_i|=|q-z_j|
  \quad\Longrightarrow\quad
  (q-p)\cdot(z_i-z_j)=0.
 \]
-The projection of $z_i-z_j$ to $U$ is nonzero. The resulting hyperplane section is proper on $Y$: if its linear equation vanished on $Y$, it would vanish on all counted displacements and hence on $U$, which is impossible for its nonzero normal in $U$. B\'ezout's theorem and the induction hypothesis bound the number of partners on each section by $C\deg(Y)A^{a-1}$. Double counting gives
+The linear form $x\mapsto x\cdot(z_i-z_j)$ does not vanish on $U$, because $z_i-z_j$ has nonzero projection to $U$. Hence it does not vanish on all counted displacements, and the hyperplane it defines cuts $Y$ properly. By B\'ezout and the induction hypothesis, at most $C\deg(Y)A^{a-1}$ counted partners lie on this section. Double counting the pairs $(q,(i,j))$ gives
 \[
- \#\{q\text{ counted}\}\frac{L^2}{2M}
- \le C L^2\deg(Y)A^{a-1}.
+ \#\{q\text{ counted}\}\cdot\frac{L^2}{2M}
+ \le C L^2\deg(Y)A^{a-1},
 \]
-This is~\eqref{eq:direction-count}, since $M\le A$.
-
-In the remaining case, each of the at most $M$ radius classes has fewer than $2M$ projections to $U$. Thus the full sample has $O(M^2)$ fibers on which both the radius about $p$ and the projection to $U$ are fixed. A fiber lies on a sphere in an affine space of dimension $d-\ell$. If $\ell\ge4$ and $d-\ell\ge3$, lower-dimensional induction bounds each fiber by $O(M^{(d-\ell)/2})$. If $d-\ell=2$, the circle bound is $O(M)$; if $d-\ell\le1$, the fiber has at most two points. In all cases the total is $O(M^{d/2})$, contradicting $N/M^{d/2}\to\infty$. Thus this alternative is impossible when $\ell\ge4$.
-
-It remains to consider $\ell\le3$. For $a\ge2$, \cref{lem:red-flat-caps} bounds the counted partners by $O(A^2)$, which is sufficient. If the span is the entire space, then $d=3$ and the trivial bound $N=A^{3/2}$ is sufficient instead. For $a=1$, either $Y\subset\mathbb{P}(U_{\mathbb{C}})$, in which case the greedy curve bound applies, or its intersection with that projective subspace is proper and consists of at most $\deg Y$ points. The light-line bound handles the latter case. This completes the induction. Fixed increases in the constants at the finitely many dimensions are harmless.
+which is~\eqref{eq:direction-count} because $M\le A$. There are finitely many dimensions $a$, so the constants remain fixed.
 \end{proof}
 
-\begin{proposition}
-\label{prop:red-independent-stars}
-A further symmetric selection retains at least $c'N^2$ pairs and has the following property: the direction-evaluation vectors of the partners in each star are linearly independent for homogeneous polynomials of degree $D=\lfloor A\rfloor$. In particular each selected star admits homogeneous separators of degree $D$.
+Put $D=\lfloor A\rfloor$. A finite set of nonzero vectors $u_1,\ldots,u_k\in\mathbb{C}^d$ is \emph{$D$-independent} if their evaluation vectors on homogeneous polynomials of degree $D$ are linearly independent; equivalently, there are homogeneous polynomials $f_1,\ldots,f_k$ of degree $D$ with $f_i(u_j)=\delta_{ij}$. Since $f(\lambda u)=\lambda^Df(u)$, a $D$-independent set contains at most one vector in each direction.
+
+\begin{proposition}\label{prop:red-independent-stars}
+After passing to a subsequence, there is a graph $\mathcal{S}\subseteq\mathcal{G}$ with at least $c'N^2$ edges such that, for every $p\in P$, the displacements $q-p$ of the partners of $p$ in $\mathcal{S}$ are $D$-independent. In particular every star of $\mathcal{S}$ contains at most one partner in each direction and admits homogeneous separators of degree $D$ for the directions of its partners.
 \end{proposition}
 
 \begin{proof}
-First consider any subset $S$ of the partners in one star, counting physical partners even when their projective directions agree. Form the projective envelope of those directions at degree $D$. Assign each direction to an irreducible component containing it, and group these components by dimension. For a group of total degree $a_j$ and dimension $j$, \cref{prop:red-directions} bounds the assigned physical partners by $C a_j A^j$. The component Hilbert lower bound in \cref{lem:poly-hilbert}, applied at the defining degree $D$, gives
-\[
- H_S(D)=H_{\Env_D(S)}(D)\ge c_d a_jD^j.
-\]
-There are at most $d$ groups, and $D\asymp A$. Therefore
+We first show that every subset $S$ of a star of $\mathcal{G}$, counted with its physical partners, satisfies
 \begin{equation}\label{eq:star-rank}
- H_S(D)\ge c_1|S|
+ H_{\pi_p(S)}(D)\ge c_1|S|
 \end{equation}
-with a fixed $c_1>0$, uniformly for every subset $S$.
+for a fixed $c_1>0$. Let $V=\Env_D(\pi_p(S))\subset\mathbb{P}^{d-1}$, and let $a_j$ be the total degree of its $j$-dimensional irreducible components. Every partner in $S$ has its direction on one of these components, so~\eqref{eq:direction-count} gives $|S|\le C\sum_ja_jA^j$. On the other hand $V$ is defined by homogeneous equations of degree $D$, so \cref{cor:poly-envelope} gives $H_{\pi_p(S)}(D)=H_V(D)\ge c\sum_ja_jD^j$. Since $D\asymp A$, this proves~\eqref{eq:star-rank}.
 
-Take a maximal set of edges whose evaluations are independent at both endpoints. At each vertex $p$, let $s_p$ be its degree in this set, and let $T_p$ consist of all original partners whose evaluations lie in the span of the $s_p$ selected evaluations. Then $H_{T_p}(D)=s_p$. By \eqref{eq:star-rank}, $|T_p|\le s_p/c_1$. Maximality ensures that every original edge has a partner in $T_p$ at one or both of its endpoints, since an edge outside both spans could be added. Thus the original edge count is at most $\sum_p |T_p|\le 2|\mathcal S|/c_1$, where $\mathcal S$ is the selected edge set. This proves positive density. The coordinate basis in each star's evaluation image gives the homogeneous separators.
+Now let $\mathcal{S}\subseteq\mathcal{G}$ be a maximal set of edges whose displacements are $D$-independent at both endpoints. At each vertex $p$, let $s_p$ be its degree in $\mathcal{S}$, and let $T_p$ be the set of partners of $p$ in $\mathcal{G}$ whose evaluation vectors lie in the span of those of the $s_p$ partners in $\mathcal{S}$. Then $H_{\pi_p(T_p)}(D)=s_p$, so $|T_p|\le s_p/c_1$ by~\eqref{eq:star-rank}. By maximality, every edge $\{p,q\}$ of $\mathcal{G}$ has $q\in T_p$ or $p\in T_q$: otherwise it could be added to $\mathcal{S}$. Hence
+\[
+ cN^2\le|\mathcal{G}|\le\sum_p|T_p|\le\frac{1}{c_1}\sum_ps_p=\frac{2|\mathcal{S}|}{c_1}.
+\]
+The separators are the dual basis of the evaluation vectors in each star.
 \end{proof}
 
-Write $\mathcal{S}$ for this final selection. A selected star has at most one partner in any projective direction, since two proportional evaluation vectors could not be independent.
+\subsection{The equal-distance graph and its pair flats}\label{subsec:red-flats}
 
-\subsection{The equal-distance graph and its pair flats}
-
-Take $Q=RP$, where $R$ is a sufficiently generic real rotation, and transport $\mathcal{S}$ to $Q$. On the $N^2$ vertices $(p,q)\in P\times Q$, put an edge between $(p,q)$ and $(p',q')$ exactly when
+Let $R$ be a real rotation, generic in the sense specified below, put $Q=RP$, and transport $\mathcal{S}$ to the graph $R\mathcal{S}$ on $Q$. On the $N^2$ vertices $(p,q)\in P\times Q$, join $(p,q)$ and $(p',q')$ by an edge exactly when
 \[
  \{p,p'\}\in\mathcal{S},\qquad
  \{q,q'\}\in R\mathcal{S},\qquad |p-p'|=|q-q'|.
 \]
-If $s_\rho$ is the number of selected physical pairs of length $\rho$, the number of these edges is $2\sum_\rho s_\rho^2$. Cauchy--Schwarz gives
+If $s_\rho$ is the number of edges of $\mathcal{S}$ of length $\rho$, then two edges of length $\rho$, one in $\mathcal{S}$ and one in $R\mathcal{S}$, produce two edges of this graph, so it has $2\sum_\rho s_\rho^2$ edges. As there are fewer than $M$ lengths, Cauchy--Schwarz gives
 \begin{equation}\label{eq:equality-edges}
  2\sum_\rho s_\rho^2
  \ge \frac{2|\mathcal{S}|^2}{M}
  \ge c_2 N^4/M.
 \end{equation}
 
-For $d=3$, let $g(x)=Sx+h$, with $S\in O(3)$ and $h\in\mathbb{R}^3$, range over spatial isometries, and define its set of matched graph vertices by
+\paragraph{Removing very rich motions when $d=3$.}
+For a spatial isometry $g(x)=Sx+h$, with $S\in O(3)$ and $h\in\mathbb{R}^3$, let
 \[
  V_g=\{(p,g(p)):p\in P,\ g(p)\in Q\},\qquad k_g=|V_g|.
 \]
-The map $g\mapsto R^{-1}\circ g$ preserves match counts and identifies these motions with motions from $P$ to itself. Since $M\le A$ eventually, \cref{thm:mot-rich} shows that the motions with $k_g\ge C_{\mathrm{rich}}A$ form a finite family, with both orientations included. Delete every existing graph edge whose endpoints both belong to one of these sets $V_g$. The number of deleted edges is at most
+The map $g\mapsto R^{-1}\circ g$ preserves these counts and identifies the isometries from $P$ to $Q$ with isometries from $P$ to itself. Since $M\le A$ eventually, \cref{thm:mot-rich} shows that the isometries with $k_g\ge C_{\mathrm{rich}}A$, of either orientation, form a finite family with $\sum k_g^2\le K_{\mathrm{rich}}N^4/A$. Delete every edge whose two endpoints both lie in one of these sets $V_g$. At most
 \[
  \sum_{k_g\ge C_{\mathrm{rich}}A}\binom{k_g}{2}
- \le\frac12\sum_{k_g\ge C_{\mathrm{rich}}A}k_g^2
  \le\frac{K_{\mathrm{rich}}}{2}\frac{N^4}{A}
- =o(N^4/M).
+ =o(N^4/M)
 \]
-Overlapping sets $V_g$ can only decrease the actual deletion count. After this deletion, no vertex can have at least $C_{\mathrm{rich}}A$ remaining neighbors which, together with that vertex, are matches of one spatial isometry. Such a motion would have at least $C_{\mathrm{rich}}A$ matches, and all those incident edges would have been deleted.
+edges are deleted. Afterwards no vertex has $C_{\mathrm{rich}}A$ remaining neighbors which, together with the vertex, are matches of one isometry: that isometry would have at least $C_{\mathrm{rich}}A$ matches, and all these edges would have been deleted.
 
-In every dimension, let $E_0$ be the edge count at the start of pruning, and repeatedly delete vertices of degree below $E_0/(2N^2)$. The total number of deleted edges is less than $E_0/2$, so at least one edge survives. The resulting nonempty graph $\mathcal{H}$ has minimum degree
+\paragraph{Pruning.}
+In every dimension, let $E_0\ge c_2N^4/(2M)$ be the number of remaining edges, and repeatedly delete vertices of degree less than $E_0/(2N^2)$. Fewer than $E_0/2$ edges are deleted in total, so the resulting graph $\mathcal{H}$ is nonempty and has minimum degree
 \begin{equation}\label{eq:minimum-degree}
- \delta(\mathcal{H})\ge c_3N^2/M,\qquad
- \delta(\mathcal{H})/A^{d-1}\longrightarrow\infty.
+ \delta(\mathcal{H})\ge c_3N^2/M,\qquad\text{so that}\qquad
+ \delta(\mathcal{H})/A^{d-1}\ge c_3A/M\longrightarrow\infty.
 \end{equation}
-Only subsets of the original stars have been retained, so their independence and separators remain valid.
+Only subsets of the stars of $\mathcal{S}$ and $R\mathcal{S}$ are used by $\mathcal{H}$, so their separators remain available.
 
+\paragraph{Pair flats.}
 Identify skew forms on $\mathbb{C}^{d+1}$ with matrices
 \[
  \begin{pmatrix} Z&c\\-c^{\mathsf T}&0\end{pmatrix},
  \qquad Z^{\mathsf T}=-Z,\quad c\in\mathbb{C}^d.
 \]
-The pair $(p,q)$ defines an affine flat
+The pair $(p,q)$ defines the affine flat
 \begin{equation}\label{eq:pair-flat}
  F_{p,q}=\{(Z,c):Zv_0+c=y_0\},\qquad
  v_0=(p+q)/2,\quad y_0=(p-q)/2 .
 \end{equation}
-Each $F_{p,q}$ is the graph of the affine map $Z\mapsto y_0-Zv_0$, so it has dimension $s_0=d(d-1)/2$. This graph determines $y_0$ by taking $Z=0$, and determines $v_0$ because the common kernel of all skew $d\times d$ matrices is zero for $d\ge2$. Thus distinct pairs give distinct flats.
+It is the graph of the affine map $Z\mapsto y_0-Zv_0$, so it has dimension $s_0=d(d-1)/2$. The flat determines $y_0$, by taking $Z=0$, and then $v_0$, because no nonzero vector is annihilated by all skew $d\times d$ matrices. Thus distinct pairs give distinct flats. Each $F_{p,q}$ is the complexification of the real point-pair flat of Bardwell-Evans and Sheffer, before their generic section \cite[Theorem~6.1]{BardwellEvansSheffer2019}.
 
-Each $F_{p,q}$ is the complexification of the corresponding real point-pair flat in the construction of Bardwell-Evans and Sheffer before their generic section \cite[Theorem~6.1]{BardwellEvansSheffer2019}.
-
-The parameter in the split quadric of $\mathbb{P}(\mathbb{C}^{d+1}\oplus(\mathbb{C}^{d+1})^*)$ is
+These flats are evaluation flats in the sense of \cref{sec:evaluation-flat-concentration}, with $E=\mathbb{C}^{d+1}$. Their parameters in the split quadric $\{y(v)=0\}\subset\mathbb{P}(\mathbb{C}^{d+1}\oplus(\mathbb{C}^{d+1})^*)$ are
 \begin{equation}\label{eq:global-parameter}
  [v:y]=[(v_0,1):(y_0,-v_0\cdot y_0)].
 \end{equation}
@@ -182,91 +178,86 @@ Indeed, on $F_{p,q}$,
  =\binom{Zv_0+c}{-c\cdot v_0}
  =\binom{y_0}{-v_0\cdot y_0},
 \]
-where the last coordinate uses $v_0\cdot Zv_0=0$. Conversely, the first $d$ coordinates of this evaluation equation give \eqref{eq:pair-flat}. Thus $F_{p,q}$ is exactly the evaluation flat for this parameter. This parameter satisfies $y(v)=0$ and $v\ne0$. We next check every hypothesis needed for the two different versions of \cref{thm:conc-theorem}.
+where the last coordinate uses $v_0\cdot Zv_0=0$. Conversely, the first $d$ coordinates of this evaluation equation are \eqref{eq:pair-flat}. The parameter satisfies $y(v)=0$ and $v\ne0$.
 
-\subsection{Global and local concentration}
+Two pair flats meet when their pairs are adjacent. Fix $(p,q)$ and use $Z$ as coordinates on $F_{p,q}$, so that $c=y_0-Zv_0$. For a neighbor $(p',q')$, put $u=p'-p$ and $w=q'-q$. Subtracting the equations of the two flats shows that $F_{p,q}\cap F_{p',q'}$ is the flat
+\begin{equation}\label{eq:neighbor-flat}
+ Z(u+w)=u-w
+\end{equation}
+in $F_{p,q}$. Here $u,w$ are nonzero real vectors with $|u|=|w|$, so $(u-w)\cdot(u+w)=0$. We choose $R$ so that $u+w\ne0$ for the finitely many relevant pairs of displacements. Since $Z\mapsto Zv$ maps the skew matrices onto $v^\perp$ for $v\ne0$, the flat~\eqref{eq:neighbor-flat} is then nonempty.
+
+\subsection{Global and local concentration}\label{subsec:red-concentration}
+
+We now verify the hypotheses of \cref{thm:conc-theorem} for the family of retained pair flats, and, inside a single pair flat, for the family of intersections with its neighbors. Recall that the theorem concerns a finite set of parameters $[v:y]$ on the split quadric of $\mathbb{P}(E\oplus E^*)$, with $\dim E=e$ and $r=e-1$, and requires (i) separators of degree $O(A)$, and (ii) at most $O(A^{r-1})$ parameters in every maximal isotropic $\mathbb{P}^r$ of the quadric. Setting~(a) also requires at most $O(A^r)$ parameters; setting~(b) applies only to varieties inside a hypersurface of degree $O(A)$.
 
 \begin{lemma}\label{lem:red-global-concentration}
-For the retained pair flats, an irreducible variety $V$ of dimension $s_0+h$ in skew-form space contains at most
+For $0\le h\le d$, an irreducible variety $V$ of dimension $s_0+h$ in the space of skew forms on $\mathbb{C}^{d+1}$ contains at most
 \[
  C\deg(V)A^h
 \]
-of the flats, for $0\le h\le d$, where the endpoint $h=d$ denotes the ambient space.
+of the pair flats $F_{p,q}$, $(p,q)\in\mathcal{H}$. For $h=d$, $V$ is the ambient space.
 \end{lemma}
 
 \begin{proof}
-In \cref{thm:conc-theorem}, take $e=d+1$, so $r=d$. Physical separators from \cref{lem:poly-separators}, one in $p$ and one in $q$, have a product of degree $O(M)$. Express them in the coordinates $v_0,y_0$ and homogenize with the last coordinate of $v$, which is $1$ on every parameter. They give positive-degree homogeneous separators of degree $O(M)\le O(A)$.
+Here $e=d+1$ and $r=d$. For $h=0$ the variety is a flat, which contains only itself; for $h=d$ the total number $N^2=A^d$ suffices. For $1\le h<d$ we apply setting~(a) of \cref{thm:conc-theorem}.
 
-Suppose parameters lie in one projective maximal isotropic plane. Their original real representatives in~\eqref{eq:global-parameter} belong to its underlying isotropic vector space. Polarization gives, for any two of them,
+\emph{Separators.} Let $s_p$ and $s_q$ be the polynomials of \cref{lem:poly-separators} for $p\in P$ and $q\in Q$; they have degree $O(M)$ and $Q$ has the same distances as $P$. Since $p=v_0+y_0$ and $q=v_0-y_0$, the product $s_p(v_0+y_0)\,s_q(v_0-y_0)$ is nonzero at the parameter of $(p,q)$ and vanishes at the parameter of every other pair. Homogenizing with the last coordinate of $v$, which equals $1$ on all parameters, gives a homogeneous separator of degree $O(M)\le O(A)$; multiplying by that coordinate if necessary makes its degree positive.
+
+\emph{Isotropic subspaces.} Suppose that some parameters lie in one maximal isotropic projective subspace. Their representatives~\eqref{eq:global-parameter} lie in the corresponding isotropic vector space, and polarization gives, for any two of them,
 \[
- (v_0-v'_0)\cdot(y_0-y'_0)=0,\qquad
- |p-p'|^2=|q-q'|^2.
+ 0=y(v')+y'(v)=-(v_0-v'_0)\cdot(y_0-y'_0)=-\tfrac14\bigl(|p-p'|^2-|q-q'|^2\bigr).
 \]
-The first physical coordinate $p$ is therefore injective on this set of parameters, because $p=p'$ forces $q=q'$. There are at most $N\le A^{d-1}$ such parameters. The total number of parameters is at most $N^2=A^d$. Thus Specification (a) of \cref{thm:conc-theorem} applies, with one fixed constant absorbing the separator degree.
-
-For $h=0$, an irreducible variety containing a same-dimensional flat equals that flat. For $h=d$, the total-count bound suffices. These give the two endpoints.
+Thus $p=p'$ forces $q=q'$, and the subspace contains at most $N\le A^{d-1}$ parameters. The total number of parameters is at most $N^2=A^d$, so setting~(a) applies.
 \end{proof}
 
-Fix a retained vertex $(p,q)$. On its flat, use $Z$ as coordinates, so $c=y_0-Zv_0$. A neighbor $(p',q')$, with $u=p'-p$ and $w=q'-q$, cuts out
-\begin{equation}\label{eq:neighbor-flat}
- Z(u+w)=u-w.
-\end{equation}
-Here $u,w$ are nonzero real vectors with $|u|=|w|$. The rotation $R$ may be chosen to ensure $u+w\ne0$ simultaneously for the finite set of relevant displacement pairs.
-
 \begin{lemma}\label{lem:red-local-concentration}
-Every nonzero polynomial of degree at most $A$ on $F_{p,q}$ contains in its zero set at most $C A^{d-1}$ of the neighbor flats in~\eqref{eq:neighbor-flat}.
+Let $(p,q)$ be a vertex of $\mathcal{H}$. The zero set of a polynomial of degree at most $A$ that does not vanish identically on $F_{p,q}$ contains at most $CA^{d-1}$ of the flats~\eqref{eq:neighbor-flat} given by the neighbors of $(p,q)$.
 \end{lemma}
 
 \begin{proof}
-The local skew-form model has $e=d$, $r=d-1$, and parameters
+In the coordinate $Z$, the flats~\eqref{eq:neighbor-flat} are the evaluation flats of skew forms on $E=\mathbb{C}^d$, so $e=d$ and $r=d-1$, with parameters
 \[
  [v:y]=[u+w:u-w].
 \]
-They lie on the split quadric, with nonzero $v$. They are distinct. Indeed, proportional parameters give $(u',w')=\lambda(u,w)$. Since the vectors are real and nonzero, $\lambda$ is real. Uniqueness of a selected partner in its projective direction gives $u'=u$, hence $\lambda=1$ and $w'=w$. The injectivity of the evaluation-flat parametrization in \eqref{eq:conc-flat-model} now gives one distinct flat on $F_{p,q}$ per neighbor.
+They lie on the split quadric because $(u-w)\cdot(u+w)=|u|^2-|w|^2=0$, and $v=u+w\ne0$.
 
-Multiply a homogeneous direction separator for $u$ by one for $w$ and substitute $u=(v+y)/2$, $w=(v-y)/2$. The product has degree $O(A)$ and separates the corresponding neighbor parameter from all others. No physical scale ambiguity remains, because each selected star contains at most one physical partner in each projective direction.
+\emph{Distinctness.} If two neighbors have proportional parameters, then $(u',w')=\lambda(u,w)$. As the vectors are real and nonzero, $\lambda$ is real, so $u$ and $u'$ are displacements from $p$ to partners in the same direction. Such partners coincide by \cref{prop:red-independent-stars}, so $\lambda=1$ and the neighbors coincide. Since distinct parameters give distinct evaluation flats (\cref{sec:evaluation-flat-concentration}), each neighbor gives its own flat in $F_{p,q}$.
 
-For parameters in a common maximal isotropic plane, polarization on the original real representatives gives
+\emph{Separators.} Multiply a homogeneous degree-$D$ separator for the direction $u$ in the star of $p$ by one for $w$ in the star of $q$, and substitute $u=(v+y)/2$ and $w=(v-y)/2$. The product is homogeneous of degree $2D$, is nonzero at the parameter of $(p',q')$, and vanishes at the parameters of all other neighbors: such a neighbor differs from $(p',q')$ in its first or second coordinate, and its displacement there is the displacement to a different partner, which is annihilated by the corresponding separator.
+
+\emph{Isotropic subspaces.} For parameters in a common maximal isotropic subspace, polarization gives
 \[
  (u_i-w_i)\cdot(u_j+w_j)
- +(u_j-w_j)\cdot(u_i+w_i)=0,
+ +(u_j-w_j)\cdot(u_i+w_i)=2(u_i\cdot u_j-w_i\cdot w_j)=0.
 \]
-or equivalently
-\[
- u_i\cdot u_j=w_i\cdot w_j.
-\]
-The rule $u_i\mapsto w_i$ is a well-defined real isometry on their spans: every linear relation is preserved by equality of the Gram matrices and positive definiteness of the real norm. Extend it to some $S\in O(d)$. Every neighbor in this isotropic plane, together with the center, is a match for $x\mapsto q+S(x-p)$.
+So the vectors $u_i$ and $w_i$ have the same Gram matrix. By positive definiteness of the real inner product, $u_i\mapsto w_i$ extends to a well-defined isometry between their real spans, and then to some $S\in O(d)$. Every such neighbor, together with $(p,q)$, is then a match of the isometry $x\mapsto q+S(x-p)$. For $d\ge4$ the number of such neighbors is at most $N=A^{d/2}\le A^{d-2}$. For $d=3$, fewer than $C_{\mathrm{rich}}A$ of them survive the deletion of very rich motions. Thus every maximal isotropic subspace contains $O(A^{r-1})$ parameters, in every dimension.
 
-For $d\ge4$, the number of such neighbors is at most $N=A^{d/2}\le A^{d-2}$. For $d=3$, a collection with at least $C_{\mathrm{rich}}A$ neighbors would, together with the center, violate the survivor property established when the rich match edges were deleted. The surviving cap is therefore $O(A)$. This establishes precisely the isotropic hypothesis $O(A^{r-1})$ in every dimension. In particular no restriction to orientation-preserving motions was made.
-
-Factor the polynomial on $F_{p,q}$ into irreducible hypersurfaces. Each component has excess dimension $h=d-2=r-1$ above a neighbor flat, and lies in a hypersurface of degree at most $A$. Specification (b) of \cref{thm:conc-theorem} applies to it; that specification has no total-count hypothesis. Summing its bound $C\deg(V)A^{d-2}$ over components of total degree at most $A$ proves the result.
+\emph{Conclusion.} Factor the restriction of the polynomial to $F_{p,q}$ into irreducible hypersurfaces. The neighbor flats have dimension $\binom{d-1}{2}$, and each component has dimension $s_0-1=\binom{d-1}{2}+(d-2)$, that is, excess $h=d-2=r-1$; it lies in a hypersurface of degree at most $A$. Setting~(b) of \cref{thm:conc-theorem}, which has no cardinality hypothesis, bounds the number of neighbor flats in each component by $C\deg(V)A^{d-2}$. Summing over components of total degree at most $A$ proves the lemma.
 \end{proof}
 
-\subsection{One random sample completes the proof}
+\subsection{Sampling and the proof of Theorem~\ref{thm:main}}\label{subsec:red-sampling}
 
 \begin{proposition}\label{prop:red-main-contradiction}
-The graph $\mathcal{H}$ cannot satisfy both bounds in \cref{lem:red-global-concentration,lem:red-local-concentration}.
+The graph $\mathcal{H}$ cannot satisfy both \cref{lem:red-global-concentration} and \cref{lem:red-local-concentration}.
 \end{proposition}
 
 \begin{proof}
-Let $\mathcal{F}$ be the family of retained global pair flats and $m=|\mathcal{F}|$. At degree $D=\lfloor A\rfloor$, form the envelope of their union. Each flat is contained in one of its irreducible components. Assign it to one such component and group components by their dimensions $s_0+h$, $0\le h\le d$. If a group has total degree $a_h$, global concentration bounds its assigned flats by $C a_h A^h$. The Hilbert lower bound at the defining degree gives
-\[
- H_{\bigcup\mathcal{F}}(D)
- \ge c a_hD^{s_0+h}.
-\]
-There are only $d+1$ groups. Since $D\asymp A$,
+Let $\mathcal{F}$ be the family of pair flats of the vertices of $\mathcal{H}$, and put $m=|\mathcal{F}|$ and $D=\lfloor A\rfloor$.
+
+\emph{The family has large rank.} Let $a_h$ be the total degree of the irreducible components of dimension $s_0+h$ of $\Env_D(\bigcup\mathcal{F})$, for $0\le h\le d$. Each flat lies in one of these components, so \cref{lem:red-global-concentration} gives $m\le C\sum_ha_hA^h$. The envelope is defined by equations of degree $D$, so \cref{cor:poly-envelope} gives $H_{\bigcup\mathcal{F}}(D)\ge c\sum_ha_hD^{s_0+h}$. Since $D\asymp A$,
 \begin{equation}\label{eq:global-rank-lower}
  H_{\bigcup\mathcal{F}}(D)\ge c_4mA^{s_0}.
 \end{equation}
-This includes the case in which the envelope is the entire ambient space.
 
-Choose a fixed $\theta>0$ so small that
+\emph{A random sample.} Choose a fixed $\theta>0$ so small that
 \[
  2\theta m\binom{D+s_0}{s_0}<c_4mA^{s_0}
 \]
-for all sufficiently large terms of the sequence. Include each flat independently with probability $\theta$. By Markov's inequality the sample has at most $2\theta m$ members with probability at least $1/2$. At a vertex of degree $b$ the number of sampled neighbors has distribution $\mathrm{Bin}(b,\theta)$, so its probability of falling below $\theta b/2$ is at most $\exp(-\theta b/8)$. By \eqref{eq:minimum-degree}, a union bound over at most $N^2$ vertices gives probability $o(1)$ that this happens anywhere. We can therefore choose a sample with at most $2\theta m$ members and with at least $\theta\delta(\mathcal H)/2$ sampled neighbors at every vertex.
+for all large terms of the sequence. Include each flat independently with probability $\theta$. By Markov's inequality, the sample has at most $2\theta m$ members with probability at least $1/2$. At a vertex of degree $b$, the number of sampled neighbors is binomial with parameters $b$ and $\theta$, so it falls below $\theta b/2$ with probability at most $\exp(-\theta b/8)$. By~\eqref{eq:minimum-degree}, a union bound over the at most $N^2$ vertices shows that this happens somewhere with probability $o(1)$. Fix a sample $\mathcal{F}_0$ with at most $2\theta m$ members such that every vertex has at least $\theta\delta(\mathcal{H})/2$ sampled neighbors.
 
-At degree $D$ the restriction rank of the sample is at most its size times $\binom{D+s_0}{s_0}$, the dimension of the polynomials on one flat. By \eqref{eq:global-rank-lower}, this rank is strictly smaller than the rank of the full family. There is consequently a polynomial vanishing on the sample whose restriction to some flat $F$ is nonzero. This restriction vanishes on each intersection of $F$ with a sampled neighbor. The local parameters identify distinct neighbor flats, and their number is at least $\theta\delta(\mathcal H)/2$. By \eqref{eq:minimum-degree}, that number eventually exceeds $C A^{d-1}$, contradicting \cref{lem:red-local-concentration}.
+\emph{The contradiction.} The restriction rank of $\bigcup\mathcal{F}_0$ at degree $D$ is at most $|\mathcal{F}_0|\binom{D+s_0}{s_0}$, the size of the sample times the dimension of the polynomials of degree $D$ on one flat. By~\eqref{eq:global-rank-lower} and the choice of $\theta$, this is strictly smaller than $H_{\bigcup\mathcal{F}}(D)$. Hence some polynomial of degree at most $D$ vanishes on every sampled flat but not identically on some flat $F=F_{p,q}\in\mathcal{F}$. Its restriction to $F$ vanishes on the intersection of $F$ with each sampled neighbor of $(p,q)$. These are distinct flats of the form~\eqref{eq:neighbor-flat}, and there are at least $\theta\delta(\mathcal{H})/2$ of them. By~\eqref{eq:minimum-degree} this eventually exceeds $CA^{d-1}$, contradicting \cref{lem:red-local-concentration}.
 \end{proof}
 
-\Cref{prop:red-main-contradiction}, together with the three ingredients proved below, rules out~\eqref{eq:red-regime} in the least possible failing dimension. Thus there is no failing dimension. Equivalently, in each fixed dimension the ratio $|\Delta(P)|/|P|^{2/d}$ has a positive infimum: if it did not, a sequence with ratio tending to zero would give~\eqref{eq:red-regime}. This proves \cref{thm:main}, including its constant-factor strength.
+\begin{proof}[Proof of \cref{thm:main}]
+Given \cref{thm:sc-theorem,thm:conc-theorem,thm:mot-rich}, \cref{lem:red-global-concentration,lem:red-local-concentration} hold along the sequence~\eqref{eq:red-regime}, and \cref{prop:red-main-contradiction} shows that they cannot hold simultaneously. Hence there is no failing dimension: in every dimension $d\ge3$, the ratio $|\Delta(P)|/|P|^{2/d}$ has a positive infimum $c_d$ over sets with at least two points.
+\end{proof}
