@@ -1,78 +1,60 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
-\section{From a variance bound to volume}
+\section{Reduction to a variance inequality}
 \label{sec:reduction}
 
-We first deduce \cref{thm:main} from the variance bound below. For a probability measure $\mu$, write $\mathbb{E}_\mu f=\int f\,\rd \mu$ and $\Var_\mu(f)=\mathbb{E}_\mu(f-\mathbb{E}_\mu f)^2$.
+For a probability measure $\mu$ we write $\mathbb{E}_\mu f=\int f\,\rd\mu$ and $\Var_\mu(f)=\mathbb{E}_\mu(f-\mathbb{E}_\mu f)^2$. The analytic core of the paper is the following inequality, proved in \cref{sec:variance}.
 
 \begin{proposition}\label{prop:variance}
 Let $n\ge2$, $N\ge1$, $q\ge2$ be an even integer, and $\varepsilon>0$. Let $p_1,\ldots,p_N\in\mathbb{R}^n\setminus\{0\}$ and $h_1,\ldots,h_N>0$. Set
 \begin{equation}\label{eq:potential}
  \psi_i(x)=\left(\frac{\langle p_i,x\rangle}{h_i}\right)^q,
  \qquad V(x)=\frac{\varepsilon}{2}|x|^2+\sum_{i=1}^N\psi_i(x),
- \qquad d\mu=Z^{-1}\ee^{-V(x)}\,\rd x,
+ \qquad \rd\mu=Z^{-1}\ee^{-V(x)}\,\rd x,
 \end{equation}
-where $Z=\int_{\mathbb{R}^n}\ee^{-V(x)}\,\rd x$. For all real $b_1,\ldots,b_N$,
+where $Z=\int_{\mathbb{R}^n}\ee^{-V(x)}\,\rd x$. Then for all real $b_1,\ldots,b_N$,
 \begin{equation}\label{eq:variance}
- \Var_\mu\left(\sum_{i=1}^N b_i\psi_i\right)
- \le\sum_{i=1}^N b_i^2\mathbb{E}_\mu\psi_i.
+ \Var_\mu\Bigl(\sum_{i=1}^N b_i\psi_i\Bigr)
+ \le\sum_{i=1}^N b_i^2\,\mathbb{E}_\mu\psi_i.
 \end{equation}
 \end{proposition}
 
-Here the Gaussian term makes $Z$ finite, even if the vectors $p_i$ do not span $\mathbb{R}^n$. All polynomial moments are finite. The proof of \cref{prop:variance} occupies Sections~\ref{sec:moment}--\ref{sec:variance}.
+Since $\ee^{-V}\le\ee^{-\varepsilon|x|^2/2}$, the constant $Z$ is finite and $\mu$ has finite moments of all orders, whether or not the $p_i$ span $\mathbb{R}^n$. We first show how the proposition gives the inequality for intersections of slabs.
 
+\begin{lemma}\label{lem:slabs}
+Let $n\ge2$, let $p_1,\ldots,p_N\in\mathbb{R}^n\setminus\{0\}$ span $\mathbb{R}^n$, and let $h_i^0,h_i^1>0$. For $t\in[0,1]$ put $h_i(t)=(h_i^0)^{1-t}(h_i^1)^t$ and
+\[
+ P(t)=\{x\in\mathbb{R}^n:|\langle p_i,x\rangle|\le h_i(t)\text{ for }1\le i\le N\}.
+\]
+Then $|P(\lambda)|\ge|P(0)|^{1-\lambda}|P(1)|^\lambda$ for $0\le\lambda\le1$.
+\end{lemma}
 
-The proof will establish the dual estimate
+\begin{proof}
+The sets $P(t)$ are bounded because the $p_i$ span $\mathbb{R}^n$. Fix $\varepsilon>0$ and an even integer $q\ge2$, let $V_t$ be the potential \eqref{eq:potential} with widths $h_i(t)$, and put $Z(t)=\int\ee^{-V_t}\,\rd x$ and $\rd\mu_t=Z(t)^{-1}\ee^{-V_t}\,\rd x$. Since $\log h_i(t)$ is affine in $t$,
 \[
- \sum_{i=1}^N\frac{(\mathbb{E}_\mu u\psi_i)^2}{\mathbb{E}_\mu\psi_i}
- \le \mathbb{E}_\mu u^2
- \qquad\text{for every centered even }u\in L^2(\mu).
+ \dot V_t=\sum_ib_i\psi_i,\qquad\ddot V_t=\sum_ib_i^2\psi_i,
+ \qquad b_i=-q\log(h_i^1/h_i^0),
 \]
-Here centered means $\mathbb{E}_\mu u=0$, and the denominators are positive because each $p_i\ne0$ and $\mu$ has a positive density. Applied to $u=\sum_i b_i\psi_i-\mathbb{E}_\mu\sum_i b_i\psi_i$, this gives \eqref{eq:variance} by Cauchy--Schwarz.  We first prove the dual estimate on a class of smooth compactly supported tests, then use density to reach every such $u$.  This explains the roles of the density and tensor lemmas in the analytic proof.
+where $\psi_i$ is formed with the width $h_i(t)$. For $t\in[0,1]$ the first two $t$-derivatives of $\ee^{-V_t}$ are bounded by a polynomial times $\ee^{-\varepsilon|x|^2/2}$, so we may differentiate under the integral sign. \Cref{prop:variance} then gives
+\[
+ \frac{\rd^2}{\rd t^2}\log Z(t)=\Var_{\mu_t}(\dot V_t)-\mathbb{E}_{\mu_t}\ddot V_t\le0,
+\]
+and hence $Z(\lambda)\ge Z(0)^{1-\lambda}Z(1)^\lambda$.
 
-\begin{proof}[Proof of \cref{thm:main} from \cref{prop:variance}]
-Suppose first that $n\ge2$. Fix nonzero spanning vectors $p_1,\ldots,p_N$ and positive endpoint widths $h_i^0,h_i^1$. For $t\in[0,1]$, define
-\[
- h_i(t)=(h_i^0)^{1-t}(h_i^1)^t,\qquad
- P(t)=\{x:|\langle p_i,x\rangle|\le h_i(t)\text{ for all }i\}.
-\]
-The spanning condition makes each $P(t)$ bounded; positivity of the widths gives nonempty interior. Use these widths in \eqref{eq:potential} and denote the resulting integral by $Z_{q,\varepsilon}(t)$. For fixed $q,\varepsilon$, its first two derivatives may be taken under the integral: on a compact interval of $t$, the differentiated integrands are bounded by a polynomial times $\ee^{-\varepsilon|x|^2/2}$. With $b_i=-q\log(h_i^1/h_i^0)$ one has
-\[
- \dot V=\sum_i b_i\psi_i,\qquad
- \ddot V=\sum_i b_i^2\psi_i,
-\]
-and hence
-\[
- \frac{d^2}{dt^2}\log Z_{q,\varepsilon}(t)
- =\Var_{\mu_t}(\dot V)-\mathbb{E}_{\mu_t}\ddot V\le0
-\]
-by \cref{prop:variance}. Therefore
-\begin{equation}\label{eq:partition-concavity}
- Z_{q,\varepsilon}(\lambda)\ge
- Z_{q,\varepsilon}(0)^{1-\lambda}Z_{q,\varepsilon}(1)^\lambda.
-\end{equation}
-
-Keep $\varepsilon>0$ fixed and let $q$ tend to infinity through even integers. For each fixed $t$, the integrands converge almost everywhere to $\ee^{-\varepsilon|x|^2/2}\mathbf1_{P(t)}$. The exceptional set lies in the finitely many hyperplanes $\langle p_i,x\rangle=\pm h_i(t)$ and has measure zero. The common integrable bound $\ee^{-\varepsilon|x|^2/2}$ gives
-\[
- Z_{q,\varepsilon}(t)\longrightarrow
- \int_{P(t)}\ee^{-\varepsilon|x|^2/2}\,\rd x.
-\]
-Apply this at $t=0,\lambda,1$ in \eqref{eq:partition-concavity}, then let $\varepsilon\downarrow0$. Monotone convergence gives
-\begin{equation}\label{eq:slabs}
- |P(\lambda)|\ge |P(0)|^{1-\lambda}|P(1)|^\lambda.
-\end{equation}
+Now let $q\to\infty$ through even integers. Off the null set where $\langle p_i,x\rangle=\pm h_i(t)$ for some $i$, the integrand $\ee^{-V_t}$ converges to $\ee^{-\varepsilon|x|^2/2}\mathbf1_{P(t)}$, and it is dominated by $\ee^{-\varepsilon|x|^2/2}$. Hence the inequality persists for the integrals $\int_{P(t)}\ee^{-\varepsilon|x|^2/2}\,\rd x$ at $t=0,\lambda,1$. Letting $\varepsilon\downarrow0$ and using monotone convergence proves the lemma.
+\end{proof}
 
 \input{figure-slabs}
 
-\Cref{fig:slab-exhaustion} illustrates how additional slab directions refine an outer approximation.  To pass to all directions, let $K,L$ be as in \cref{thm:main}. Choose nested finite sets $D_m\subset S^{n-1}$ that contain the coordinate vectors and whose union is dense in the sphere. Define
-\[
- P_m(t)=\bigcap_{p\in D_m}
- \{x:|\langle p,x\rangle|\le h_K(p)^{1-t}h_L(p)^t\}.
-\]
-The bodies $P_m(t)$ decrease with $m$ and are all contained in the bounded body $P_1(t)$. By continuity of the support functions and their evenness,
-\[
- \bigcap_m P_m(t)=\mathcal{W}[h_K^{1-t}h_L^t].
-\]
-Indeed any point satisfying the dense set of inequalities satisfies all of them by continuity in the direction. Conversely, the Wulff inequalities imply the absolute-value constraints by evenness. At $t=0,1$ these intersections are $K,L$, respectively, by the supporting-half-space characterization of a convex body. Continuity of measure from above, applied at $0,\lambda,1$ in \eqref{eq:slabs}, proves \eqref{eq:main}.
+\begin{proof}[Proof of \cref{thm:main}]
+If $n=1$, then $K=[-a,a]$ and $L=[-b,b]$, the Wulff body $\mathcal{W}[h_K^{1-\lambda}h_L^\lambda]$ is the interval $[-a^{1-\lambda}b^\lambda,a^{1-\lambda}b^\lambda]$, and \eqref{eq:main} is an equality.
 
-Finally, in dimension one write $K=[-a,a]$ and $L=[-b,b]$ with $a,b>0$. Their Wulff interpolation is the interval with radius $a^{1-\lambda}b^\lambda$, whose length is $(2a)^{1-\lambda}(2b)^\lambda$. Thus \eqref{eq:main} is equality. The endpoints $\lambda=0,1$ are equality in every dimension.
+Let $n\ge2$ and put $f_t=h_K^{1-t}h_L^t$, a positive continuous even function on $S^{n-1}$. Choose finite sets $D_1\subset D_2\subset\cdots\subset S^{n-1}$ that contain the coordinate vectors and whose union is dense, and let
+\[
+ P_m(t)=\bigcap_{p\in D_m}\{x\in\mathbb{R}^n:|\langle p,x\rangle|\le f_t(p)\}.
+\]
+\Cref{lem:slabs}, applied to the directions $p_i\in D_m$ with $h_i^0=h_K(p_i)$ and $h_i^1=h_L(p_i)$, gives
+\[
+ |P_m(\lambda)|\ge|P_m(0)|^{1-\lambda}|P_m(1)|^\lambda.
+\]
+As $m\to\infty$, the bounded sets $P_m(t)$ decrease to $\mathcal{W}[f_t]$ (\cref{fig:slab-exhaustion}). Indeed, a point with $|\langle p,x\rangle|\le f_t(p)$ for a dense set of directions $p$ satisfies $\langle u,x\rangle\le f_t(u)$ for all $u$ by continuity; conversely, the Wulff inequalities at $p$ and $-p$ give $|\langle p,x\rangle|\le f_t(p)$ because $f_t$ is even. By continuity of measure from above, $|P_m(t)|\to|\mathcal{W}[f_t]|$, and $\mathcal{W}[f_0]=K$, $\mathcal{W}[f_1]=L$. This proves \eqref{eq:main}.
 \end{proof}

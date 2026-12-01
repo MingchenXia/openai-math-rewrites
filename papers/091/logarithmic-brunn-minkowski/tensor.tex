@@ -1,162 +1,111 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
-\section{A tensor estimate for the divergence tests}\label{sec:tensor}
+\section{A Bochner identity and a tensor inequality}\label{sec:tensor}
 
-The gradient and Hessian pairings in \eqref{eq:test-pairing} will be estimated using two quadratic energies, one for $W$ and one for $B$. The following lemma bounds their sum by $\mathbb{E}u^2$. Its proof uses weighted integration by parts and the moment equation; homogeneity enters only when the lemma is applied to the summands $\psi_i$ in \cref{sec:variance}.
+By \cref{lem:tests}(b), a test function $u=A(A-1)f$ can be paired with a function $F$ either through $W$ and $\nabla_xF$ or through $B$ and $D_x^2F$. The next lemma bounds the two associated quadratic forms in $H=D_x^2V$, namely $\mathbb{E}\,W\cdot HW$ and $\mathbb{E}\tr(MBHB)$, by $\mathbb{E}u^2$. It uses only the moment equation; the homogeneity of the slab potentials enters in \cref{sec:variance}.
 
 \begin{lemma}\label{lem:tensor}
-Let $d\mu=Z^{-1}\ee^{-V}dx$ and $d\nu=\ee^{-\varphi}dz$ be smooth probability measures on $\mathbb{R}^n$.  Suppose $D_z^2\varphi$ is positive definite and $x=\nabla\varphi(z)$ is a smooth diffeomorphism pushing $\nu$ to $\mu$. For a real $f\in C_c^\infty(\mathbb{R}_x^n)$, put
-\[
- \tau=D_z^2\varphi,\quad M=\tau^{-1},\quad H=D_x^2V,
- \quad B=\tau(D_x^2f)\tau,
- \quad W=\delta_\mu B,
- \quad u=\delta_\mu W.
-\]
-View source fields in target coordinates by the inverse moment map. Then
-\begin{equation}\label{eq:tensor-estimate}
- \mathbb{E}\tr\bigl((D_xW)^2\bigr)
- \ge \mathbb{E}\tr(MBHB),
-\end{equation}
-and
+Let $f\in C_c^\infty(\mathbb{R}^n)$ and let $B$, $W$ and $u$ be as in \eqref{eq:test-fields}. Then
+\begin{align}
+ \mathbb{E}u^2&=\mathbb{E}\,W\cdot HW+\mathbb{E}\tr\bigl((D_xW)^2\bigr),\label{eq:bochner}\\
+ \mathbb{E}\tr\bigl((D_xW)^2\bigr)&\ge\mathbb{E}\tr(MBHB),\label{eq:tensor-estimate}
+\end{align}
+where $(D_xW)_{ij}=\partial_{x_j}W_i$ and the square is a matrix square. Consequently
 \begin{equation}\label{eq:tensor-energy}
- \mathbb{E}u^2\ge\mathbb{E}\tr(MBHB)+\mathbb{E}W^THW.
+ \mathbb{E}u^2\ge\mathbb{E}\tr(MBHB)+\mathbb{E}\,W\cdot HW.
 \end{equation}
-Here $(D_xW)_{ij}=\partial_{x_j}W_i$, and the square in \eqref{eq:tensor-estimate} is a matrix square.
 \end{lemma}
 
 \begin{proof}
-All test fields used in the integrations by parts below have compact support. Weighted Bochner calculations underlie many variance estimates; see Bakry--\'Emery \cite[Proposition~3]{BakryEmery1985} and the transport-Hessian formulas in \cite[Section~4.3]{KLR2026}. Here the required identity is for a vector field, so we derive it explicitly and retain the matrix trace $\tr((D_xW)^2)$. First, for any such vector field $W$ and $u=\delta_\mu W$,
-\[
- \partial_{x_i}u
- =H_{ij}W_j+(V_{x_j}-\partial_{x_j})\partial_{x_i}W_j.
-\]
-Pairing with $W_i$ and using adjunction gives the weighted identity
-\begin{equation}\label{eq:bochner}
- \mathbb{E}u^2
- =\mathbb{E}W_i\partial_{x_i}u
- =\mathbb{E}W^THW
-   +\mathbb{E}(\partial_{x_j}W_i)(\partial_{x_i}W_j)
- =\mathbb{E}W^THW+\mathbb{E}\tr\bigl((D_xW)^2\bigr).
-\end{equation}
-Thus it remains to prove \eqref{eq:tensor-estimate}. Its proof compares two expansions, integrates their derivative terms by parts, and writes the resulting difference as a sum of squares.
+All fields below have compact support, so every integration by parts is justified.
 
-Recall $h=D_x^2f$ and $P=\tau h$ from \eqref{eq:test-fields}, and let $(C_i)_{kl}=C_{ikl}$, where $C=D_z^3\varphi$. The moment equation \eqref{eq:moment} reads
+\smallskip\noindent\emph{The Bochner identity.}
+Differentiating $u=\delta_\mu W$ gives $\partial_{x_i}u=H_{ij}W_j+(V_{x_j}-\partial_{x_j})\partial_{x_i}W_j$. Pairing with $W_i$ and moving $V_{x_j}-\partial_{x_j}$ across by adjunction, we get
 \[
- V(x(z))=\varphi(z)+\log\det\tau(z)-\log Z.
+ \mathbb{E}u^2=\mathbb{E}\,W\cdot\nabla_xu
+ =\mathbb{E}\,W\cdot HW+\mathbb{E}(\partial_{x_j}W_i)(\partial_{x_i}W_j),
 \]
-Its first derivative gives
+which is \eqref{eq:bochner}. This is a vector-field form of the weighted Bochner formula (compare Bakry--\'Emery \cite[Proposition~3]{BakryEmery1985} and \cite[Section~4.3]{KLR2026}); we keep the trace $\tr((D_xW)^2)$ rather than a norm.
+
+\smallskip\noindent\emph{Two expansions.}
+We prove \eqref{eq:tensor-estimate} by writing both sides as $\mathbb{E}\tr(MBMB)$ plus terms involving third derivatives, which we then compare pointwise. Let $C_{ijk}=\partial_i\partial_j\partial_k\varphi$, a fully symmetric tensor, and let $C_i$ be the matrix $(C_{ikl})_{k,l}$; thus $\partial_i\tau=C_i$ and $\partial_iM=-MC_iM$. Recall that $h=D_x^2f$, $P=\tau h$ and $B=\tau h\tau$, so that $MBM=h$.
+
+For the left-hand side, the commutation relation \eqref{eq:commutator} gives $\partial_lW_a=\partial_l\partial_k^*P_{ak}=R_{al}+B_{al}$ with $R_{al}=\partial_k^*\partial_lP_{ak}$. Thus $D_zW=B+R$, and $R$ is symmetric because $D_zW$ and $B$ are. Since $D_xW=(D_zW)M=(B+R)M$, expanding the square and integrating the cross term $2\,\mathbb{E}\tr(hR)$ by parts gives
+\begin{equation}\label{eq:trace-expansion}
+ \mathbb{E}\tr\bigl((D_xW)^2\bigr)
+ =\mathbb{E}\tr(MBMB)
+  +2\,\mathbb{E}(\partial_kh_{al})(\partial_lP_{ak})
+  +\mathbb{E}\tr(MRMR).
+\end{equation}
+
+For the right-hand side, write the moment equation \eqref{eq:moment} in the variable $z$ as $V(x(z))=\varphi(z)+\log\det\tau(z)-\log Z$. Differentiating once gives
 \[
- \tau_{ik}V_{x_k}=x_i+c_i,
- \qquad c_i=\tr(MC_i).
+ \tau_{ik}V_{x_k}=x_i+c_i,\qquad c_i=\tr(MC_i),
 \]
-Since $\partial_jM=-MC_jM$, differentiating once more gives
+and differentiating again gives
 \[
  (\tau H\tau)_{ij}
- =\tau_{ij}+M_{kl}\varphi_{klij}
+ =\tau_{ij}+M_{kl}\,\partial_i\partial_j\partial_k\partial_l\varphi
    -\tr(MC_iMC_j)-C_{ijk}V_{x_k}.
 \]
-To combine the fourth-derivative term and the term involving $\nabla_xV$ into a weighted divergence, note that
-\[
- \partial_dM_{dk}
- =-M_{da}C_{abd}M_{bk}=-c_bM_{bk},
- \qquad
- \partial_dM_{dk}-x_dM_{dk}=-V_{x_k}.
-\]
-Full symmetry of $D_z^4\varphi$ therefore yields
+The fourth-derivative term and the last term combine into a weighted divergence: from $\partial_dM_{dk}=-M_{da}C_{abd}M_{bk}=-c_bM_{bk}$ and the first identity we get $(\partial_d-x_d)M_{dk}=-V_{x_k}$, and therefore
 \begin{equation}\label{eq:twice-moment}
  (\tau H\tau-\tau)_{ij}
  =(\partial_d-x_d)(M_{dk}C_{ijk})
    -\tr(MC_iMC_j).
 \end{equation}
-
-For the other expansion, the commutator $[\partial_l,\partial_k^*]=\tau_{kl}$ gives
-\[
- D_zW=B+R,\qquad R_{al}=\partial_k^*\partial_lP_{ak}.
-\]
-Both $D_zW$ and $B$ are symmetric, so $R$ is symmetric. Since $D_xW=(B+R)M$ and $MBM=h$, expansion followed by one integration by parts gives
-\begin{equation}\label{eq:trace-expansion}
- \mathbb{E}\tr\bigl((D_xW)^2\bigr)
- =\mathbb{E}\tr(MBMB)
-  +2\mathbb{E}(\partial_kh_{al})(\partial_lP_{ak})
-  +\mathbb{E}\tr(MRMR).
-\end{equation}
-The last term is nonnegative: $\tr(MRMR)=\|M^{1/2}RM^{1/2}\|_{\mathrm{HS}}^2$. On the right side of \eqref{eq:tensor-estimate}, the coefficient of $\tau H\tau$ in the trace contraction is
-\[
- Q=MBMBM=h\tau h.
-\]
-Substituting \eqref{eq:twice-moment} and integrating its divergence term by parts gives
+Now $\tr(MBHB)=(\tau H\tau):Q$ and $\tau:Q=\tr(MBMB)$, where $Q=MBMBM=h\tau h$. Substituting \eqref{eq:twice-moment} and integrating the divergence term by parts (recall that $\partial_d-x_d=-\partial_d^*$), we get
 \begin{equation}\label{eq:H-expansion}
  \mathbb{E}\tr(MBHB)
  =\mathbb{E}\tr(MBMB)
    -\mathbb{E}(\partial_dQ_{ij})M_{dk}C_{ijk}
-   -\mathbb{E}Q_{ij}\tr(MC_iMC_j).
+   -\mathbb{E}\,Q_{ij}\tr(MC_iMC_j).
 \end{equation}
-The common first term cancels.  We now evaluate the three remaining contracted terms in coordinates where $\tau=I$ at the point under consideration.
+Since $\tr(MRMR)=\|M^{1/2}RM^{1/2}\|_{\mathrm{HS}}^2\ge0$, subtracting \eqref{eq:H-expansion} from \eqref{eq:trace-expansion} reduces \eqref{eq:tensor-estimate} to the pointwise inequality
+\begin{equation}\label{eq:pointwise}
+ \mathcal{I}:=2(\partial_kh_{al})(\partial_lP_{ak})
+ +(\partial_dQ_{ij})M_{dk}C_{ijk}
+ +Q_{ij}\tr(MC_iMC_j)\ge0.
+\end{equation}
 
-This normalization uses a constant dual change of coordinates. For an invertible constant matrix $T$, set
+\smallskip\noindent\emph{Normalization.}
+For an invertible matrix $T$, the substitution
 \[
- z=Tz',\qquad x'=T^Tx,\qquad
- f'(x')=f(T^{-T}x').
+ z=Tz',\qquad x'=T^{\mathsf T}x,\qquad
+ \varphi'(z')=\varphi(Tz'),\qquad
+ f'(x')=f(T^{-\mathsf T}x')
 \]
-The corresponding normalized potentials and partition function are
-\[
- \varphi'(z')=\varphi(Tz')-\log|\det T|,
- \qquad V'(x')=V(T^{-T}x'),
- \qquad Z'=|\det T|Z.
-\]
-They preserve both probability measures by change of variables, $x'=\nabla_{z'}\varphi'$, and the moment equation.  The chain rule gives
-\[
- \begin{array}{lll}
- \tau'=T^T\tau T,& B'=T^TBT,& R'=T^TRT,\\
- M'=T^{-1}MT^{-T},& h'=T^{-1}hT^{-T},& H'=T^{-1}HT^{-T},\\
- Q'=T^{-1}QT^{-T},& P'=T^TPT^{-T},& W'=T^TW.
- \end{array}
-\]
-Each $z$-derivative index, including all three indices of $C$, transforms covariantly with $T$; the same law holds for $\partial_k^*$. Also $D_{x'}W'=T^T(D_xW)T^{-T}$. It follows that every contracted scalar in \eqref{eq:trace-expansion} and \eqref{eq:H-expansion} is invariant. For example, in $(\partial_kh_{al})(\partial_lP_{ak})$ each index pairs one covariant and one contravariant factor. At a fixed point we may therefore take $T=\tau^{-1/2}$, using the value of $\tau$ at that point.  All derivatives are computed under this constant transformation.  No moving frame is differentiated; the integrations by parts have already been completed.
+preserves the relation $x'=\nabla\varphi'(z')$. Under it, every index of a $z$-derivative, of $\tau$ and $C$, and the first index of $P$, transforms with $T$, while every index of an $x$-derivative, of $M$, $h$ and $Q$, and the second index of $P$, transforms with $T^{-\mathsf T}$. Each contraction in $\mathcal{I}$ pairs one index of each kind, so $\mathcal{I}$ is invariant. To prove \eqref{eq:pointwise} at a given point, we may therefore take $T=\tau^{-1/2}$ there and assume that $\tau=M=I$ at that point.
 
-In these normalized coordinates, put
+\smallskip\noindent\emph{The pointwise inequality.}
+At a point where $\tau=M=I$, put
 \[
- S_{ijk}=f_{x_ix_jx_k},\qquad J_{ijk}=h_{ia}C_{ajk}.
+ S_{ijk}=f_{x_ix_jx_k},\qquad J_{ijk}=h_{ia}C_{ajk},\qquad J^{(12)}_{ijk}=J_{jik},
 \]
-The tensor $S$ is fully symmetric, and $J$ is symmetric in its last two indices.  Write $J^{(12)}_{ijk}=J_{jik}$, and use the Euclidean tensor norm and inner product in this frame. The three contractions are
-\begin{align}
- 2(\partial_kh_{al})(\partial_lP_{ak})
-   &=2\|S\|^2+2\langle S,J\rangle,\label{eq:normalized-cross}\\
- (\partial_dQ_{ij})C_{ijd}
-   &=2\langle S,J\rangle+\langle J,J^{(12)}\rangle,
-       \label{eq:normalized-derivative}\\
- Q_{ij}\tr(C_iC_j)&=\|J\|^2.\label{eq:normalized-cubic}
-\end{align}
-For \eqref{eq:normalized-cross}, use $\partial_kh_{al}=S_{alk}$ and $\partial_lP_{ak}=C_{ail}h_{ik}+S_{akl}$. For \eqref{eq:normalized-derivative}, differentiating the two factors $h$ in $Q=h\tau h$ gives the two copies of $\langle S,J\rangle$. Differentiating its middle factor gives
+and use the Euclidean inner product and norm of $3$-tensors. Thus $S$ is fully symmetric and $J$ is symmetric in its last two indices. By the chain rule, at this point
 \[
- \sum_{iabjd}h_{ia}C_{abd}h_{bj}C_{ijd}
- =\sum_d\tr(hC_dhC_d)
- =\langle J,J^{(12)}\rangle.
+ \partial_kh_{al}=S_{alk},\qquad
+ \partial_lP_{ak}=C_{ail}h_{ik}+S_{akl},\qquad
+ \partial_dQ_{ij}=S_{iad}h_{aj}+h_{ia}C_{abd}h_{bj}+h_{ia}S_{ajd}.
 \]
-Finally, \eqref{eq:normalized-cubic} follows by expanding $Q=h^2$ and the trace, using the full symmetry of $C$.
+Substituting and using the symmetries of $S$ and $C$, we obtain
+\begin{align*}
+ 2(\partial_kh_{al})(\partial_lP_{ak})&=2\|S\|^2+2\langle S,J\rangle,\\
+ (\partial_dQ_{ij})C_{ijd}&=2\langle S,J\rangle+\langle J,J^{(12)}\rangle,\\
+ Q_{ij}\tr(C_iC_j)&=\|J\|^2,
+\end{align*}
+so that $\mathcal{I}=2\|S\|^2+4\langle S,J\rangle+\|J\|^2+\langle J,J^{(12)}\rangle$. For instance, the middle term of $\partial_dQ_{ij}$ contributes $\sum_d\tr(hC_dhC_d)=\langle J,J^{(12)}\rangle$, and $Q=h^2$ at this point.
 
-Thus, apart from the nonnegative $R$ term, the integrand of \eqref{eq:trace-expansion} minus \eqref{eq:H-expansion} is
+Let $\Sym J$ denote the full symmetrization of $J$. Because $J$ is symmetric in its last two indices, $(\Sym J)_{ijk}=\frac13(J_{ijk}+J_{jik}+J_{kij})$, and the same symmetry gives $\sum_{ijk}J_{ijk}J_{kij}=\langle J,J^{(12)}\rangle$. As $\Sym$ is an orthogonal projection and $S$ is symmetric,
 \[
- 2\|S\|^2+4\langle S,J\rangle
-   +\|J\|^2+\langle J,J^{(12)}\rangle.
-\]
-Full symmetrization of $J$ is
-\[
- (\operatorname{Sym}J)_{ijk}
- =\frac{J_{ijk}+J_{jik}+J_{kij}}3.
-\]
-Its norm satisfies
-\[
- \|\operatorname{Sym}J\|^2
- =\frac{\|J\|^2+2\langle J,J^{(12)}\rangle}{3},
+ \|\Sym J\|^2=\langle J,\Sym J\rangle=\tfrac13\bigl(\|J\|^2+2\langle J,J^{(12)}\rangle\bigr),
  \qquad
- \langle S,\operatorname{Sym}J\rangle=\langle S,J\rangle.
+ \langle S,J\rangle=\langle S,\Sym J\rangle.
 \]
-Consequently the preceding integrand equals
+Consequently
 \begin{equation}\label{eq:tensor-squares}
- 2\|S+\operatorname{Sym}J\|^2
- +\frac16\|J-J^{(12)}\|^2\ge0.
+ \mathcal{I}
+ =2\|S+\Sym J\|^2
+ +\tfrac16\|J-J^{(12)}\|^2\ge0,
 \end{equation}
-This pointwise calculation proves \eqref{eq:tensor-estimate}; combining it with \eqref{eq:bochner} proves \eqref{eq:tensor-energy}.
+which proves \eqref{eq:pointwise} and hence \eqref{eq:tensor-estimate}. Together with \eqref{eq:bochner}, this gives \eqref{eq:tensor-energy}.
 \end{proof}
-
-For the soft slab potentials, $H$ is the sum of a positive quadratic part and the positive semidefinite Hessians of the homogeneous summands.  \cref{lem:tensor} will control each summand through the two terms on the right side of \eqref{eq:tensor-energy}.

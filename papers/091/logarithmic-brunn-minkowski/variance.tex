@@ -1,56 +1,61 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
-\section{The variance inequality}
+\section{Proof of the variance inequality}
 \label{sec:variance}
 
-The tensor estimate controls two terms containing the Hessian of the potential. Each homogeneous summand contributes to both terms, and one Cauchy--Schwarz inequality combines its contributions with the correct coefficient. All expectations below refer to the probability $\mu$ of \eqref{eq:potential}.
+Let $V$, $\psi_i$ and $\mu$ be as in \cref{prop:variance}. Since $q$ is even, $V$ is smooth and even, and $D^2V\ge\varepsilon I$ because each $\psi_i$ is convex. Thus \cref{lem:moment} applies, and we are in the setting of \cref{sec:identities}. Put
+\[
+ H_i=D_x^2\psi_i\ge0,\qquad a_i=\mathbb{E}\psi_i,
+\]
+so that $H=\varepsilon I+\sum_iH_i$; here $a_i>0$ because $p_i\ne0$ and $\mu$ has a positive density. Euler's identity for the $q$-homogeneous polynomials $\psi_i$ gives
+\begin{equation}\label{eq:euler}
+ x\cdot\nabla_x\psi_i=q\psi_i,\qquad H_ix=(q-1)\nabla_x\psi_i.
+\end{equation}
+By duality, \cref{prop:variance} follows from the next estimate.
+
+\begin{lemma}\label{lem:dual}
+For every even $u\in L^2(\mu)$ with $\mathbb{E}u=0$,
+\begin{equation}\label{eq:dual-bound}
+ \sum_{i=1}^N\frac{(\mathbb{E}\,u\psi_i)^2}{a_i}\le\mathbb{E}u^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Both sides of \eqref{eq:dual-bound} are continuous on $L^2(\mu)$, since the polynomials $\psi_i$ lie in $L^2(\mu)$. By \cref{lem:density} it therefore suffices to prove \eqref{eq:dual-bound} for $u=A(A-1)f$ with $f\in C_c^\infty(\mathbb{R}^n)$ even. Let $B$ and $W$ be as in \eqref{eq:test-fields}, and put $d_i=\mathbb{E}\,u\psi_i$.
+
+The point is that $d_i$ can be computed through $W$ or through $B$, and homogeneity relates both expressions to $a_i$. By \eqref{eq:test-pairing} and \eqref{eq:euler},
+\[
+ d_i=\mathbb{E}\tr(BH_i),\qquad
+ (q-1)d_i=(q-1)\,\mathbb{E}\,W\cdot\nabla_x\psi_i=\mathbb{E}\,W\cdot H_ix.
+\]
+Adding these identities and writing the integrands as inner products,
+\[
+ qd_i
+ =\mathbb{E}\bigl\langle H_i^{1/2}B\tau^{-1/2},\,H_i^{1/2}\tau^{1/2}\bigr\rangle_{\mathrm{HS}}
+ +\mathbb{E}\bigl\langle H_i^{1/2}W,\,H_i^{1/2}x\bigr\rangle.
+\]
+By Cauchy--Schwarz in $L^2(\mu)$,
+\[
+ q^2d_i^2
+ \le\bigl(\mathbb{E}\tr(MBH_iB)+\mathbb{E}\,W\cdot H_iW\bigr)
+ \bigl(\mathbb{E}\tr(\tau H_i)+\mathbb{E}\,x\cdot H_ix\bigr).
+\]
+The second factor equals $q^2a_i$. Indeed, $\psi_i$ is a polynomial and $\tau$ is bounded, so \cref{lem:cutoff}(a) applies to $k=\psi_i$; since $A\psi_i=x\cdot\nabla_x\psi_i-\tr(\tau H_i)$, it gives $\mathbb{E}\tr(\tau H_i)=\mathbb{E}\,x\cdot\nabla_x\psi_i=qa_i$, while $\mathbb{E}\,x\cdot H_ix=(q-1)\,\mathbb{E}\,x\cdot\nabla_x\psi_i=q(q-1)a_i$. Hence
+\[
+ \frac{d_i^2}{a_i}\le\mathbb{E}\tr(MBH_iB)+\mathbb{E}\,W\cdot H_iW.
+\]
+Since $\sum_iH_i=H-\varepsilon I\le H$ and $M>0$, summing over $i$ and applying \eqref{eq:tensor-energy} gives
+\[
+ \sum_i\frac{d_i^2}{a_i}\le\mathbb{E}\tr(MBHB)+\mathbb{E}\,W\cdot HW\le\mathbb{E}u^2.\qedhere
+\]
+\end{proof}
 
 \begin{proof}[Proof of \cref{prop:variance}]
-The potential is smooth and even, and $D^2V\ge\varepsilon I$. \Cref{lem:moment} therefore supplies the moment coordinates, with $0<\tau\le (4/\varepsilon)I$. Put
+The function $F=\sum_ib_i\psi_i$ is even and lies in $L^2(\mu)$. We may assume $F\ne\mathbb{E}F$. Then $u=(F-\mathbb{E}F)/\|F-\mathbb{E}F\|_2$ is even and centered, so Cauchy--Schwarz in $\mathbb{R}^N$ and \cref{lem:dual} give
 \[
- H_i=D_x^2\psi_i,\qquad a_i=\mathbb{E}\psi_i.
+ \|F-\mathbb{E}F\|_2=\mathbb{E}\,uF=\sum_ib_i\,\mathbb{E}\,u\psi_i
+ \le\Bigl(\sum_ib_i^2a_i\Bigr)^{1/2}
+ \Bigl(\sum_i\frac{(\mathbb{E}\,u\psi_i)^2}{a_i}\Bigr)^{1/2}
+ \le\Bigl(\sum_ib_i^2a_i\Bigr)^{1/2}.
 \]
-Each $H_i$ is positive semidefinite, and $a_i>0$ since $p_i\ne0$ and $\mu$ has positive density everywhere. Homogeneity gives
-\[
- x\cdot\nabla\psi_i=q\psi_i,\qquad H_i x=(q-1)\nabla\psi_i.
-\]
-The moment-coordinate integration by parts gives
-\[
- m_i:=\mathbb E\tr(\tau H_i)=\mathbb E(x\cdot\nabla\psi_i)=q a_i .
-\]
-For this integration by parts one can first multiply $\nabla\psi_i$ by a smooth cutoff equal to one on $B_R$ and supported on $B_{2R}$, with gradient $O(R^{-1})$. The cutoff error vanishes because $\tau$ is bounded and all polynomial moments are finite.
-
-For even $f\in C_c^\infty(\mathbb R^n)$ put
-\[
- B=\tau D_x^2 f\,\tau,\qquad W=\delta_\mu B,\qquad
- u=\delta_\mu W=A(A-1)f,\qquad M=\tau^{-1}.
-\]
-For each $i$, \eqref{eq:test-pairing} gives
-\[
- d_i:=\mathbb E(u\psi_i)=\mathbb E(W\cdot\nabla\psi_i)=\mathbb E\tr(BH_i).
-\]
-In the $L^2(\mu)$ direct sum of matrices and vectors, with the Hilbert--Schmidt inner product for matrices, pair
-\[
- (H_i^{1/2}\tau^{1/2},\,H_i^{1/2}x)
- \quad\text{with}\quad
- (H_i^{1/2}B\tau^{-1/2},\,H_i^{1/2}W).
-\]
-The pairing is $d_i+(q-1)d_i=q d_i$ by homogeneity. The squared norm of the first pair is $m_i+(q-1)m_i=q m_i$. Cauchy--Schwarz therefore gives
-\[
- \frac{d_i^2}{a_i}
- \le \mathbb E\tr(MBH_iB)+\mathbb E(W^{\mathsf T}H_iW),
-\]
-using $m_i=q a_i$. Since $D^2V=\varepsilon I+\sum_iH_i$, \cref{lem:tensor} and \eqref{eq:bochner} bound the sum of the right-hand sides by $\mathbb E u^2$. It follows that
-\begin{equation}\label{eq:dual-bound}
- \sum_i \frac{|\mathbb E(u\psi_i)|^2}{a_i}\le \|u\|_2^2 .
-\end{equation}
-The range density in \cref{lem:density} extends this inequality to every centered even $u\in L^2(\mu)$, since each $\psi_i$ belongs to $L^2(\mu)$.
-
-For $F=\sum_i b_i\psi_i$ and centered even $u$ with $\|u\|_2\le1$, another Cauchy--Schwarz inequality gives
-\[
- |\mathbb E(uF)|\le
- \left(\sum_i b_i^2a_i\right)^{1/2}
- \left(\sum_i|\mathbb E(u\psi_i)|^2/a_i\right)^{1/2}
- \le \left(\sum_i b_i^2a_i\right)^{1/2}.
-\]
-Taking the supremum in this subspace gives $\|F-\mathbb EF\|_2$ on the left. Squaring proves \eqref{eq:variance}, and \cref{sec:reduction} gives \cref{thm:main}.
+Squaring gives \eqref{eq:variance}. Together with \cref{sec:reduction}, this completes the proof of \cref{thm:main}.
 \end{proof}
