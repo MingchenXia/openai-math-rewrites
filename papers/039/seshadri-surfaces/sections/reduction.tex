@@ -1,0 +1,99 @@
+% Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
+\section{Jet tests and the reduction to equal multiplicities}\label{sec:reduction}
+
+Throughout, $S$ is a smooth integral complex projective surface, $L$ is an ample line bundle on $S$, and $H=L^2$.
+
+\subsection{Jet tests}
+For a holomorphic function $f$ near a point $q$ of a complex surface, $\ord_q(f)$ denotes its order of vanishing at $q$, with $\ord_q(0)=\infty$; in local coordinates, $\ord_q(f)\ge m$ means that all partial derivatives of $f$ of total order less than $m$ vanish at $q$. Let $F$ be a finite-dimensional space of holomorphic functions defined near distinct points $q_1,\ldots,q_r$. Its \emph{order-$m$ jet map} at $\mathbf q=(q_1,\ldots,q_r)$ is
+\[
+ J^m_{\mathbf q}\colon F\longrightarrow
+ \bigoplus_{j=1}^r\mathcal{O}_{q_j}/\mathfrak{m}_{q_j}^{m},
+ \qquad f\longmapsto (f\bmod\mathfrak{m}_{q_j}^{m})_{j=1}^r,
+\]
+where $\mathcal{O}_{q_j}$ is the ring of holomorphic germs at $q_j$ and $\mathfrak{m}_{q_j}$ is its maximal ideal. We say that $F$ has \emph{injective order-$m$ jets} at $\mathbf q$ if $J^m_{\mathbf q}$ is injective, that is, if no nonzero $f\in F$ vanishes to order at least $m$ at every $q_j$. In local coordinates, the \emph{jet matrix} of functions $f_1,\ldots,f_N$ at $\mathbf q$ has as its $i$th column the derivatives of $f_i$ of total order less than $m$ at $q_1,\ldots,q_r$; it has $r\binom{m+1}{2}$ rows. Thus $F$ has injective order-$m$ jets at $\mathbf q$ exactly when the jet matrix of a basis of $F$ has full column rank.
+
+A biholomorphic change of coordinates preserves the powers of the maximal ideals, and multiplication by a holomorphic unit induces an automorphism of each quotient $\mathcal{O}_{q_j}/\mathfrak{m}_{q_j}^m$. Hence these notions do not depend on coordinates, and they apply to sections of a line bundle by means of local frames.
+
+\begin{lemma}\label{lem:jet-open}
+Let $k,m,r$ be positive integers. The tuples $\mathbf p\in U_r$ at which $H^0(S,kL)$ has injective order-$m$ jets form a Zariski-open subset of $U_r$.
+\end{lemma}
+
+\begin{proof}
+Write $\varpi_1,\varpi_2\colon S\times S\to S$ for the projections and $\mathcal I$ for the ideal sheaf of the diagonal. The sheaf of principal parts
+\[
+ \mathcal J_{k,m}=\varpi_{1*}\bigl(\varpi_2^*(kL)\otimes
+                      \mathcal O_{S\times S}/\mathcal I^m\bigr)
+\]
+is locally free, with fiber $(kL)_p/\mathfrak m_p^m(kL)_p$ at $p$. Indeed, the thickened diagonal is finite over $S$, and its ideal filtration has successive quotients $kL\otimes\operatorname{Sym}^j\Omega_S^1$, $0\le j<m$ \cite[Tags \href{https://stacks.math.columbia.edu/tag/0G3P}{0G3P} and \href{https://stacks.math.columbia.edu/tag/0638}{0638}]{Stacks}. At a complex point this fiber also computes analytic jets, since in both cases it is the space of Taylor polynomials of degree less than $m$ in local parameters. The jet maps at the tuples $\mathbf p\in U_r$ are therefore the fibers of the evaluation map
+\[
+ H^0(S,kL)\otimes\mathcal O_{U_r}\longrightarrow\bigoplus_{i=1}^r\operatorname{pr}_i^*\mathcal J_{k,m},
+\]
+where $\operatorname{pr}_i\colon U_r\to S$ is the $i$th coordinate. The locus where this map of vector bundles is injective on fibers is the complement of the common zero locus of its maximal minors, hence Zariski open.
+\end{proof}
+
+\subsection{From jet tests to nefness}
+The following standard consequence of Riemann--Roch produces sections from classes of positive square.
+
+\begin{lemma}
+\label{lem:positive-square}
+Let $Y$ be a smooth integral complex projective surface, let $A$ be a nef real divisor class, and let $D$ be a $\mathbb{Q}$-divisor with $D^2>0$ and $A\cdot D>0$. Then $H^0(Y,\mathcal{O}_Y(kD))\ne0$ for every sufficiently large positive integer $k$ such that $kD$ is integral.
+\end{lemma}
+
+\begin{proof}
+Let $k$ run through the positive integers with $kD$ integral. For large $k$ we have $A\cdot(K_Y-kD)=A\cdot K_Y-kA\cdot D<0$, so $K_Y-kD$ is not linearly equivalent to an effective divisor, since $A$ is nef. By Serre duality \cite[Tag \href{https://stacks.math.columbia.edu/tag/0FVV}{0FVV}, Lemma 48.27.1(6)--(7)]{Stacks},
+\[
+ h^2(Y,\mathcal{O}_Y(kD))=h^0(Y,\mathcal{O}_Y(K_Y-kD))=0.
+\]
+Riemann--Roch on surfaces \cite[Tag \href{https://stacks.math.columbia.edu/tag/02UO}{02UO}]{Stacks} now gives
+\[
+ h^0(Y,\mathcal{O}_Y(kD))
+ \ge \chi(Y,\mathcal{O}_Y(kD))
+ =\frac{k^2D^2-kD\cdot K_Y}{2}+\chi(Y,\mathcal{O}_Y),
+\]
+which is positive for large $k$ because $D^2>0$.
+\end{proof}
+
+For $\mathbf p\in U_r$ we write $\pi\colon Y\to S$ for the blow-up at $\mathbf p$, with exceptional curves $E_1,\ldots,E_r$, and put $A=\pi^*L$ and $E=\sum_iE_i$. Then $A$ is nef, $A^2=H$, $A\cdot E_i=0$, and $E_i\cdot E_j=-\delta_{ij}$.
+
+\begin{lemma}\label{lem:sesha-upper}
+For every $\mathbf p\in U_r$ we have $\varepsilon(S,L;\mathbf p)\le\sqrt{H/r}$.
+\end{lemma}
+
+\begin{proof}
+If $A-\lambda E$ is nef, its square $H-r\lambda^2$ is nonnegative, because a nef class is a limit of ample classes.
+\end{proof}
+
+\begin{proposition}
+\label{prop:homogeneous-nef}
+Let $\mathbf p\in U_r$ and $w=\sqrt{H/r}$. Suppose that, for all positive integers $k,m$ with $m>kw$, no nonzero section of $kL$ vanishes to order at least $m$ at every $p_i$. Then $A-wE$ is nef on the blow-up at $\mathbf p$.
+\end{proposition}
+
+\begin{proof}
+Put $D_0=A-wE$, so that $D_0^2=H-rw^2=0$. Suppose that $D_0\cdot C<0$ for an integral curve $C\subset Y$. Then
+\[
+ (D_0-\delta C)^2=-2\delta\,D_0\cdot C+\delta^2C^2>0
+ \quad\text{and}\quad
+ A\cdot(D_0-\delta C)=H-\delta\,A\cdot C>0
+\]
+for every sufficiently small $\delta>0$; fix such a rational $\delta$. Both strict inequalities persist for $D=A-w'E-\delta C$ with $w'>w$ rational and sufficiently close to $w$. By \cref{lem:positive-square}, there is a positive integer $k$ such that $kD$ is integral and linearly equivalent to an effective divisor. Adding $k\delta C$ shows that the same holds for $kA-kw'E$.
+
+We turn this divisor into a section on $S$. Since $\pi$ is proper and birational and $S$ is normal, $\pi_*\mathcal O_Y=\mathcal O_S$. A function in $\pi_*\mathcal O_Y$ belongs to $\pi_*\mathcal O_Y(-nE)$ exactly when its multiplicity at each $p_i$ is at least $n$: in regular parameters at $p_i$, the substitution $(x,y)=(x,xu)$ on a chart of the blow-up shows that the order of vanishing along the exceptional curve is the degree of the lowest homogeneous term. Thus $\pi_*\mathcal O_Y(-nE)=\bigcap_i\mathcal I_{p_i}^{\,n}$, and the projection formula gives a nonzero section of $kL$ vanishing to order at least $kw'>kw$ at every $p_i$. This contradicts the hypothesis with $m=kw'$.
+\end{proof}
+
+\begin{proposition}\label{prop:reduction}
+Let $r$ be a positive integer and $w=\sqrt{H/r}$. Suppose that for every pair of positive integers $k,m$ with $m>kw$ there is some tuple in $U_r$ at which $H^0(S,kL)$ has injective order-$m$ jets. Then there is a countable union $Z_r$ of proper Zariski-closed subsets of $U_r$, with nonempty complement, such that for every $\mathbf p\in U_r\setminus Z_r$ the class $\pi^*L-w\sum_iE_i$ is nef on the blow-up at $\mathbf p$ and $\varepsilon(S,L;\mathbf p)=w$.
+\end{proposition}
+
+\begin{proof}
+For each pair $(k,m)$ with $m>kw$, the tuples at which $H^0(S,kL)$ does not have injective order-$m$ jets form a proper Zariski-closed subset of $U_r$, by \cref{lem:jet-open} and the hypothesis. Let $Z_r$ be the union of these countably many sets. As $U_r$ is irreducible, each of them is nowhere dense in the complex manifold $U_r(\mathbb C)$, so $Z_r\ne U_r$ by Baire's theorem. At every $\mathbf p\in U_r\setminus Z_r$, \cref{prop:homogeneous-nef} shows that $\pi^*L-w\sum_iE_i$ is nef, that is, $\varepsilon(S,L;\mathbf p)\ge w$; \cref{lem:sesha-upper} gives the reverse inequality.
+\end{proof}
+
+\Cref{thm:main} therefore follows from the next theorem, whose proof occupies \cref{sec:initial,sec:node,sec:lattice}.
+
+\begin{theorem}\label{thm:jet-tests}
+There is an integer $r_0$ such that, for every integer $r\ge r_0$ and all positive integers $k,m$ with $m>k\sqrt{H/r}$, the space $H^0(S,kL)$ has injective order-$m$ jets at some $r$ distinct points of $S$.
+\end{theorem}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Take $r_0$ from \cref{thm:jet-tests}. For every $r\ge r_0$, the hypothesis of \cref{prop:reduction} holds, and its conclusion is the assertion of \cref{thm:main}.
+\end{proof}

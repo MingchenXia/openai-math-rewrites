@@ -2,8 +2,11 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
 
 \usepackage{cgeometry}
+\newtheorem{maincorollary}[maintheorem]{Corollary}
 \crefname{maintheorem}{Theorem}{Theorems}
 \Crefname{maintheorem}{Theorem}{Theorems}
+\crefname{maincorollary}{Corollary}{Corollaries}
+\Crefname{maincorollary}{Corollary}{Corollaries}
 
 \addbibresource{ComplexGeometry.bib}
 \defbibheading{bibliography}[\refname]{\section*{#1}}
@@ -22,8 +25,6 @@
 
 \DeclareMathOperator{\conv}{conv}
 \DeclareMathOperator{\mult}{mult}
-\DeclareMathOperator{\rk}{rank}
-\DeclareMathOperator{\id}{id}
 
 \title{Maximal Seshadri constants on arbitrary polarized surfaces}
 \author{}
@@ -32,17 +33,18 @@
 \begin{document}
 
 \begin{abstract}
-Let $L$ be an ample line bundle on a smooth integral complex projective surface $S$. We prove that the multipoint Seshadri constant of $L$ at $r$ very general points is $\sqrt{L^2/r}$ for all sufficiently large $r$. The proof transfers injective jet tests from finite subgroups of a two-dimensional torus.
+Let $L$ be an ample line bundle on a smooth integral complex projective surface $S$. We prove that the multipoint Seshadri constant of $L$ at $r$ very general points is $\sqrt{L^2/r}$ for all sufficiently large $r$. The proof degenerates sections of multiples of $L$ near a nodal curve to monomials and tests these monomials at finite subgroups of a two-dimensional torus.
 \end{abstract}
 
 \maketitle
 
 \input{sections/introduction}
+\input{sections/reduction}
 \input{sections/jets}
 \input{sections/node}
 \input{sections/compression}
 \input{sections/lattice}
-\input{sections/nef}
+\input{sections/fields}
 
 \printbibliography
 

@@ -1,22 +1,20 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
 \section{Introduction}\label{sec:introduction}
 
-Let $S$ be a smooth integral complex projective surface and $L$ an ample line bundle. We use additive notation for tensor powers and put $H=L^2$. For a tuple of distinct points $\mathbf{p}=(p_1,\ldots,p_r)$, the multipoint Seshadri constant is
+Let $S$ be a smooth integral complex projective surface and $L$ an ample line bundle on $S$. We write tensor powers additively and put $H=L^2$. For distinct points $\mathbf{p}=(p_1,\ldots,p_r)$ of $S$, the multipoint Seshadri constant is
 \[
  \varepsilon(S,L;\mathbf{p})
  =\inf_C\frac{L\cdot C}{\sum_{i=1}^r\mult_{p_i}C},
 \]
-where $C$ ranges over integral curves meeting at least one of the points. If $\pi:Y\to S$ is the blow-up of these points, with exceptional curves $E_1,\ldots,E_r$, the same constant is the largest $\lambda\ge0$ for which $\pi^*L-\lambda\sum_iE_i$ is nef. Here a real divisor class is \emph{nef} if it has nonnegative intersection with every integral curve. The square of this nef class is nonnegative, which gives
+where $C$ ranges over the integral curves through at least one of the points. Let $\pi\colon Y\to S$ be the blow-up of the points, with exceptional curves $E_1,\ldots,E_r$. A real divisor class on a surface is \emph{nef} if it has nonnegative intersection with every integral curve. For the strict transform $\widetilde C$ of a curve $C\subset S$ we have $(\pi^*L-\lambda\sum_iE_i)\cdot\widetilde C=L\cdot C-\lambda\sum_i\mult_{p_i}C$, while $(\pi^*L-\lambda\sum_iE_i)\cdot E_j=\lambda$. Hence $\varepsilon(S,L;\mathbf p)$ is the largest $\lambda\ge0$ for which $\pi^*L-\lambda\sum_iE_i$ is nef. A nef class has nonnegative square, and the square of this class is $H-r\lambda^2$, so
 \begin{equation}\label{eq:upper-bound}
- \varepsilon(S,L;\mathbf{p})\le\sqrt{\frac Hr};
+ \varepsilon(S,L;\mathbf{p})\le\sqrt{\frac Hr}
 \end{equation}
-see \cref{lem:sesha-upper}.
-
-Write
+(\cref{lem:sesha-upper}). Let
 \[
  U_r=\{(p_1,\ldots,p_r)\in S^r:p_i\ne p_j\text{ for }i\ne j\}.
 \]
-A property holds at \emph{very general} tuples if its failures are contained in a countable union of proper Zariski-closed subsets of $U_r$.
+A property holds at \emph{very general} tuples if the tuples at which it fails are contained in a countable union of proper Zariski-closed subsets of $U_r$.
 
 \begin{maintheorem}\label{thm:main}
 For every smooth integral complex projective surface $S$ and every ample line bundle $L$ on $S$, there is an integer $r_0=r_0(S,L)$ with the following property. For each integer $r\ge r_0$, there is a countable union $Z_r$ of proper Zariski-closed subsets of $U_r$, with nonempty complement, such that for every $\mathbf{p}\in U_r\setminus Z_r$ the class
@@ -29,13 +27,25 @@ is nef on the blow-up at $\mathbf{p}$. Consequently,
 \]
 \end{maintheorem}
 
-This exposition follows the proof in \cite{OpenAIMathSource}.
+The equality is the qualitative Nagata--Biran conjecture for surfaces \cite[Conjecture~4.3]{SyzdekSzemberg2010}. Harbourne obtained the volume bound for sufficiently large $r$ with $rL^2$ a square \cite[Proposition~I.2]{Harbourne2003}. A standard descent argument (\cref{sec:fields}) extends \cref{thm:main} to other ground fields.
 
+\begin{maincorollary}\label{cor:fields}
+Let $K$ be an uncountable algebraically closed field of characteristic zero, let $S$ be a smooth integral projective surface over $K$, and let $L$ be an ample line bundle on $S$. There is an integer $r_0=r_0(S,L)$ such that, for every $r\ge r_0$, outside a countable union of proper Zariski-closed subsets of $U_r$, with nonempty complement, one has
+\[
+ \varepsilon(S,L;p_1,\ldots,p_r)=\sqrt{L^2/r}.
+\]
+\end{maincorollary}
 
-The equality is the qualitative Nagata--Biran conjecture for surfaces \cite[Conjecture~4.3]{SyzdekSzemberg2010}. Harbourne obtained the volume bound for sufficiently large $r$ with $rL^2$ a square \cite[Proposition~I.2]{Harbourne2003}. \Cref{cor:fields} extends the present result to uncountable algebraically closed fields of characteristic zero.
+\subsection*{Strategy of the proof}
+Fix $r$ and put $w=\sqrt{H/r}$.
 
-It suffices to rule out nonzero sections of $kL$ that vanish to order $m>k\sqrt{H/r}$ at every point of a very general tuple. Indeed, a curve meeting the square-zero boundary class negatively would produce such a section by a rational perturbation and surface Riemann--Roch (\cref{sec:nef}). This reduces nefness against curves of arbitrary multiplicity vectors to equal-order jet tests.
+\emph{Reduction to jet tests} (\cref{sec:reduction}). The class $\pi^*L-w\sum_iE_i$ has square zero. If it were negative on a curve, subtracting a small multiple of that curve would give a class of positive square, and Riemann--Roch would produce, for some $k$, a nonzero section of $kL$ vanishing to order $m>kw$ at every $p_i$. It therefore suffices that, for all positive integers $k,m$ with $m>kw$, no such section exists; in other words, the order-$m$ jet map of $H^0(S,kL)$ at the $r$ points is injective. Each of these countably many conditions is Zariski open, so we only need, for each pair $(k,m)$ separately, one tuple at which it holds (\cref{thm:jet-tests}).
 
-An integral divisor with an ordinary node supplies a bound for the least Taylor exponents of sections. The two branches control the bound through intersection multiplicities. Diagonal slice compression then replaces the bounding quadrilateral by a triangle of area $H/2$. Both changes of section spaces carry an injective jet test on the resulting monomial space back to a test on the surface (\cref{sec:jets,sec:node,subsec:sec-compression}).
+\emph{Degeneration to monomials} (\cref{sec:initial,sec:node}). Fix an integral curve $V\in|dL|$ with a node $p$, and coordinates $(x,z)$ at $p$ in which the branches of $V$ are the axes. Comparing the restrictions of a section of $kL$ to the two branches with the intersection number $kdH$ shows that its initial exponent, for a weighted monomial order depending on a parameter $t$, lies in $kQ_t$, where $Q_t$ is a quadrilateral of area $H/2$. This area is optimal: a basis of $H^0(S,kL)$ has distinct initial exponents, and $h^0(S,kL)$ grows like $k^2H/2$. Dilating the coordinates toward $p$ degenerates $H^0(S,kL)$ to a space of monomials, and full rank of a jet matrix survives small deformations. Thus an injective jet test for the monomials with exponents in $kQ_t$, at points of the torus $(\mathbb{C}^\times)^2$, yields one for $H^0(S,kL)$ near $p$. A second degeneration, sliding the diagonal slices of $Q_t$, replaces $Q_t$ by a triangle $P_t$ of the same area with a horizontal side.
 
-For each sufficiently large $r$, we choose the shape of this triangle and an index-$r$ sublattice of $\mathbb{Z}^2$. The dual finite subgroup of $(\mathbb{C}^{\times})^2$ gives the test tuple. Decomposition into its characters reduces the multiplicity bound to an estimate for horizontal slices of the triangle (\cref{sec:lattice}). The subgroup is chosen before the orders $k,m$ are fixed. The transferred tests are open rank conditions, so they hold simultaneously outside one countable union of proper closed sets.
+\emph{Finite subgroups as test points} (\cref{sec:lattice}). We test the monomials in $kP_t$ at a subgroup $G\subset(\mathbb{C}^\times)^2$ of order $r$, the annihilator of an index-$r$ sublattice of $\mathbb{Z}^2$. Averaging over $G$ splits a Laurent polynomial that vanishes to order $m$ along $G$ into components supported on cosets of the sublattice, each vanishing to order $m$ at the identity. In lattice coordinates, such a component is supported in a triangle of area $\rho^2/2$, where $\rho=kw$. A slicing argument shows that if this triangle also has vertical range $\rho$, the order at the identity is at most $\rho<m$. If the sublattice is $\mathbb{Z}u+r\mathbb{Z}^2$ for a primitive vector $u$, the vertical range is $k/r$ times the length of the interval $\det(u,P_t)$, so this length must equal $\sqrt{rH}$ exactly. Varying $t$ changes the shape of $P_t$ continuously, and for every sufficiently large $r$ a suitable pair $(t,u)$ exists (\cref{lem:direction}). This is the only place where $r\ge r_0$ is needed.
+
+Finally, \cref{sec:fields} proves \cref{cor:fields}.
+
+\subsection*{Relation to other work}
+The variable Newton--Okounkov quadrilaterals of Ciliberto, Farnik, K{\"u}ronya, Lozovanu, Ro\'e, and Shramov \cite[Section~5.1 and Corollary~5.8]{CFKLRS2016} suggested the weighted diagrams used here. The nodal bound on an arbitrary polarized surface and the diagonal compression are proved directly; the plane corollary in that source is not a premise. Gundlach's discussion of varying triangles \cite[Section~6, Remark~28, Question~29, and Remark~30]{Gundlach2021} motivated the search for continuously varying triangle interpolation tests; our multiplicity estimate for triangles is proved by slices and Laurent-polynomial factorization, not by a topological argument. Finite jet matrices also underlie monomial diagram methods for plane interpolation \cite[Propositions~10 and~13]{Dumnicki2007}. This exposition follows the proof in \cite{OpenAIMathSource}.

@@ -1,0 +1,20 @@
+% Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
+\section{Other ground fields}\label{sec:fields}
+
+We deduce \cref{cor:fields} from \cref{thm:main} by descending to a countable field and specializing the generic point.
+
+\begin{proof}[Proof of \cref{cor:fields}]
+Descend the projective equations of $S$ and the finite gluing data of $L$ to a subfield $F\subset K$ finitely generated over $\mathbb{Q}$. This gives a smooth geometrically integral projective surface $S_0$ over $F$ and an ample line bundle $L_0$ on $S_0$ whose base change to $K$ is $(S,L)$; these properties descend through field extension, and the finite-data descent and ampleness criteria are recorded in \cite[Tags \href{https://stacks.math.columbia.edu/tag/01ZM}{01ZM} and \href{https://stacks.math.columbia.edu/tag/0D3C}{0D3C}]{Stacks}. The field $F$ is countable, so it embeds into $\mathbb{C}$. Fix such an embedding and let $r_0$ be the integer given by \cref{thm:main} for $(S_{0,\mathbb{C}},L_{0,\mathbb{C}})$. Intersection numbers do not change under field extension, so $L_0^2=L^2=H$.
+
+Fix $r\ge r_0$ and put $w=\sqrt{H/r}$ and $U_{r,0}=U_r(S_0)$. For every pair of positive integers $k,m$ with $m>kw$, the principal-parts construction in the proof of \cref{lem:jet-open} gives an evaluation map
+\[
+ H^0(S_0,kL_0)\otimes\mathcal{O}_{U_{r,0}}
+ \longrightarrow
+ \bigoplus_{i=1}^r\operatorname{pr}_i^*\mathcal{J}_{k,m}.
+\]
+Its noninjectivity locus $B_{k,m}\subset U_{r,0}$ is closed, being cut out by maximal minors. Principal parts and these minors commute with field extension, as does $H^0$ by flat base change \cite[Tag \href{https://stacks.math.columbia.edu/tag/02KH}{02KH}]{Stacks}. We claim that $B_{k,m}$ is a proper subset. By \cref{thm:main}, there is a complex tuple at which $A-wE$ is nef, where $A=\pi^*L_{0,\mathbb{C}}$ and $E=\sum_iE_i$ on the blow-up. A nonzero section in the kernel of the evaluation map at this tuple would give an effective divisor of class $kA-mE$, whose intersection with $A-wE$ is $kH-rmw<kH-rkw^2=0$, which is impossible. Hence $B_{k,m}\otimes_F\mathbb{C}$ is a proper subset of $U_r(S_{0,\mathbb{C}})$. Therefore $B_{k,m}$ is a proper closed subset of the irreducible variety $U_{r,0}$, and so is its base change $B_{k,m,K}\subset U_r$.
+
+Let $Z_r=\bigcup_{k,m:\,m>kw}B_{k,m,K}$, a countable union of proper closed subsets of $U_r$. Its complement contains a $K$-point. Indeed, the function field $F(U_{r,0})$ has transcendence degree $2r$ over $F$ and embeds over $F$ into $K$: choose $2r$ elements of $K$ algebraically independent over the countable field $F$, and extend the resulting embedding of a rational function field across the finite algebraic extension, using that $K$ is algebraically closed. The corresponding $K$-point lies over the generic point of $U_{r,0}$ and therefore avoids all the $B_{k,m}$.
+
+At every tuple outside $Z_r$, all the jet tests with $m>kw$ are injective. The proofs of \cref{lem:positive-square,prop:homogeneous-nef} use only Serre duality, surface Riemann--Roch and the blow-up ideal identity, and are valid over $K$; they give the nefness of $\pi^*L-w\sum_iE_i$. The proof of \cref{lem:sesha-upper} is also valid over $K$ and gives the matching upper bound.
+\end{proof}

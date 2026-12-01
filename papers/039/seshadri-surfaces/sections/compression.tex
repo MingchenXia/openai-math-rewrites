@@ -1,14 +1,14 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
 \subsection{Compressing diagonal slices}\label{subsec:sec-compression}
 
-The quadrilateral in \cref{prop:quadrilateral} bounds the initial exponents of sections.  We next reduce its jet tests to those of the triangle
+We now reduce jet tests for $\mathcal{M}(kQ_t)$ to jet tests for the triangle
 \[
- P_t=\conv\{(-b,0),(a,0),(0,c)\}.
+ P_t=\conv\{(-b,0),(a,0),(0,c)\},
 \]
-Since $a+b=dH$ and $c=1/d$, this triangle has area $c(a+b)/2=H/2$. The reduction preserves the length of each diagonal slice and moves its lower endpoint to height zero.  Throughout this subsection we test the full monomial spaces $\mathcal{M}(kQ_t)$ and $\mathcal{M}(kP_t)$.  The initial monomials of sections need only span a subspace of the former.
+which has the same area $c(a+b)/2=H/2$ and, unlike $Q_t$, a horizontal side; this will be essential in \cref{sec:lattice}. We cut $Q_t$ into slices parallel to $(1,1)$ and slide each slice down to the horizontal axis (\cref{fig:compression}). Note that we test the full monomial spaces $\mathcal{M}(kQ_t)$ and $\mathcal{M}(kP_t)$; the initial monomials of sections need only span a subspace of the former.
 
 \begin{lemma}\label{lem:slices}
-For $-b\le q\le a$, the slice of $Q_t$ on the line $\alpha-\beta=q$ has length in the $\beta$ coordinate equal to
+Under the shear $(\alpha,\beta)\mapsto(q,\beta)=(\alpha-\beta,\beta)$, the quadrilateral $Q_t$ maps onto the convex quadrilateral with vertices $(0,0)$, $(a,0)$, $(0,c)$, $(-b,b)$, in this cyclic order. Its vertical slices lie over $-b\le q\le a$, and the slice over $q$ is the interval from $\max(0,-q)$ to $\max(0,-q)+\ell_t(q)$, where
 \[
  \ell_t(q)=
  \begin{cases}
@@ -16,43 +16,24 @@ For $-b\le q\le a$, the slice of $Q_t$ on the line $\alpha-\beta=q$ has length i
  c(1-q/a),&0\le q\le a.
  \end{cases}
 \]
-There are no slices outside this interval, and
+Consequently,
 \[
  P_t=\{(q,h):-b\le q\le a,\ 0\le h\le\ell_t(q)\}.
 \]
 \end{lemma}
 
 \begin{proof}
-The strict inequality defining $t$ is equivalent to
-\[
- c(a+b)>ab.
-\]
-Thus $(c,c)$ lies strictly beyond the segment joining $(a,0)$ to $(0,b)$, on the side away from the origin.  In the coordinates $(q,\beta)=(\alpha-\beta,\beta)$, the four vertices of $Q_t$, in cyclic order, are
-\[
- (0,0),\quad (a,0),\quad (0,c),\quad (-b,b).
-\]
-For $0\le q\le a$, the slice runs from $\beta=0$ to $\beta=c(1-q/a)$.  For $-b\le q\le0$, it runs from
-\[
- \beta=-q
- \qquad\text{to}\qquad
- \beta=c+\frac{c-b}{b}q.
-\]
-Subtracting the endpoints gives the stated formula.  The region below this tent is precisely $P_t$, as illustrated in \cref{fig:compression}.
+The shear is linear, so it maps the convex quadrilateral $Q_t$ onto the convex quadrilateral spanned by the images $(0,0)$, $(a,0)$, $(0,c)$, $(-b,b)$ of its vertices, in the same cyclic order. For $0\le q\le a$, the slice over $q$ is bounded by the edges from $(0,0)$ to $(a,0)$ and from $(a,0)$ to $(0,c)$, so it runs from $0$ to $c(1-q/a)$. For $-b\le q\le0$, it is bounded by the edges from $(0,0)$ to $(-b,b)$ and from $(-b,b)$ to $(0,c)$, so it runs from $-q$ to $c+q(c-b)/b=-q+c(1+q/b)$. The final assertion holds because $\ell_t(q)$ is also the height of $P_t$ over $q$.
 \end{proof}
 
 \input{figures/compression}
 
-
 \begin{proposition}\label{prop:compression}
-Let $k,m,r$ be positive integers.  If $\mathcal{M}(kP_t)$ has injective order-$m$ jets at some $r$ distinct points of $(\mathbb{C}^\times)^2$, then $\mathcal{M}(kQ_t)$ has injective order-$m$ jets at some $r$ distinct points of $(\mathbb{C}^\times)^2$.
+Let $k,m,r$ be positive integers and $t>T$. If $\mathcal{M}(kP_t)$ has injective order-$m$ jets at some $r$ distinct points of $(\mathbb{C}^\times)^2$, then $\mathcal{M}(kQ_t)$ has injective order-$m$ jets at some $r$ distinct points of $(\mathbb{C}^\times)^2$.
 \end{proposition}
 
 \begin{proof}
-Use the torus coordinates
-\[
- (x,z)=(u,v/u),\qquad (u,v)=(x,xz).
-\]
-A monomial $x^\alpha z^\beta$ becomes $u^qv^\beta$, where $q=\alpha-\beta$.  For every nonempty integer slice $q$ of $kQ_t$, write
+Put $v=xz$, so that $x^\alpha z^\beta=x^qv^\beta$ with $q=\alpha-\beta$. For every integer $q$ such that the slice of $kQ_t$ on the line $\alpha-\beta=q$ contains lattice points, let
 \[
  \beta_q^-=
  \min\{\beta\in\mathbb{Z}:(q+\beta,\beta)\in kQ_t\},
@@ -60,46 +41,33 @@ A monomial $x^\alpha z^\beta$ becomes $u^qv^\beta$, where $q=\alpha-\beta$.  For
  \beta_q^+=
  \max\{\beta\in\mathbb{Z}:(q+\beta,\beta)\in kQ_t\}.
 \]
-Convexity of the slice implies that all integers between these endpoints occur.  Hence the slice has the basis
+By convexity all integers between them occur, and $\beta_q^-\ge0$ because $Q_t\subset\mathbb{R}_{\ge0}^2$. Since $(v-1)^h$ is a monic polynomial of degree $h$ in $v$, the functions
 \begin{equation}\label{eq:compression-row-basis}
- u^qv^{\beta_q^-}(v-1)^h,
- \qquad 0\le h\le\beta_q^+-\beta_q^-.
+ \psi_{q,h}=x^qv^{\beta_q^-}(v-1)^h,
+ \qquad 0\le h\le\beta_q^+-\beta_q^-,
 \end{equation}
-Indeed, expanding $(v-1)^h$ gives a triangular change of basis from the consecutive powers of $v$, with diagonal entries equal to one.  By \cref{lem:slices},
-\[
- h\le\beta_q^+-\beta_q^-
- \le k\ell_t(q/k).
-\]
-Consequently every pair $(q,h)$ in \eqref{eq:compression-row-basis} belongs to $kP_t\cap\mathbb{Z}^2$. These pairs are distinct, both within each slice and between different slices.
+taken over all such $q$, form a basis of $\mathcal{M}(kQ_t)$. By \cref{lem:slices}, applied to $kQ_t$, we have $h\le\beta_q^+-\beta_q^-\le k\ell_t(q/k)$, so every index $(q,h)$ in \eqref{eq:compression-row-basis} lies in $kP_t\cap\mathbb{Z}^2$. These indices are pairwise distinct.
 
-Let $(u_i,y_i)$, $1\le i\le r$, be distinct torus points giving an injective jet test for $\mathcal{M}(kP_t)$, now written in the variables $(u,y)$.  For a positive parameter $s$, substitute $v=1+sy$ into \eqref{eq:compression-row-basis} and divide its member indexed by $h$ by $s^h$.  The resulting functions are
+For $s>0$ consider
+\[
+ \Phi_s(x,y)=\Bigl(x,\frac{1+sy}{x}\Bigr),
+\]
+a biholomorphism from $\{(x,y):x\ne0,\ 1+sy\ne0\}$ onto $(\mathbb{C}^\times)^2$, with inverse $(x,z)\mapsto(x,(xz-1)/s)$. Since $v\circ\Phi_s=1+sy$,
 \begin{equation}\label{eq:compression-limit}
- u^q(1+sy)^{\beta_q^-}y^h
- \longrightarrow u^qy^h
- \qquad (s\longrightarrow0^+).
+ s^{-h}\,\psi_{q,h}\circ\Phi_s=x^q(1+sy)^{\beta_q^-}y^h
+ \longrightarrow x^qy^h
+ \qquad (s\to0),
 \end{equation}
-The convergence is locally uniform, with every spatial derivative, on fixed neighborhoods of the finitely many test points.  To see this, choose bounded neighborhoods on which $u$ stays away from zero and then take $s$ small enough that $|sy|<1/2$ there.  The factors $(1+sy)^{\beta_q^-}$ are holomorphic and converge uniformly to one on slightly larger neighborhoods, so the derivative assertion follows from the Cauchy estimates.  The argument also applies to negative Laurent powers, since $1+sy$ stays away from zero.
-
-The distinct limiting monomials in \eqref{eq:compression-limit} span a subspace of $\mathcal{M}(kP_t)$, so their jet matrix has full column rank.  \cref{lem:rank-persistence} gives the same conclusion for the functions on the left for every sufficiently small positive $s$. These functions form a rescaled pullback of a basis of $\mathcal{M}(kQ_t)$.
-
-For such an $s$, the corresponding points in the original torus are
-\[
- \left(u_i,\frac{1+sy_i}{u_i}\right),\qquad 1\le i\le r.
-\]
-They lie in $(\mathbb{C}^\times)^2$ because $u_i\ne0$ and $1+sy_i\ne0$.  They are distinct: equality of two images forces equality first of their $u$ coordinates and then of their $y$ coordinates.  The coordinate map
-\[
- (u,y)\longmapsto\left(u,\frac{1+sy}{u}\right)
-\]
-has Jacobian determinant $s/u\ne0$, and therefore preserves orders of vanishing at these points.  The full-column-rank conclusion is thus exactly the required injectivity for $\mathcal{M}(kQ_t)$.
+locally uniformly on $\mathbb{C}^\times\times\mathbb{C}$. Write the given points as $(x_i,y_i)$, $1\le i\le r$, and form $\mathcal{M}(kP_t)$ in the coordinates $(x,y)$. The limits in \eqref{eq:compression-limit} are distinct monomials in $\mathcal{M}(kP_t)$, so their jet matrix at these points has full column rank. By \cref{lem:rank-persistence}, the same holds for the functions on the left of \eqref{eq:compression-limit} for all sufficiently small $s>0$; we also take $s$ so small that $1+sy_i\ne0$ for all $i$. These functions are rescaled pullbacks of a basis of $\mathcal{M}(kQ_t)$ under $\Phi_s$, which is biholomorphic near the points $(x_i,y_i)$. Hence $\mathcal{M}(kQ_t)$ has injective order-$m$ jets at the $r$ distinct points $\Phi_s(x_i,y_i)$ of $(\mathbb{C}^\times)^2$.
 \end{proof}
 
-The two transfers now give the test needed on the surface.
+The two degenerations together give the test needed on the surface.
 
 \begin{corollary}
 \label{cor:surface-transfer}
-Let $k,m,r$ be positive integers.  If $\mathcal{M}(kP_t)$ has injective order-$m$ jets at some $r$ distinct torus points, then $H^0(S,kL)$ has injective order-$m$ jets at some $r$ distinct points of $S$.
+Let $k,m,r$ be positive integers and $t>T$. If $\mathcal{M}(kP_t)$ has injective order-$m$ jets at some $r$ distinct points of $(\mathbb{C}^\times)^2$, then $H^0(S,kL)$ has injective order-$m$ jets at some $r$ distinct points of $S$.
 \end{corollary}
 
 \begin{proof}
-If $H^0(S,kL)=0$, the conclusion is immediate.  Otherwise, \cref{prop:compression} gives such a jet test for $\mathcal{M}(kQ_t)$.  Trivialize $L$ in the fixed coordinate chart at the node and regard the sections of $kL$ as holomorphic germs there. This identification is injective: a global section vanishing on a nonempty open subset of the integral surface vanishes identically. \Cref{prop:quadrilateral} gives a basis whose distinct initial monomials lie in $kQ_t$.  Their span therefore has injective jets at the torus tuple just constructed.  Applying \cref{prop:initial-transfer} gives injective jets for the section germs at distinct points in the chart, and hence for $H^0(S,kL)$ on $S$.
+By \cref{prop:compression}, $\mathcal{M}(kQ_t)$ has injective order-$m$ jets at some $r$ distinct points of $(\mathbb{C}^\times)^2$. By \cref{prop:quadrilateral}, so does its subspace spanned by the monomials with exponents in $\mathcal{E}_t(H^0(S,kL))$. \Cref{prop:initial-transfer}(b), applied to the space of local functions of sections of $kL$ at the node, which is isomorphic to $H^0(S,kL)$, gives $r$ distinct points near $p$ at which $H^0(S,kL)$ has injective order-$m$ jets.
 \end{proof}

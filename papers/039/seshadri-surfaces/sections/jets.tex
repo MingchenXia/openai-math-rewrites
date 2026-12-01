@@ -1,96 +1,58 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
-\section{Finite jet tests and initial monomials}\label{sec:jets}
+\section{Degeneration to initial monomials}\label{sec:initial}
 
-We first explain how an injective jet test for initial monomials gives an injective jet test for the original holomorphic functions.  The argument uses finite matrices and convergent power series.
-
-For a holomorphic function $f$ near a point $q$ of a smooth complex surface, write $\ord_q(f)$ for its order of vanishing, with $\ord_q(0)=\infty$. In local coordinates, $\ord_q(f)\ge m$ means that all partial derivatives of total order less than $m$ vanish at $q$.  For distinct points $\boldsymbol q=(q_1,\ldots,q_r)$ and a finite-dimensional space $F$ of functions defined near them, its \emph{order-$m$ jet map} is
-\[
- J^m_{\boldsymbol q}\colon F\longrightarrow
- \bigoplus_{j=1}^r\mathcal{O}_{q_j}/\mathfrak{m}_{q_j}^{m},
- \qquad f\longmapsto (f\bmod\mathfrak{m}_{q_j}^{m})_{j=1}^r.
-\]
-Here $\mathcal{O}_{q_j}$ is the ring of holomorphic germs at $q_j$, and $\mathfrak{m}_{q_j}$ is its ideal of germs vanishing there.  We call the corresponding jet test \emph{injective} when this map is injective, or equivalently when no nonzero $f\in F$ vanishes to order at least $m$ at every $q_j$.  In two local coordinates, the matrix of this map records the derivatives of total order less than $m$ of a basis of $F$; it has $r\binom{m+1}{2}$ rows.  Its injectivity is exactly full column rank.
-
-The same definition applies to sections of a line bundle using local frames.  Multiplication by a holomorphic unit induces an invertible map on each jet quotient, so the definition is independent of those frames. A biholomorphic change of coordinates preserves the powers of the maximal ideal and hence preserves orders of vanishing and jet injectivity.
-
-Finite matrices also underlie monomial diagram methods for plane interpolation \cite[Propositions~10 and~13]{Dumnicki2007}. The transfer below applies to convergent local functions and follows from persistence of one nonzero maximal minor.
+This section shows how an injective jet test for monomials gives one for a space of convergent power series whose initial monomials, for a weighted monomial order, are those monomials. The mechanism is a dilation toward the origin, under which each series degenerates to its initial monomial, combined with the fact that full rank of a jet matrix is an open condition.
 
 \begin{lemma}\label{lem:rank-persistence}
-Let $m,r,N$ be positive integers and let $q_1,\ldots,q_r$ be distinct points of an open subset $U\subset\mathbb{C}^2$.  For $1\le i\le N$ and $0\le s<s_0$, let $f_{i,s}$ be holomorphic on $U$.  Suppose that, as $s\downarrow0$, every derivative of $f_{i,s}$ of total order less than $m$ at each $q_j$ converges to the corresponding derivative of $f_{i,0}$. If the jet matrix of $f_{1,0},\ldots,f_{N,0}$ has column rank $N$, then the jet matrix of $f_{1,s},\ldots,f_{N,s}$ also has column rank $N$ for all sufficiently small positive $s$.
-
-In particular, convergence locally uniformly on $U$ suffices for the derivative hypothesis.
+Let $U\subset\mathbb{C}^2$ be open, let $q_1,\ldots,q_r\in U$ be distinct, and let $f_{1,s},\ldots,f_{N,s}$, for $0<s<s_0$, be holomorphic functions on $U$ that converge locally uniformly to $f_1,\ldots,f_N$ as $s\to0$. If the order-$m$ jet matrix of $f_1,\ldots,f_N$ at $q_1,\ldots,q_r$ has rank $N$, then so does that of $f_{1,s},\ldots,f_{N,s}$ for every sufficiently small $s>0$.
 \end{lemma}
 
 \begin{proof}
-A nonzero $N\times N$ minor of the limiting jet matrix remains nonzero for all sufficiently small $s$, since each of its entries converges. The final assertion follows from the Cauchy integral formula on small polydiscs around the finitely many points.
+By the Cauchy integral formula, all derivatives of the $f_{i,s}$ converge locally uniformly to those of the $f_i$, so the entries of the jet matrix converge. A nonzero $N\times N$ minor of the limiting matrix therefore remains nonzero for all small $s$.
 \end{proof}
 
-For a bounded set $\Omega\subset\mathbb{R}^2$, denote by
+For a bounded set $\Omega\subset\mathbb{R}^2$ we write
 \[
  \mathcal{M}(\Omega)
  =\operatorname{span}_{\mathbb{C}}\{x^\alpha z^\beta:
                  (\alpha,\beta)\in\Omega\cap\mathbb{Z}^2\}
 \]
-the finite-dimensional space of Laurent polynomials on the torus $(\mathbb{C}^\times)^2$.  When another pair of torus coordinates is specified, the same notation uses that pair in place of $(x,z)$.
+for the corresponding finite-dimensional space of Laurent polynomials on the torus $(\mathbb{C}^\times)^2$. When other torus coordinates are in use, $\mathcal{M}(\Omega)$ is formed with them.
 
-We now consider convergent power series at the origin.  Fix $t>0$ and order pairs $(\alpha,\beta)\in\mathbb{Z}_{\ge0}^2$ lexicographically by
+Fix a real number $t>0$. The \emph{$t$-weight} of an exponent $(\alpha,\beta)\in\mathbb{Z}_{\ge0}^2$ is $\alpha+t\beta$. We order exponents lexicographically by $(\alpha+t\beta,\beta)$: by $t$-weight, with ties broken by $\beta$. Only finitely many exponents have $t$-weight below any given bound, so every nonzero $f\in\mathbb{C}\{x,z\}$ has a least exponent with nonzero coefficient, its \emph{initial exponent} $\nu_t(f)$. The order is compatible with addition, so $\nu_t(fg)=\nu_t(f)+\nu_t(g)$; in particular, multiplication by a unit does not change $\nu_t$. For a finite-dimensional subspace $F\subset\mathbb{C}\{x,z\}$ put
 \[
- (\alpha+t\beta,\beta).
-\]
-Every bounded interval of weights contains only finitely many exponent pairs.  Thus each nonzero series $f\in\mathbb{C}\{x,z\}$ has a first nonzero exponent in this order, denoted by $\nu_t(f)$.  For a finite-dimensional subspace $F\subset\mathbb{C}\{x,z\}$, put
-\[
- E_t(F)=\{\nu_t(f):0\ne f\in F\}.
+ \mathcal{E}_t(F)=\{\nu_t(f):0\ne f\in F\}.
 \]
 
 \begin{proposition}
 \label{prop:initial-transfer}
-Let $F\subset\mathbb{C}\{x,z\}$ be a finite-dimensional complex vector space of convergent holomorphic germs, and let $t>0$.  The set $E_t(F)$ has exactly $\dim F$ elements, and $F$ admits a basis whose initial exponents are these distinct elements.
-
-Let $r,m$ be positive integers.  If the monomial space
-\[
- \operatorname{span}_{\mathbb{C}}\{X^\alpha Z^\beta:(\alpha,\beta)\in E_t(F)\}
-\]
-has an injective order-$m$ jet test at some distinct points $q_1,\ldots,q_r\in(\mathbb{C}^\times)^2$, then representatives of $F$ on a common neighborhood of the origin have an injective order-$m$ jet test at distinct points arbitrarily close to the origin.
+Let $F\subset\mathbb{C}\{x,z\}$ be a finite-dimensional space of convergent power series and let $t>0$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The set $\mathcal{E}_t(F)$ has exactly $\dim F$ elements, and $F$ has a basis whose initial exponents are these elements.
+\item Let $r,m$ be positive integers. Suppose that the monomials $x^\alpha z^\beta$ with $(\alpha,\beta)\in\mathcal{E}_t(F)$ span a space with injective order-$m$ jets at some $r$ distinct points of $(\mathbb{C}^\times)^2$. Then representatives of the elements of $F$ on a common neighborhood of the origin have injective order-$m$ jets at $r$ distinct points arbitrarily close to the origin.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
-The statement is immediate if $F=0$, so write $N=\dim F>0$.
+Both statements are trivial if $F=0$, so let $N=\dim F>0$.
 
-\emph{Choose a basis with distinct initial terms.} Among the initial exponents of nonzero elements of $F$, choose the least one, $e_1$.  Every element of $F$ has zero coefficient at every earlier exponent.  The coefficient at $e_1$ is a nonzero linear functional on $F$.  Choose $f_1$ on which it equals $1$, and continue inside its codimension-one kernel.  After $N$ steps this gives a basis $f_1,\ldots,f_N$ with strictly increasing initial exponents $e_i=(\alpha_i,\beta_i)$ and initial coefficients $1$.  In a nonzero linear combination of the basis vectors, the first vector with nonzero coefficient supplies its uncancelled initial term.  Consequently $E_t(F)=\{e_1,\ldots,e_N\}$.
+(a) Let $e_1$ be the least element of $\mathcal{E}_t(F)$. No element of $F$ has a nonzero coefficient at an exponent preceding $e_1$, and the coefficient at $e_1$ is a nonzero linear form on $F$. Choose $f_1\in F$ on which this form equals $1$, and repeat the construction in its kernel, whose nonzero elements have initial exponents after $e_1$. After $N$ steps we obtain a basis $f_1,\ldots,f_N$ with initial exponents $e_1\prec\cdots\prec e_N$ and initial coefficients $1$. In a nonzero linear combination of the $f_i$, the initial term of the first $f_i$ with nonzero coefficient cannot cancel, so $\mathcal{E}_t(F)=\{e_1,\ldots,e_N\}$.
 
-\emph{Separate the initial terms by a single positive weight.} Set
-\[
- M=1+\max_{1\le i\le N}(\alpha_i+t\beta_i).
-\]
-Choose a small number $\eta>0$.  For $\eta$ sufficiently small, all the weights $\alpha_i+(t+\eta)\beta_i$ remain below $M$.  Every term of old weight at least $M$ has new weight at least $M$, since its second exponent is nonnegative, so it cannot become a least term.
+(b) Let $f_1,\ldots,f_N$ be the basis from (a), write $e_i=(\alpha_i,\beta_i)$ and $f_i=\sum_{\alpha,\beta}c_{i,\alpha,\beta}x^\alpha z^\beta$, and let $q_1,\ldots,q_r$ be the given points.
 
-Only finitely many exponent pairs have old weight below $M$.  For a noninitial term of $f_i$ in this finite set, either its old weight is strictly greater than that of $e_i$, or its old weight is equal and its second exponent is strictly greater.  In the first case the strict inequality persists for all sufficiently small $\eta>0$.  In the second case increasing $t$ by $\eta$ makes the new weight strictly greater. One common choice of $\eta>0$ therefore makes $e_i$ the unique term of least weight $(1,t')$ in every $f_i$, where $t'=t+\eta$.  Put
+\emph{Step 1: a weight isolating the initial terms.} We claim that for every $t'>t$ sufficiently close to $t$ and every $i$, the exponent $e_i$ is the unique exponent of least $t'$-weight in the support of $f_i$. Let $M$ exceed the $t$-weights of all $e_i$ by at least $1$. An exponent of $t$-weight at least $M$ has $t'$-weight at least $M$, which exceeds the $t'$-weight of $e_i$ once $(t'-t)\beta_i<1$. The finitely many other exponents $(\alpha,\beta)\ne e_i$ in the support of $f_i$ follow $e_i$ in our order. Either their $t$-weight exceeds that of $e_i$, which persists for $t'$ close to $t$, or the $t$-weights agree and $\beta>\beta_i$, in which case the $t'$-weight exceeds that of $e_i$ by $(t'-t)(\beta-\beta_i)>0$. Fix such a $t'$ and put $\lambda_i=\alpha_i+t'\beta_i$.
+
+\emph{Step 2: dilation.} For $s>0$ put
 \[
- \lambda_i=\alpha_i+t'\beta_i.
+ g_{i,s}(X,Z)=s^{-\lambda_i}f_i(sX,s^{t'}Z)
+ =X^{\alpha_i}Z^{\beta_i}+\sum_{(\alpha,\beta)\ne e_i}c_{i,\alpha,\beta}\,s^{\alpha+t'\beta-\lambda_i}X^\alpha Z^\beta.
+\]
+We show that $g_{i,s}\to X^{\alpha_i}Z^{\beta_i}$ uniformly on the polydisc $\{|X|,|Z|\le R\}$, for any $R>0$. The exponents $\alpha+t'\beta-\lambda_i$ in the sum are positive by Step~1. Since only finitely many $t'$-weights lie below any bound, they are bounded below by some $\delta>0$. Choose $0<s_0<1$ such that the Taylor series of every $f_i$ converges absolutely on the closed polydisc with radii $(s_0R,s_0^{t'}R)$, and let $C_i=\sum_{\alpha,\beta}|c_{i,\alpha,\beta}|(s_0R)^\alpha(s_0^{t'}R)^\beta$. For $0<s\le s_0$ each exponent in the sum satisfies $s^{\alpha+t'\beta-\lambda_i}\le(s/s_0)^\delta s_0^{\alpha+t'\beta-\lambda_i}$, so on the polydisc
+\[
+ \bigl|g_{i,s}(X,Z)-X^{\alpha_i}Z^{\beta_i}\bigr|
+ \le\Bigl(\frac{s}{s_0}\Bigr)^{\delta}s_0^{-\lambda_i}\,C_i
+ \longrightarrow0\qquad(s\to0).
 \]
 
-\emph{Dilate the convergent series.} Choose representatives of the finitely many basis germs on a common polydisc, and define, for positive real $s$,
-\[
- g_{i,s}(X,Z)=s^{-\lambda_i}f_i(sX,s^{t'}Z).
-\]
-These functions converge locally uniformly on $\mathbb{C}^2$ to $X^{\alpha_i}Z^{\beta_i}$, in the sense that they are defined on any fixed compact set for all sufficiently small $s$.  To verify the convergence, write $f_i(x,z)=\sum_{\alpha,\beta}c_{i,\alpha,\beta}x^\alpha z^\beta$. Fix $R>0$ and choose $0<s_0<1$ so that the radii $(s_0R,s_0^{t'}R)$ lie strictly inside a common polydisc of absolute Taylor convergence.  Every supported exponent satisfies $\alpha+t'\beta-\lambda_i\ge0$, with equality only at $e_i$. For $0<s\le s_0$, the sum of uniform majorants for the rescaled terms on $|X|,|Z|\le R$ is
-\[
- \sum_{\alpha,\beta}
- |c_{i,\alpha,\beta}|s_0^{\alpha+t'\beta-\lambda_i}R^{\alpha+\beta}
- =s_0^{-\lambda_i}
-   \sum_{\alpha,\beta}|c_{i,\alpha,\beta}|
-     (s_0R)^\alpha(s_0^{t'}R)^\beta
- <\infty.
-\]
-Each noninitial term tends uniformly to zero.  The summable majorant therefore proves the asserted uniform convergence.  Applying this argument on a slightly larger polydisc and using the Cauchy integral formula gives convergence of all derivatives of any fixed finite order on the smaller polydisc.
-
-\emph{Transfer the jet test.} At the given points $q_j$, the limiting monomials have an injective jet test.  \cref{lem:rank-persistence} shows that the functions $g_{1,s},\ldots,g_{N,s}$ have an injective jet test at the same points for every sufficiently small positive $s$.  The map
-\[
- D_s(X,Z)=(sX,s^{t'}Z)
-\]
-is invertible for each such $s$.  Its images $p_j=D_s(q_j)$ are distinct, lie in the common coordinate neighborhood, and approach the origin. Pullback by $D_s$ preserves orders of vanishing at corresponding points.  The nonzero scalar factors $s^{-\lambda_i}$ change only the basis.  Hence the original space $F$ has an injective order-$m$ jet test at $p_1,\ldots,p_r$.
+\emph{Step 3: transfer.} Choose $R$ larger than all coordinates of the $q_j$ in absolute value. By hypothesis, the jet matrix of the monomials $X^{\alpha_i}Z^{\beta_i}$ at $q_1,\ldots,q_r$ has rank $N$. By Step~2 and \cref{lem:rank-persistence}, applied on the open polydisc of radius $R$, so does the jet matrix of $g_{1,s},\ldots,g_{N,s}$ for every sufficiently small $s>0$. Now $g_{i,s}=s^{-\lambda_i}f_i\circ D_s$, where $D_s(X,Z)=(sX,s^{t'}Z)$ is a linear automorphism of $\mathbb{C}^2$. Rescaling the $f_i$ does not affect injectivity, so $F$ has injective order-$m$ jets at the distinct points $D_s(q_1),\ldots,D_s(q_r)$, which tend to the origin as $s\to0$.
 \end{proof}
-
-The auxiliary weight $t'$ in this proof separates finitely many initial terms chosen using $t$; those exponents remain unchanged.  Thus a bound for $E_t(F)$ in a fixed diagram is preserved throughout the argument. The weights and the positive real dilation parameter need not be rational, and the construction makes no assertion about their uniformity over different finite-dimensional spaces.
-
-To apply \cref{prop:initial-transfer} to global sections on $S$, choose local coordinates and a nonvanishing frame for the line bundle.  Restriction to germs is injective: a section vanishing on a neighborhood vanishes everywhere by the identity principle on the connected surface.  A change of frame multiplies each germ by a holomorphic unit, whose nonzero constant term preserves its initial exponent.  In particular, if all the initial exponents lie in a bounded set $\Omega\subset\mathbb{R}_{\ge0}^2$, an injective jet test for the larger space $\mathcal{M}(\Omega)$ suffices for the transfer.
