@@ -2,150 +2,132 @@
 \section{Preparation, kernels, and projective holes}
 \label{sec:prep-section}
 
-This section supplies the two kinds of control needed for projective windows. Preparation makes the boundary limits finite and preserves their real parameters. The second half of the section proves that projective fibres which are present up to algebraic holes retain this property throughout a connected parameter domain.
+This section collects two kinds of tools for the window construction of \cref{sec:win-section}. The first half concerns limits of rescaled subanalytic sets. Real analytic preparation makes these limits exist, shows that rescalings with polynomial-type normalizations have semialgebraic limits (\cref{lem:prep-finite-jet-specialization}), and allows the real centre of a rescaling to move without changing the limit (\cref{lem:prep-generic-distance-convergence}). The second half concerns holes, that is, the parts of compact projective fibres missing from a locally pseudoconvex set. Plurisubharmonic tests built from polynomials show that algebraic containers for the holes propagate from a boundary edge, from a totally real slice and along paths, and \cref{prop:holes-projective-propagation} shows that fibres which are Zariski open over some open set of parameters are Zariski open throughout a connected parameter domain.
 
-All manifolds in this section are complex manifolds unless real coordinates are specified. A locally pseudoconvex open subset of a manifold means an open subset which is locally Stein at every boundary point. The open sets are allowed to be disconnected before a distinguished component is selected. Subanalytic data on a relatively compact coordinate box are always assumed to extend as globally subanalytic data to a slightly larger box. Rational powers of a positive scale variable are allowed. Polynomial descriptions in projective variables are understood in a finite collection of bounded algebraic charts, including charts at infinity. In this paper, \emph{bounded algebraic data} means that one such finite atlas and uniform finite bounds for the number and degrees of the polynomial fibre equations and tests have been fixed. The coefficient arrays depend analytically, or globally subanalytically, on the retained parameter boxes as specified in each statement. For an algebraic map, the same convention is imposed on its graph. A \emph{bounded-data semialgebraic family} has a fixed finite Boolean description of this kind in real and imaginary fibre coordinates. These are bounds on finite algebraic complexity; estimates for coefficients, scale matrices or their inverses are stated separately when required.
+\emph{Conventions.} Manifolds are complex unless real coordinates are specified. Open sets may be disconnected until a distinguished component is selected. Subanalytic data on a relatively compact coordinate box are assumed to extend as globally subanalytic data to a slightly larger box, and rational powers of a positive scale variable are allowed. Polynomial descriptions in projective variables are understood in a fixed finite collection of bounded algebraic charts, including charts at infinity. \emph{Bounded algebraic data} means that such an atlas and bounds for the number and degrees of the polynomial fibre equations and tests have been fixed, with coefficient arrays depending analytically, or globally subanalytically, on the retained parameters as specified in each statement; for an algebraic map, the same convention applies to its graph. A \emph{bounded-data semialgebraic family} has a fixed finite Boolean description of this kind in the real and imaginary fibre coordinates. These are bounds on algebraic complexity only; estimates for coefficients, scale matrices or their inverses are stated separately when needed.
 
-\subsection{The preparation conventions}
+\subsection{Preparation}
 
 \begin{definition}\label{def:prep-generic}
-An assertion at generic parameters in an open real box means that it holds outside a locally finite union of subanalytic subsets of smaller dimension. When countably many fixed compact boxes or positive accuracies are tested, a countable union of such exceptional sets is permitted. Each application involving finitely many data is subsequently restricted to a neighborhood of the chosen parameter on which those data have the asserted regularity. No uniform neighborhood for all members of a countable list is implicit.
+An assertion holds at \emph{generic} parameters in an open real box if it holds outside a locally finite union of subanalytic subsets of smaller dimension. When countably many fixed compact boxes or positive accuracies are tested, a countable union of such exceptional sets is permitted. Each application involving finitely many data is then restricted to a neighbourhood of the chosen parameter on which those data have the asserted regularity; no neighbourhood uniform over a countable list is implied.
 \end{definition}
 
-We use the following standard forms of real analytic preparation. The underlying results are the uniformization and rectilinearization theorems and the distance inequality of \cite[Theorems 0.1, 0.2, and 6.4]{BierstoneMilman1988}, together with one-variable preparation with parameters \cite[Theorem 1 and Sections 0.3--0.4]{LionRolin1997}. Parusi\'nski's earlier preparation theorem \cite[Theorem~7.5]{Parusinski1994} is a predecessor of this method; the specified centre condition used below is the one in Lion--Rolin. For finite definable partitions, choice and components we use \cite[Theorems~2.10, 3.1 and~3.9]{Coste1999}.
+We use the uniformization and rectilinearization theorems and the distance inequality of \cite[Theorems 0.1, 0.2, and 6.4]{BierstoneMilman1988}, and one-variable preparation with parameters \cite[Theorem 1 and Sections 0.3--0.4]{LionRolin1997}; Parusi\'nski's preparation theorem \cite[Theorem~7.5]{Parusinski1994} is a predecessor, and the centre condition used below is the one of Lion and Rolin. For finite definable partitions, definable choice and components we use \cite[Theorems~2.10, 3.1 and~3.9]{Coste1999}.
 
 \begin{lemma}
 \label{lem:prep-puiseux}
-Let $A$ be globally subanalytic and let $f(v,t)$ be globally subanalytic for $v\in A$ and $0<t<\epsilon(v)$, where $\epsilon$ is positive. If $f(v,t)>0$, there is an integer $N$ such that, for every fixed $v$,
+Let $A$ be globally subanalytic and let $f(v,t)>0$ be globally subanalytic for $v\in A$ and $0<t<\epsilon(v)$, where $\epsilon>0$. There is an integer $N$ such that for every fixed $v$,
 \[
  t^N<f(v,t)<t^{-N}
- \quad\hbox{for all sufficiently small }t>0.
+ \quad\text{for all sufficiently small }t>0,
 \]
-The threshold may depend on $v$. For finitely many such functions one may use a common $N$.
+where the threshold may depend on $v$. Finitely many such functions admit a common $N$.
 
-If $A$ is an open real box, then near a generic $v_0$ a given finite collection of functions admits convergent expansions
+If $A$ is an open real box, then near a generic $v_0$ finitely many such functions have convergent expansions
 \[
- f(v,t)=\sum_{j\geq j_0}a_j(v)t^{j/q}.
+ f(v,t)=\sum_{j\geq j_0}a_j(v)t^{j/q},
 \]
-with a common positive integer $q$ and coefficients real analytic in $v$. After multiplication by a sufficiently high power of $t$, these are jointly real analytic functions of $(v,t^{1/q})$ through $t=0$. Convergence and every fixed number of $v$-derivatives are uniform on smaller compact parameter boxes.
+with a common positive integer $q$ and coefficients real analytic in $v$. After multiplication by a sufficiently high power of $t$, these are jointly real analytic functions of $(v,t^{1/q})$ up to $t=0$, and convergence and every fixed number of $v$-derivatives are uniform on smaller compact parameter boxes.
 \end{lemma}
 
 \begin{proof}
-Apply one-variable preparation with $t$ as the last variable. The finitely many preparation cylinders meeting $t=0$ have, on their bottom bands, center zero: a nonzero center comparable to $t$ cannot remain comparable as $t$ tends to zero with $v$ fixed. On each such band the prepared function is a rational power of $t$ times a nonzero function of $v$ times a unit bounded above and below. There are only finitely many rational exponents. Taking $N$ larger than all their absolute values absorbs the positive factors depending on fixed $v$ and proves the first assertion. Apply the same argument to $1/f$ when necessary.
+Apply one-variable preparation with $t$ as the last variable. The finitely many preparation cylinders meeting $t=0$ have centre zero on their bottom bands, because a nonzero centre comparable to $t$ cannot remain comparable as $t\to0$ with $v$ fixed. On each such band the prepared function is a rational power of $t$ times a nonzero function of $v$ times a unit bounded above and below. There are finitely many exponents, and taking $N$ larger than all their absolute values absorbs the factors depending on the fixed $v$. Apply the same argument to $1/f$ for the lower bound.
 
-For the second assertion, restrict to a full-dimensional base cell on which the finitely many coefficient functions in the preparation are analytic and their required nonzero denominators remain nonzero. In the analytic unit choose projective coordinate charts about the limiting arguments. An argument involving a negative power of $t$ either has identically zero numerator on the chosen base cell or tends to infinity; in the latter case its reciprocal is a valid analytic coordinate and its nonzero coefficient can be inverted. In these charts the arguments are analytic in $v$ and nonnegative rational powers of $t$. Clear their denominators. The unit is analytic on a neighborhood of its compact argument set, giving the asserted joint analytic extension. Ordinary convergence of analytic power series on a smaller box gives the derivative assertion. The discarded base cells and coefficient singularities have smaller dimension.
+For the second assertion, restrict to a full-dimensional base cell on which the coefficient functions of the preparation are analytic and the required denominators do not vanish. In the analytic unit, choose projective coordinate charts about the limiting arguments: an argument involving a negative power of $t$ either has identically vanishing numerator on the cell or tends to infinity, and then its reciprocal is an analytic coordinate. In these charts the arguments are analytic in $v$ and in nonnegative rational powers of $t$, and after clearing denominators the unit is analytic on a neighbourhood of its compact argument set. This gives the joint analytic extension; convergence of power series on a smaller box gives the derivative assertion. The discarded cells and coefficient singularities have smaller dimension.
 \end{proof}
 
 \begin{remark}\label{rem:prep-fixed-parameters}
-An estimate obtained with additional parameters held fixed does not permit those parameters to move during a correction. When a distance inequality is needed fibrewise, apply preparation to the definable fibrewise distance and residual functions. This gives a common power on finitely many parameter pieces; its positive constants and thresholds may still depend on the fixed parameters. Joint analytic preparation, when needed, requires restriction to a full-dimensional parameter piece.
-
-Here is an explicit way to retain the fixed parameter. For compact closed fibres $C_v$ and a nonnegative continuous definable residual $r(v,z)$ whose zero set is $C_v$, put
+An estimate obtained with additional parameters held fixed does not allow those parameters to move during a correction. When a distance inequality is needed fibrewise, apply preparation to the definable fibrewise distance and residual functions: this gives a common power on finitely many parameter pieces, while constants and thresholds may still depend on the fixed parameters. For instance, let $C_v$ be compact closed fibres and $r(v,z)\geq0$ a continuous definable residual with zero set $C_v$, and put
 \[
  m(v,s)=\min\{r(v,z):\operatorname{dist}(z,C_v)\geq s\}
 \]
-on a compact test box, assigning the value $1$ when the set is empty. This is positive for $s>0$. \Cref{lem:prep-puiseux} bounds it below by $s^N$ for sufficiently small $s$, with $N$ independent of fixed $v$. Compactness excludes points of fixed positive distance when their residual tends to zero. Consequently, for small residuals,
-\[
- \operatorname{dist}(z,C_v)\leq r(v,z)^{1/N}.
-\]
-All corrections therefore take place in the same fibre $C_v$. Empty $C_v$ cause no spurious limit, since the residual then has a positive minimum on the compact test box.
+on a compact test box, with value $1$ when the set is empty. It is positive for $s>0$, and \cref{lem:prep-puiseux} bounds it below by $s^N$ for small $s$, with $N$ independent of $v$. Hence $\operatorname{dist}(z,C_v)\leq r(v,z)^{1/N}$ for small residuals, so all corrections take place in the same fibre $C_v$. Empty fibres cause no spurious limits, since the residual then has a positive minimum on the compact test box.
 \end{remark}
 
 \begin{lemma}\label{lem:prep-projective-models}
-Suppose an algebraic family in projective coordinates is pulled back by a local analytic parameter map. Suppose an irreducible member is specified by a marked irreducible germ. Near a generic point of a maximally totally real open parameter box, one may track that component on a local branch and replace the family and its evaluation maps by a smooth proper projective family of connected smooth models. The evaluation maps are holomorphic, and their restrictions to the projective fibres are algebraic of bounded data. Real analytic parameter dependence can first be complexified.
+Suppose that an algebraic family in projective coordinates is pulled back by a local analytic parameter map, and that an irreducible member is specified by a marked irreducible germ. Near a generic point of a maximally totally real open parameter box, one may track that component along a local branch and replace the family and its evaluation maps by a smooth proper projective family of connected smooth models, with holomorphic evaluation maps whose restrictions to the fibres are algebraic with bounded data. Real analytic parameter dependence can first be complexified.
 \end{lemma}
 
 \begin{proof}
-Track irreducible components on a relative Hilbert or Chow parameter space; for their algebraic existence and projectivity see \cite[\S3, Theorems~3.1--3.2]{Grothendieck1961} and \cite[\S2.4(b), Proposition~4]{AndreottiNorguet1967}. On the locus of a fixed component type the tracking map is generically finite. Remove its branch and nonflat loci and choose a local branch. Resolve the resulting total family and the graphs of the finitely many evaluation maps by projective modifications. Generic smoothness removes a further proper analytic subset of the complex parameter space. A maximally totally real open box is not contained in a proper complex analytic subset, by the holomorphic identity theorem. Thus these deletions are legitimate at generic real parameters. The selected generic fibres are irreducible, and their smooth models are connected. After shrinking, properness and smoothness preserve connectedness. All constructions are made with finitely many projective equations and modifications; restricting to a relatively compact parameter box supplies the stated bounded data.
+Track irreducible components on a relative Hilbert or Chow space; for their algebraic existence and projectivity see \cite[\S3, Theorems~3.1--3.2]{Grothendieck1961} and \cite[\S2.4(b), Proposition~4]{AndreottiNorguet1967}. On the locus of a fixed component type the tracking map is generically finite; remove its branch and nonflat loci and choose a local branch. Resolve the total family and the graphs of the finitely many evaluation maps by projective modifications, and remove a further proper analytic subset of the complex parameter space by generic smoothness. A maximally totally real open box is not contained in a proper complex analytic subset, by the identity theorem, so these deletions are possible at generic real parameters. The selected generic fibres are irreducible, so their smooth models are connected, and properness and smoothness preserve connectedness after shrinking. All constructions use finitely many projective equations and modifications, and restriction to a relatively compact box gives bounded data.
 \end{proof}
 
 \subsection{Open kernels and finite jets}
 
 \begin{definition}\label{def:prep-kernel}
-Let $U_t$ be open subsets of a fixed manifold $M$, $0<t<t_0$. Their open kernel is
+Let $U_t$, $0<t<t_0$, be open subsets of a fixed manifold $M$. Their \emph{open kernel} is
 \[
- \mathcal{K}(U_t)=\{z\in M: \text{some neighborhood }W\ni z
+ \mathcal{K}(U_t)=\{z\in M: \text{some neighbourhood }W\ni z
        \text{ satisfies }W\subset U_t
-       \text{ for every sufficiently small }t\}.
+       \text{ for all sufficiently small }t\}.
 \]
-Equivalently, if $F_t=M\setminus U_t$, then
-\[
- \mathcal{K}(U_t)=M\setminus\limsup_{t\downarrow0}F_t,
-\]
-where the upper limit allows both $t$ and the point of $F_t$ to vary. In a varying family these tests are relative to the total space; smooth local trivializations identify the limiting fibre. A marked kernel is the connected component containing a specified point of the open kernel.
+Equivalently, if $F_t=M\setminus U_t$, then $\mathcal{K}(U_t)=M\setminus\limsup_{t\downarrow0}F_t$, where the upper limit allows both $t$ and the point of $F_t$ to vary. In a varying family these tests are made in the total space, and smooth local trivializations identify the limiting fibre. A \emph{marked kernel} is the connected component of the open kernel containing a specified point.
 \end{definition}
 
-The neighborhood quantifier in this definition is essential. In particular, pointwise eventual membership is insufficient. The compact subsets of an open kernel are eventually contained in $U_t$, with a neighborhood, by a finite covering argument.
+The neighbourhood quantifier is essential: eventual membership of each single point is not enough. By a finite covering argument, every compact subset of an open kernel lies, together with a neighbourhood, in $U_t$ for all small $t$.
 
-We use the Hartogs-figure criterion for local pseudoconvexity and the Euclidean Levi theorem in their standard forms; see \cite[II.3.4 and II.3.7]{FritzscheGrauert2002} and \cite[VIII.9.11(a)]{DemaillyCADG}. The exhaustion and directional-radius criteria used below are \cite[I.7.2]{DemaillyCADG}.
+We use the Hartogs-figure criterion for local pseudoconvexity and the Euclidean Levi theorem in their standard forms \cite[II.3.4 and II.3.7]{FritzscheGrauert2002}, \cite[VIII.9.11(a)]{DemaillyCADG}, and the exhaustion and directional-radius criteria of \cite[I.7.2]{DemaillyCADG}.
 
 \begin{lemma}
 \label{lem:prep-kernel-pseudoconvexity}
-An open kernel of locally pseudoconvex open sets is locally pseudoconvex. The assertion also holds in varying manifolds equipped with smoothly converging holomorphic coordinate charts.
+An open kernel of locally pseudoconvex open sets is locally pseudoconvex. The same holds in varying manifolds with smoothly converging holomorphic charts.
 \end{lemma}
 
 \begin{proof}
-Use the local Hartogs-figure criterion in a coordinate polydisc. A relatively compact Hartogs figure with a neighborhood contained in the kernel is contained, together with that neighborhood, in every $U_t$ for sufficiently small $t$. Pseudoconvexity fills its associated polydisc in each $U_t$. To obtain neighborhood inclusion for a compact subset of the filling, slightly enlarge the figure within the given neighborhood before applying the criterion. The resulting enlarged fillings supply a neighborhood of that compact subset in every small $U_t$. Thus the filling lies in the kernel. This is precisely the Hartogs-figure criterion for the kernel. The same argument uses the corresponding figures in smoothly varying holomorphic charts; strict compact containment persists under this change.
+Use the Hartogs-figure criterion in a coordinate polydisc. A relatively compact Hartogs figure which, with a neighbourhood, lies in the kernel lies in $U_t$ for all small $t$, so pseudoconvexity fills its polydisc in each such $U_t$. Applying this to a slightly enlarged figure inside the given neighbourhood shows that a neighbourhood of each compact subset of the filling lies in every small $U_t$. Hence the filling lies in the kernel, which is the Hartogs criterion for the kernel. In smoothly varying charts the same argument applies, since strict compact containment persists.
 \end{proof}
 
 \begin{lemma}\label{lem:prep-finite-jet-specialization}
-In bounded projective charts let a family of sets be described by finitely many Boolean combinations of equations and inequalities polynomial in the real fibre coordinates $y$, with coefficients real analytic in real parameter coordinates $b$. Fix $x$ and substitute
+In bounded projective charts, let a family of sets be described by finitely many Boolean combinations of equations and inequalities polynomial in the real fibre coordinates $y$, with coefficients real analytic in real parameter coordinates $b$. Fix $x$ and substitute
 \[
  b=x+R_t h,
 \]
-where the entries of $R_t$ have convergent Puiseux expansions, $R_t\to0$, and both $R_t$ and $R_t^{-1}$ have power bounds. The upper limits of these sets, and hence the open kernels of their complements, are semialgebraic in $(h,y)$ on the central fibre. Here $h$ ranges over its whole affine space, while the substitution is tested only where $b$ belongs to the original parameter box. When external parameters are present, assume that all data, including $R_t$, are jointly globally subanalytic and that the displayed analytic coefficients are jointly analytic. Then the resulting descriptions have analytic coefficients after generic restriction. If all the original data are merely globally subanalytic, the corresponding conclusions are subanalytic.
+where the entries of $R_t$ have convergent Puiseux expansions, $R_t\to0$, and $R_t$ and $R_t^{-1}$ have power bounds. Then the upper limits of these sets, and hence the open kernels of their complements, are semialgebraic in $(h,y)$, where $h$ ranges over its whole affine space and the substitution is tested only where $b$ lies in the original parameter box. If external parameters are present and all data, including $R_t$, are jointly globally subanalytic with jointly analytic coefficients, then the resulting descriptions have analytic coefficients after generic restriction. If the original data are only globally subanalytic, the conclusions are subanalytic.
 \end{lemma}
 
 \begin{proof}
-The subanalytic assertion follows immediately by writing the upper-limit quantifiers with a positive accuracy and a positive upper bound for $t$. We prove the stronger assertion in the stated polynomial-in-$y$ situation. Work on one basic piece, written as
+The subanalytic assertion follows by writing the upper-limit quantifiers with a positive accuracy and a positive upper bound for $t$. For the semialgebraic assertion, it suffices to treat one basic piece
 \[
  F_i(b,y)=0,\qquad H_j(b,y)\geq0,\qquad L_k(b,y)>0.
 \]
-Finite unions cause no difficulty. First require a common strict slack $L_k\geq t^A$. This does not change the upper limit when $A$ is sufficiently large. Indeed, for a proposed limit point, a positive accuracy, and a fixed bound on $h$, take the supremum of the minimum strict slack among witnesses within that accuracy; cap this supremum by $1$. Whenever witnesses exist for arbitrarily small $t$, they exist for every sufficiently small $t$ by one-dimensional subanalyticity. The positive supremum is definable. \Cref{lem:prep-puiseux} gives one exponent $A$ for this family, allowing the threshold to depend on the point, accuracy, and bound. A witness with at least half the supremum gives the desired slack after increasing $A$.
 
-For a second exponent $B>A$, allow residual errors of size $t^B$ in the equations and weak tests. Include the slack as an extra variable. On a slightly larger compact original-coordinate box the distance inequality for the resulting closed semianalytic set gives
+\emph{Step 1: a uniform strict slack.} Requiring $L_k\geq t^A$ does not change the upper limit if $A$ is large. Indeed, for a proposed limit point, an accuracy and a bound on $h$, consider the supremum, capped by $1$, of the minimal strict slack among witnesses within that accuracy. Whenever witnesses exist for arbitrarily small $t$, they exist for all small $t$, by one-dimensional subanalyticity, and the supremum is a positive definable function. \Cref{lem:prep-puiseux} gives one exponent $A$ for this family, with thresholds depending on the point, the accuracy and the bound, and a witness with at least half the supremum has the required slack after increasing $A$.
+
+\emph{Step 2: relaxed tests.} For an exponent $B>A$, allow errors of size $t^B$ in the equations and weak inequalities, treating the slack as an extra variable. On a slightly larger compact box in the original coordinates, the distance inequality for the resulting closed semianalytic set $C$ gives
 \[
  \operatorname{dist}((b,y,\sigma),C)
       \leq c\,\operatorname{residual}(b,y,\sigma)^{\theta}
 \]
-for some $\theta>0$. The same statement with external parameters fixed follows from the fibrewise version described in \cref{rem:prep-fixed-parameters}. Choose $B$ so large that $B\theta>A+1$ and $\|R_t^{-1}\|t^{B\theta}\to0$. A point satisfying the relaxed tests can then be corrected to $C$; the correction is $o(t^A)$ in slack, $o(1)$ in $y$, and $o(1)$ in the normalized coordinate $h$. Strict tests still have, for example, half the original slack. Thus these relaxed tests have exactly the original upper limits.
+for some $\theta>0$; with fixed external parameters, use the fibrewise version of \cref{rem:prep-fixed-parameters}. Choose $B$ with $B\theta>A+1$ and $\|R_t^{-1}\|t^{B\theta}\to0$. Then a point satisfying the relaxed tests can be corrected to $C$ by an amount that is $o(t^A)$ in slack, $o(1)$ in $y$ and $o(1)$ in the normalized coordinate $h$; strict tests keep, say, half their slack. So the relaxed tests have the same upper limits.
 
-Taylor-expand every coefficient at $b=x$. Since $R_t\to0$ with a positive power bound, sufficiently high finite Taylor order makes all remainders $o(t^B)$ on each fixed bounded $h$-box. Truncate the Puiseux series at correspondingly high order. Changing the relaxed error by a fixed factor absorbs these remainders and leaves the same upper limit, by the preceding correction argument. The resulting tests are polynomial in $h,y$ and in a common root of $t$, with finitely many negative powers removable by multiplication by a positive power of $t$. Real quantifier elimination therefore gives a semialgebraic upper limit.
+\emph{Step 3: truncation and elimination.} Taylor-expand every coefficient at $b=x$. Since $R_t\to0$ with a positive power bound, a sufficiently high Taylor order makes the remainders $o(t^B)$ on each bounded $h$-box, and we truncate the Puiseux series correspondingly. Changing the relaxed error by a fixed factor absorbs these remainders without changing the upper limit, by Step~2. The resulting tests are polynomial in $h$, $y$ and a root of $t$, with finitely many negative powers removable by multiplying with a power of $t$, and real quantifier elimination gives a semialgebraic upper limit.
 
-The exponent choices can be made independently of the fixed bound on $h$: include its reciprocal as another bounded fixed parameter in the slack and distance tests. The constants and the small-$t$ threshold may deteriorate with that bound; the finitely many power exponents do not. Consequently one finite polynomial description works on the full affine $h$-space. A finite projective atlas treats all fibre points. The finite Taylor coefficients and the finitely many choices used above are analytic in external parameters after generic restriction. In particular, apply \cref{lem:prep-puiseux} jointly to the entries of $R_t$ and $R_t^{-1}$ and discard the zero loci of their nonzero leading coefficients. Their relevant positive orders of decay and inverse power bounds are then fixed on the smaller parameter box. This supplies a common Taylor order there, rather than only a separate order for each fixed parameter.
+\emph{Step 4: uniformity.} The exponents can be chosen independently of the bound on $h$, by including its reciprocal as a bounded fixed parameter in the slack and distance tests; only the constants and the threshold in $t$ deteriorate with the bound. Hence one polynomial description works on the whole $h$-space, and a finite projective atlas covers all fibre points. With external parameters, the finite Taylor coefficients and the finitely many choices above are analytic after generic restriction. In particular, applying \cref{lem:prep-puiseux} jointly to the entries of $R_t$ and $R_t^{-1}$ and discarding the zeros of their nonzero leading coefficients fixes the orders of decay and the inverse power bounds on a smaller parameter box, which gives a common Taylor order there.
 \end{proof}
 
 \begin{lemma}
 \label{lem:prep-generic-distance-convergence}
-Let $x$ range over an open real box $U$, let $K$ be compact and globally subanalytic, and let $d_t(x,z)$ be a bounded globally subanalytic family of functions on $K$, for $0<t<t_0$, uniformly Lipschitz in $z$. There is a relatively closed subanalytic subset $E\subset U$ of dimension smaller than $\dim U$ such that the extension
+Let $x$ range over an open real box $U$, let $K$ be compact and globally subanalytic, and let $d_t(x,z)$, $0<t<t_0$, be a bounded globally subanalytic family of functions on $U\times K$, uniformly Lipschitz in $z$. There is a relatively closed subanalytic subset $E\subset U$ of dimension less than $\dim U$ such that the extension
 \[
  \widehat d(x,z,t)=
  \begin{cases}
  d_t(x,z),&t>0,\\
  d_0(x,z),&t=0,
  \end{cases}
- \qquad d_0(x,z)=\lim_{t\downarrow0}d_t(x,z)
+ \qquad d_0(x,z)=\lim_{t\downarrow0}d_t(x,z),
 \]
-is jointly continuous at every $(x,z,0)$ with $x\in U\setminus E$ and $z\in K$. In particular, for such $x$, if $x_t\to x$ and $z_t\to z$, then
-\[
- d_t(x_t,z_t)\longrightarrow d_0(x,z).
-\]
-For every compact $L\subset U\setminus E$, the convergence $d_t\to d_0$ is uniform on $L\times K$. One common exceptional set and one smaller open center box may be used for finitely many such tests. For countably many tests one may exclude the union of their exceptional sets, but no common open center box is asserted. These conclusions apply in particular to bounded, capped distance functions of definable closed sets.
+is jointly continuous at every $(x,z,0)$ with $x\in U\setminus E$ and $z\in K$. In particular, for such $x$, if $x_t\to x$ and $z_t\to z$, then $d_t(x_t,z_t)\to d_0(x,z)$, and $d_t\to d_0$ uniformly on $L\times K$ for every compact $L\subset U\setminus E$. Finitely many such tests have a common exceptional set and a common open centre box; for countably many tests one may remove the union of the exceptional sets, but no common open centre box is claimed. This applies in particular to bounded, capped distance functions of definable closed sets.
 \end{lemma}
 
 \begin{proof}
-Pointwise limits exist by one-dimensional definable monotonicity. They have the same Lipschitz bound in $z$. A finite net in $K$ thus upgrades convergence at fixed $x$ to uniform convergence on $K$. For each positive rational $\delta$, the supremum of the positive numbers $a$ for which
+Pointwise limits exist by one-dimensional definable monotonicity and have the same Lipschitz bound in $z$, so a finite net in $K$ upgrades convergence at fixed $x$ to uniform convergence on $K$. For a positive rational $\delta$, the supremum, capped by $1$, of the numbers $a$ with
 \[
  |d_t(x,z)-d_0(x,z)|<\delta
-       \quad(0<t<a, z\in K)
+       \quad(0<t<a,\ z\in K)
 \]
-is a positive definable function of $x$, after capping it by $1$. It is continuous on a dense open definable set, and hence locally bounded below there. This controls the error also at moving centers $x_t$ near a chosen generic $x$. For each point of a countable dense subset of $K$, the definable function $d_0(x,z)$ is likewise continuous at generic $x$. A finite-net argument and the common Lipschitz constant give continuity in $x$ uniformly on $K$ at all points outside the resulting countable union of lower-dimensional subanalytic sets. Combining the two estimates proves that $\widehat d$ is continuous at every point of $\{x\}\times K\times\{0\}$ for all such $x$.
+is a positive definable function of $x$. It is continuous on a dense open definable set, hence locally bounded below there, which controls the error also at moving centres $x_t$ near such $x$. Likewise, for each point of a countable dense subset of $K$, the definable function $d_0(\cdot,z)$ is continuous at generic $x$, and the finite-net argument with the common Lipschitz constant gives continuity of $d_0$ in $x$, uniformly in $z\in K$, outside a countable union of lower-dimensional subanalytic sets. Together these show that $\widehat d$ is continuous at $\{x\}\times K\times\{0\}$ for all such $x$.
 
-To obtain one open good locus for this fixed compact test, define
-\[
- \Sigma=\{x\in U:\text{ for some }z\in K,\
-        \widehat d\text{ is not continuous at }(x,z,0)\}.
-\]
-This is a subanalytic set: both $d_0$ and the extension are definable, and failure of continuity is expressed by the finite quantifiers
+To obtain a single exceptional set, let $\Sigma$ be the set of $x\in U$ such that $\widehat d$ is not continuous at $(x,z,0)$ for some $z\in K$. It is subanalytic, since both $d_0$ and $\widehat d$ are definable and failure of continuity is expressed by
 \[
  \exists z\in K\ \exists\epsilon>0\ \forall\delta>0\
  \exists(x',z',t'):\quad
@@ -155,166 +137,156 @@ This is a subanalytic set: both $d_0$ and the extension are definable, and failu
  |\widehat d(x',z',t')-d_0(x,z)|\geq\epsilon.
  \end{cases}
 \]
-All variables are restricted to the domains of the given functions. The preceding argument puts $\Sigma$ inside a countable union of lower-dimensional subanalytic sets. Their closures are nowhere dense, so the Baire theorem shows that $\Sigma$ has no interior. Since $\Sigma$ itself is subanalytic, it has dimension smaller than $\dim U$, as does its relative closure $E$.
-
-On $U\setminus E$ the extension is therefore jointly continuous at every boundary point with $t=0$. Compactness of $L\times K$ turns this into uniform convergence on that product. Taking a finite union of the exceptional sets proves the finite-family assertion. Taking a countable union gives precisely the weaker countable-family assertion stated above.
+By the first paragraph, $\Sigma$ is contained in a countable union of lower-dimensional subanalytic sets, so it has no interior by the Baire theorem. Being subanalytic, it has dimension less than $\dim U$, and so does its relative closure $E$. Compactness of $L\times K$ turns joint continuity into uniform convergence, and finite or countable unions of exceptional sets give the last assertions.
 \end{proof}
 
 \begin{corollary}\label{cor:prep-generic-freezing}
-Let a definable family be written using $\operatorname{Re}b$ and $\operatorname{Im}b$, and let $R_t\to0$ be a fixed real power matrix, independent of the real center $x$. For the substitution
+Let a definable family be described in terms of $\Re b$ and $\Im b$, and let $R_t\to0$ be a fixed real power matrix, independent of the real centre $x$. For the substitution
 \[
- b=x+R_t(u+iv)
+ b=x+R_t(u+iv),
 \]
-its upper-limit and open-kernel tests at generic $x$ are independent of $u$. Thus the kernels are invariant under real translations in the scaled coordinates. The tests may include remaining bounded fibre variables jointly. More generally, when a normalization $R_t(x)$ depends definably on $x$, \cref{lem:prep-generic-distance-convergence} applies to the normalized closed-set tests themselves.
+the upper-limit and open-kernel tests at generic $x$ are independent of $u$; that is, the kernels are invariant under real translations in the scaled coordinates. The tests may include bounded fibre variables. When the normalization $R_t(x)$ depends definably on $x$, \cref{lem:prep-generic-distance-convergence} applies to the normalized closed-set tests themselves.
 \end{corollary}
 
 \begin{proof}
-For the fixed matrix use $a=\operatorname{Re}b$ as an independent parameter and take the closed-set distance tests after setting $\operatorname{Im}b=R_tv$. Their generic limit at $a=x$ is unchanged by replacing $a$ by $x+R_tu$, by \cref{lem:prep-generic-distance-convergence}. This applies to arbitrary bounded $u,v$ and to their convergent perturbations, which are the quantifiers defining upper limits. Taking complements gives the kernel assertion. The final statement is the same lemma applied after, rather than before, the parameter-dependent normalization.
+Use $a=\Re b$ as an independent parameter and take the closed-set distance tests after setting $\Im b=R_tv$. By \cref{lem:prep-generic-distance-convergence}, their limit at a generic $a=x$ is unchanged when $a$ is replaced by $x+R_tu$, for bounded $u,v$ and for convergent perturbations of them, which are exactly the quantifiers defining upper limits. Taking complements gives the kernel assertion. The last statement is the same lemma applied after the parameter-dependent normalization.
 \end{proof}
 
 \begin{lemma}\label{lem:prep-power-diagonalization}
-Let $f(e,t,v)$ be a bounded globally subanalytic function with iterated limit $f_{00}(v)=\lim_{t\downarrow0}\lim_{e\downarrow0} f(e,t,v)$. There is an integer $N_0$ such that for every integer $N>N_0$,
+Let $f(e,t,v)$ be a bounded globally subanalytic function with iterated limit $f_{00}(v)=\lim_{t\downarrow0}\lim_{e\downarrow0} f(e,t,v)$. There is an integer $N_0$ such that for every integer $N>N_0$ and every fixed $v$,
 \[
- \lim_{t\downarrow0}f(t^N,t,v)=f_{00}(v)
+ \lim_{t\downarrow0}f(t^N,t,v)=f_{00}(v).
 \]
-for each fixed $v$. The same choice works for finitely many tests; the parameter $v$ may include fixed box sizes and positive accuracies. For bounded closed-set tests, apply this to the distance functions on slightly larger boxes, retaining a smaller box to avoid artificial edge effects.
+The same $N_0$ works for finitely many tests, and $v$ may include fixed box sizes and accuracies. For bounded closed-set tests, apply this to the distance functions on slightly larger boxes, keeping a smaller box to avoid edge effects.
 \end{lemma}
 
 \begin{proof}
-Let $f_0(t,v)=\lim_{e\downarrow0}f(e,t,v)$. For fixed positive $\delta$, the supremum of those $a\in(0,1)$ such that $|f(e,t,v)-f_0(t,v)|<\delta$ for every $0<e<a$ is positive and definable. \Cref{lem:prep-puiseux}, with $(v,\delta)$ held fixed, bounds this threshold below by $t^{N_0}$ for all sufficiently small $t$, with $N_0$ independent of $(v,\delta)$. The asserted diagonal then lies below the threshold. Let $t$ tend to zero and then let $\delta$ tend to zero.
+Let $f_0(t,v)=\lim_{e\downarrow0}f(e,t,v)$. For fixed $\delta>0$, the supremum of those $a\in(0,1)$ with $|f(e,t,v)-f_0(t,v)|<\delta$ for all $0<e<a$ is positive and definable. By \cref{lem:prep-puiseux} with $(v,\delta)$ fixed, it is at least $t^{N_0}$ for small $t$, with $N_0$ independent of $(v,\delta)$, so the diagonal $e=t^N$ lies below this threshold. Let $t\to0$ and then $\delta\to0$.
 \end{proof}
 
 \subsection{Polynomial tests for compact holes}
 
-We now turn from limits of parameter sets to omissions inside compact fibres. The basic test measures a polynomial on the omitted set. Its plurisubharmonicity will turn containment along a parameter edge into containment throughout a neighbourhood.
+We now turn from limits of parameter sets to the omissions inside compact fibres. The basic test is the maximum of the modulus of a polynomial over the omitted set; its plurisubharmonicity in the parameters turns containment along a parameter edge into containment in a neighbourhood.
 
 \begin{lemma}
 \label{lem:holes-polynomial-maximum}
-Let $B$ be a complex manifold and let $J\subset B\times\mathbb{C}$ be closed. Assume that $J\to B$ is proper, its fibres are locally bounded in the line coordinate, and $(B\times\mathbb{C})\setminus J$ is locally pseudoconvex. If $g(b,t)$ is monic of positive degree in $t$ with holomorphic coefficients in $b$, then
+Let $B$ be a complex manifold and let $J\subset B\times\mathbb{C}$ be closed. Assume that $J\to B$ is proper, its fibres are locally bounded in the line coordinate, and $(B\times\mathbb{C})\setminus J$ is locally pseudoconvex. If $g(b,t)$ is a monic polynomial of positive degree in $t$ with holomorphic coefficients, then
 \[
  \psi_g(b)=\log\max_{t\in J_b}|g(b,t)|
 \]
-is plurisubharmonic, with value $-\infty$ for an empty fibre or a zero maximum. The assertion also holds for polynomials with nowhere-zero holomorphic leading coefficient, and for the constant test $1$.
+is plurisubharmonic, with value $-\infty$ for an empty fibre or a zero maximum. The same holds for polynomials with nowhere-zero holomorphic leading coefficient, and for the constant test $1$.
 \end{lemma}
 
 \begin{proof}
-Work over a small Stein coordinate box. The map $F(b,t)=(b,g(b,t))$ is finite, proper, and open. Put $J'=F(J)$. Its complement $\Omega'$ is locally pseudoconvex. Here is the justification, including the ramification locus. Take a plurisubharmonic exhaustion of $\Omega=(B\times\mathbb{C})\setminus J$, which is Stein over the small box by the local Levi criterion. On $\Omega'$ take the maximum of this exhaustion over all preimages under $F$. Away from branch values this is a finite maximum of plurisubharmonic functions. Local boundedness above and continuity of the finite fibres extend it plurisubharmonically across branch values. It is an exhaustion: a sequence approaching $J'$ has at least one preimage approaching $J$, while properness of $F$ handles escape to infinity. This proves the claim about $\Omega'$.
+Work over a small Stein coordinate box. The map $F(b,t)=(b,g(b,t))$ is finite, proper and open; put $J'=F(J)$.
 
-Invert the image line coordinate and adjoin its point at infinity. In the inverse coordinate $w$, the resulting domain contains $w=0$ over every base point. It is locally pseudoconvex there by local boundedness of $J'$. Its largest centered vertical disc has radius
+\emph{The image complement is locally pseudoconvex.} By the local Levi criterion, $\Omega=(B\times\mathbb{C})\setminus J$ is Stein over the small box; let $\phi$ be a plurisubharmonic exhaustion. On $\Omega'=(B\times\mathbb{C})\setminus J'$ take the maximum of $\phi$ over all preimages under $F$. Away from branch values this is a finite maximum of plurisubharmonic functions, and it extends plurisubharmonically across branch values, being locally bounded above with continuously varying finite fibres. It is an exhaustion: a sequence approaching $J'$ has a preimage approaching $J$, and properness of $F$ handles escape to infinity.
+
+\emph{The radius criterion.} Invert the image line coordinate and adjoin the point at infinity. In the inverse coordinate $w$ the resulting domain contains $w=0$ over every base point, and it is locally pseudoconvex there by local boundedness of $J'$. The largest disc centred at $w=0$ in its fibre has radius
 \[
  r(b)=\bigl(\max_{v\in J'_b}|v|\bigr)^{-1},
 \]
-where $r=+\infty$ when the maximum is zero or the fibre is empty. The Hartogs radius criterion says that $-\log r$ is plurisubharmonic, proving the assertion. Multiplication by a nowhere-zero holomorphic leading coefficient adds a pluriharmonic function.
+with $r=+\infty$ when the maximum is zero or the fibre is empty. By the Hartogs radius criterion, which concerns the largest disc centred at a holomorphic section (equivalently, the complete circular Hartogs subdomain) and follows from the Hartogs-figure test, $-\log r=\psi_g$ is plurisubharmonic. Multiplication by a nowhere-zero leading coefficient adds a pluriharmonic function.
 
-For the constant test, note first that empty fibres form an open set by properness. Choose, locally on the base, a constant $a$ outside a disc containing every $J_b$. The already proved test $t-a$ has a positive lower bound on every nonempty fibre and is $-\infty$ on empty fibres. If there is an empty fibre, it is $-\infty$ on an open base set and therefore identically $-\infty$ on the connected base box. Thus either every fibre is empty or none is. The test for $1$ is accordingly constant $-\infty$ or constant zero.
+\emph{The constant test.} By properness, the base points with empty fibre form an open set. Locally on the base choose a constant $a$ outside a disc containing all fibres $J_b$. The test $\psi_{t-a}$ is bounded below on nonempty fibres and is $-\infty$ on empty fibres; if some fibre were empty, it would be $-\infty$ on a nonempty open set, hence on the whole connected box. So either all fibres are empty or none is, and $\psi_1$ is constant, equal to $-\infty$ or to $0$.
 \end{proof}
 
-In this proof the Hartogs radius criterion concerns the largest disc centered at a fixed holomorphic section; the whole vertical section need not be a disc. Equivalently, take its complete circular Hartogs subdomain. The criterion follows from the local Hartogs-figure test, and gives the negative logarithm of that radius.
-
 \begin{lemma}\label{lem:holes-boundary-trapping}
-Let a proper holomorphic submersion be given near a relatively compact parameter interval $I$ on the boundary of a one-sided complex disc. Let $G$ be locally pseudoconvex on that side, and suppose every limit of its fibre holes as the transverse parameter tends to $I$ belongs to a relative divisor $D$ that extends holomorphically across $I$ and is proper in each fibre. Then, after restriction near an interior point of $I$, the holes on that side belong to $D$. The conclusion holds with additional fixed parameters whenever these hypotheses hold locally uniformly in those parameters.
+Let a proper holomorphic submersion be given over a neighbourhood of a relatively compact interval $I$ on the boundary of a one-sided complex disc, and let $G$ be locally pseudoconvex over that side. Suppose that every limit of fibre holes as the transverse parameter tends to $I$ lies in a relative divisor $D$ that extends holomorphically across $I$ and is proper in each fibre. Then, near an interior point of $I$, the holes on that side lie in $D$. The conclusion holds with additional fixed parameters whenever the hypotheses hold locally uniformly in them.
 \end{lemma}
 
 \begin{proof}
-At a possible limiting hole choose fibre coordinates $(z,t)$ in which $D$ is given by a Weierstrass polynomial $g(s,z,t)$. Choose the vertical disc with boundary disjoint from $D$ and shrink all other variables. The limit hypothesis confines the holes to a strictly smaller vertical disc. After filling trivially outside this disc, they give a closed set $J$ as in \cref{lem:holes-polynomial-maximum}, with base $(s,z)$.
-
-For fixed $z$, the subharmonic function $\psi_g(s,z)$ is bounded above near a compact subinterval of $I$ and tends locally uniformly to $-\infty$ there. To see that it is identically $-\infty$, fix a smaller half-disc. Harmonic measure comparison bounds it by $C-M\omega(s)$ for every $M>0$, where $\omega(s)>0$ is the harmonic measure of a nontrivial subinterval. Let $M$ tend to infinity. Thus $g$ vanishes at every hole. Finitely many such cylinders cover the possible holes on compact fibre sets; outside them the limit hypothesis already excludes holes. This proves the assertion, including its locally uniform version.
+At a possible limiting hole choose fibre coordinates $(z,t)$ in which $D$ is defined by a Weierstrass polynomial $g(s,z,t)$, where $s$ is the disc parameter. Choose the vertical disc with boundary disjoint from $D$ and shrink the other variables. By the limit hypothesis, the holes lie in a strictly smaller vertical disc; filling trivially outside this disc, they form a closed set $J$ as in \cref{lem:holes-polynomial-maximum}, over the base $(s,z)$. For fixed $z$, the subharmonic function $\psi_g(\cdot,z)$ is bounded above near a compact subinterval of $I$ and tends to $-\infty$ locally uniformly there. On a smaller half-disc, harmonic measure comparison bounds it by $C-M\omega(s)$ for every $M>0$, where $\omega>0$ is the harmonic measure of a nontrivial subinterval; letting $M\to\infty$ shows $\psi_g\equiv-\infty$, so $g$ vanishes at every hole. Finitely many such cylinders cover the possible holes on compact fibre sets, and outside them the limit hypothesis excludes holes.
 \end{proof}
 
 \begin{lemma}\label{lem:holes-interior-trapping}
-Let $G$ be open and locally pseudoconvex over a whole connected base box, with the preceding local confinement hypotheses. Suppose a relative divisor $D$ is holomorphic in a whole base box and contains the holes on a nonpluripolar parameter slice inside the box. Then it contains the holes nearby. In particular this applies to an open piece of a real analytic maximally totally real slice.
+Let $G$ be open and locally pseudoconvex over a connected base box, with the local confinement hypotheses of \cref{lem:holes-boundary-trapping}. If a relative divisor $D$, holomorphic over the whole box, contains the holes over a nonpluripolar subset of the box, then it contains the holes nearby. This applies in particular to an open piece of a real analytic maximally totally real slice.
 \end{lemma}
 
 \begin{proof}
-Use the same Weierstrass cylinders and polynomial maximum. For fixed remaining fibre coordinates, $\psi_g$ is $-\infty$ on the specified nonpluripolar set. A plurisubharmonic function with this property is identically $-\infty$ on its connected box. For the last stated case this can also be checked without a capacity criterion: straighten the real analytic slice biholomorphically, and apply the one-variable uniqueness principle successively to the real intervals in a real coordinate box. The resulting vanishing on the complex box proves containment.
+Use the same Weierstrass cylinders and polynomial maximum. For fixed remaining fibre coordinates, $\psi_g$ is $-\infty$ on the nonpluripolar set, hence identically $-\infty$ on the connected box. For a totally real slice one can avoid capacity: straighten the slice biholomorphically and apply the one-variable uniqueness principle successively on the real intervals of a real coordinate box.
 \end{proof}
 
 \begin{lemma}
 \label{lem:holes-tangency-propagation}
-Let $q:Q\to\Delta$ be a holomorphic submersion, let $G\subset Q$ be open and locally pseudoconvex, and let $A$ be a divisor in $Q_0$. Suppose $Q_0\setminus A$ is connected. Assume that on one side of a regular embedded real analytic arc through $0$, every limit of holes belongs to $A$. If $G_0$ is nonempty, then
+Let $q:Q\to\Delta$ be a holomorphic submersion over a disc, let $G\subset Q$ be open and locally pseudoconvex, and let $A$ be a divisor in $Q_0$ with $Q_0\setminus A$ connected. Assume that on one side of a regular embedded real analytic arc through $0$, every limit of holes lies in $A$. If $G_0\neq\varnothing$, then
 \[
  Q_0\setminus A\subset G_0.
 \]
-It suffices to have these hypotheses on neighborhoods of compact paths in $Q_0\setminus A$.
+It suffices to have these hypotheses on neighbourhoods of compact paths in $Q_0\setminus A$.
 \end{lemma}
 
 \begin{proof}
-Since $G_0$ is open and $A$ has no interior, it contains a point outside $A$. Connect that point to any prescribed point of $Q_0\setminus A$ by a path and cover the path by finitely many submersion boxes avoiding $A$ on the central fibre. On a sufficiently small fixed one-sided disc the limit hypothesis and compactness give all these boxes on the good side. In each box choose a disc $\Delta(c,r)$ in the transverse parameter internally tangent to the arc at $0$. The full product of this disc with a smaller connected vertical patch belongs to $G$.
-
-For a vertical point $z$ let $R(z)$ be the largest radius of the transverse disc centered at $c$ contained in $G$ within this box. The Hartogs radius criterion gives that $-\log R$ is plurisubharmonic, and $R\geq r$ everywhere. At the starting patch, openness of $G$ at the tangency point gives $R>r$ at some point: the rest of the closed tangent circle is compactly on the good side. If $R=r$ anywhere in the connected patch, $-\log R$ attains its maximum there and the strong maximum principle would force $R=r$ everywhere. Thus $R>r$ throughout the patch, so the central-fibre points of that patch are in $G$. Continue through successive overlapping boxes along the path. This reaches the prescribed point.
+Since $G_0$ is open and $A$ has no interior, $G_0$ contains a point outside $A$. Join it to a given point of $Q_0\setminus A$ by a path, and cover the path by finitely many submersion boxes avoiding $A$ in the central fibre. By the limit hypothesis and compactness, on a small one-sided disc all these boxes lie in $G$. In each box choose a disc $\Delta(c,r)$ in the transverse parameter, internally tangent to the arc at $0$; its product with a smaller connected vertical patch lies in $G$. For a vertical point $z$, let $R(z)$ be the largest radius of a transverse disc centred at $c$ contained in $G$ within the box. By the Hartogs radius criterion $-\log R$ is plurisubharmonic, and $R\geq r$. On the starting patch, openness of $G$ at the tangency point gives $R>r$ somewhere, since the rest of the closed tangent circle is compactly on the good side. If $R=r$ at some point of the connected patch, $-\log R$ would attain its maximum there, and the strong maximum principle would give $R\equiv r$. Hence $R>r$ throughout the patch, so its central-fibre points lie in $G$. Continuing through overlapping boxes along the path reaches the given point.
 \end{proof}
 
 \subsection{Thin holes and propagation in a projective family}
 
-The preceding lemmas propagate one specified container. We next show that bounded algebraic containers can be chosen through a boundary wall, then use this to propagate the existence of a Zariski open fibre. Analyticity of a sufficiently thin omitted set completes the argument across the remaining lower-dimensional parameter strata.
+The previous lemmas propagate one given container. We now show that bounded algebraic containers can be chosen through a boundary wall, and use this to propagate Zariski openness of the fibres. Analyticity of sufficiently thin omitted sets handles the remaining lower-dimensional parameter strata.
 
 \begin{theorem}
 \label{thm:holes-thin-analyticity}
-Let $M$ be a complex manifold of dimension $n$, and let $A\subset M$ be closed and subanalytic, with real dimension at most $2n-2$. If $M\setminus A$ is locally pseudoconvex, then $A$ is either empty or an analytic set of pure complex codimension one.
+Let $M$ be a complex manifold of dimension $n$, and let $A\subset M$ be closed and subanalytic of real dimension at most $2n-2$. If $M\setminus A$ is locally pseudoconvex, then $A$ is either empty or an analytic set of pure complex codimension one.
 \end{theorem}
 
 \begin{proof}
-The measure hypothesis in the standard analyticity theorem is automatic here. Indeed uniformize the closed subanalytic set near a compact coordinate box by a proper analytic map from a manifold of dimension at most $2n-2$. The inverse image of the box is compact. A finite covering by coordinate patches makes the map Lipschitz on compact smaller patches, so its image has finite $(2n-2)$-dimensional Hausdorff measure there. The local Stein complement means exactly that $A$ is $1$-concave in the sense of \cite[Definition 1]{Vajaitu2000}. For $n>1$, apply \cite[Theorem 1]{Vajaitu2000} with $q=1$; it gives analyticity and pure dimension $n-1$. For $n=1$, a zero-dimensional closed subanalytic set is locally finite and hence is an analytic divisor directly. For smooth ambient spaces, the thin-pseudoconcave-set method already appears in \cite[Theorem~1.4]{Hirschowitz1973}.
+The measure hypothesis of the standard analyticity theorem is automatic: near a compact coordinate box, uniformize $A$ by a proper analytic map from a manifold of dimension at most $2n-2$; the map is Lipschitz on compact patches, so the image has locally finite $(2n-2)$-dimensional Hausdorff measure. Local Steinness of the complement means that $A$ is $1$-concave in the sense of \cite[Definition 1]{Vajaitu2000}. For $n>1$, \cite[Theorem 1]{Vajaitu2000} with $q=1$ gives analyticity and pure dimension $n-1$. For $n=1$, a zero-dimensional closed subanalytic set is locally finite, hence a divisor. For smooth ambient spaces, the method for thin pseudoconcave sets already appears in \cite[Theorem~1.4]{Hirschowitz1973}.
 \end{proof}
 
 \begin{lemma}
 \label{lem:holes-relative-divisor-container}
-Let $q:Q\to B$ be a smooth projective family with connected fibres, and let $A\subset Q$ be a relative algebraic subset with analytic coefficient data, proper in every fibre. Near a generic parameter there is a relative effective divisor $D$ containing $A$, defined over the full smaller parameter box and proper in every fibre.
+Let $q:Q\to B$ be a smooth projective family with connected fibres, and let $A\subset Q$ be a relative algebraic subset with analytic coefficient data, proper in every fibre. Near a generic parameter there is a relative effective divisor $D\supset A$, defined over a full smaller parameter box and proper in every fibre.
 \end{lemma}
 
 \begin{proof}
-First restrict near a generic parameter at which $A\to B$ is flat. Since $q$ is smooth, the exact sequence of its ideal $\mathcal{I}_A$ shows that $\mathcal{I}_A$ is flat over this smaller base as well. In a relative projective embedding, choose a twist $\mathcal{I}_A(k)$ which is generated and has vanishing higher cohomology on the selected fibre \cite[Tag~\href{https://stacks.math.columbia.edu/tag/0B5T}{0B5T}]{Stacks}, using the comparison in \cite[Theorems~1--3]{Serre1956}. Upper semicontinuity preserves the vanishing after shrinking; constancy of the Euler characteristic in a proper flat family makes $h^0$ constant. Grauert's constant-cohomology theorem therefore gives a locally free direct image and fibrewise base change \cite[\S7, S\"atze~3, 5 and~6]{Grauert1960}; see the correction \cite[p.~36]{Grauert1963} for the distinct general base-change statement. The evaluation map generates on the selected fibre. Nakayama's lemma and properness allow a further shrinking on which it generates throughout. We thus have local holomorphic sections of the twisted ideal whose restrictions generate every fibre ideal. Choose one whose restriction at the selected parameter is not identically zero; such a section exists because $A$ is proper in that fibre. Extend it over a smaller base box. It stays nonzero at a local section of $q$ through a point where its central restriction is nonzero. Thus its zero divisor is proper in every nearby fibre and contains $A$. The construction uses one fixed twist, hence has bounded algebraic fibre degree. Generic flatness supplies the initial parameter outside a proper analytic subset; the subsequent choices only shrink its neighbourhood. Such a parameter can be chosen in the maximally totally real box. This argument does not require the general bad base-change locus to be closed.
+Restrict near a generic parameter at which $A\to B$ is flat; since $q$ is smooth, the exact sequence of the ideal $\mathcal{I}_A$ shows that $\mathcal{I}_A$ is flat over this base as well. In a relative projective embedding, choose a twist $\mathcal{I}_A(k)$ that is globally generated with vanishing higher cohomology on the selected fibre \cite[Tag~\href{https://stacks.math.columbia.edu/tag/0B5T}{0B5T}]{Stacks}, using the comparison of \cite[Theorems~1--3]{Serre1956}. After shrinking, upper semicontinuity keeps the vanishing, and constancy of the Euler characteristic in a proper flat family makes $h^0$ constant. Grauert's theorem then gives a locally free direct image commuting with base change \cite[\S7, S\"atze~3, 5 and~6]{Grauert1960}; see the correction \cite[p.~36]{Grauert1963} for the general base-change statement. By Nakayama's lemma and properness, after further shrinking, local sections of the twisted ideal generate every fibre ideal. Choose one whose restriction to the selected fibre is not identically zero, which exists because $A$ is proper there, and extend it over a smaller box. It stays nonzero along a local section of $q$ through a point where its central restriction is nonzero, so its zero divisor is proper in every nearby fibre and contains $A$. The twist is fixed, so the fibre degree is bounded. Generic flatness gives the initial parameter outside a proper analytic subset, which can be avoided in a maximally totally real box; the later choices only shrink the neighbourhood.
 \end{proof}
 
 \begin{lemma}\label{lem:holes-bounded-containers}
-Consider a smooth proper projective family with connected fibres, and a bounded-data semialgebraic family of subsets of those fibres. There is a degree bound, depending only on the family description, such that every member contained in a proper complex algebraic subset is contained in an effective divisor of that degree or smaller. The parameters admitting such a container form a subanalytic set, and containers can be selected subanalytically. For a one-sided family approaching a generic real analytic parameter wall, its limiting containers can be chosen as proper effective divisors varying real analytically on that wall.
+Consider a smooth proper projective family with connected fibres and a bounded-data semialgebraic family of subsets of its fibres. There is a degree bound, depending only on the description of the family, such that every member contained in a proper complex algebraic subset is contained in an effective divisor of at most that degree. The parameters admitting such a container form a subanalytic set, and containers can be selected subanalytically. For a one-sided family approaching a generic real analytic parameter wall, limiting containers can be chosen as proper effective divisors varying real analytically on the wall, and they continue holomorphically to transverse complex discs.
 \end{lemma}
 
 \begin{proof}
-Regard the finitely many real polynomial coefficients and the projective fibre equations as independent algebraic parameters. Real algebraic cell decomposition, with these parameters first, expresses each fibre as finitely many Nash pieces of uniformly bounded algebraic complexity. Their algebraic closures, and the complex Zariski closures of their projections into the complex fibre coordinates, consequently have bounded degree by elimination. The complex Zariski closure of the original set is the union of these finitely many closures. When it is proper, a homogeneous polynomial of bounded degree vanishes on it without vanishing identically on the ambient fibre. Its zero divisor is a container.
+\emph{The degree bound.} Treat the real polynomial coefficients and the projective fibre equations as independent algebraic parameters. Real algebraic cell decomposition, with these parameters first, writes each fibre as finitely many Nash pieces of bounded complexity. By elimination, their algebraic closures and the complex Zariski closures of their projections to the complex fibre coordinates have bounded degree, and the complex Zariski closure of the set is the union of these closures. When it is proper, a homogeneous polynomial of bounded degree vanishes on it but not on the fibre, and its zero divisor is a container.
 
-At a fixed degree the condition that a homogeneous equation vanish on every point of the semialgebraic set, but not on the whole fibre, is a quantified semialgebraic condition on its coefficients. Quantifier elimination and definable choice give the parameter locus and the selection. In a varying smooth projective family, record the chosen zero divisors as cycles in the finite union of relative Chow spaces of these degrees. Their closure is proper over a smaller parameter box. Its limiting cycles retain their fibre dimension, so their supports are proper divisors; a limiting homogeneous equation alone would not suffice, since it could vanish identically on a special fibre.
+\emph{Selection.} At a fixed degree, the condition that a homogeneous equation vanish on the semialgebraic set but not on the whole fibre is a quantified semialgebraic condition on its coefficients, so quantifier elimination and definable choice give the parameter locus and a selection. In a varying smooth projective family, record the chosen divisors as cycles in the finite union of relative Chow spaces of these degrees. Their closure is proper over a smaller parameter box, and its limiting cycles keep their dimension, so their supports are proper divisors. (A limiting homogeneous equation alone would not suffice, since it could vanish identically on a special fibre.)
 
-Across a generic real wall, one-sided subanalytic limits of this bounded cycle data exist and vary real analytically after a stratification and generic restriction. This follows equally by applying \cref{lem:prep-puiseux} to the normal wall variable in projective coordinate charts. More precisely, restrict to a full-dimensional real analytic stratum of the wall on which the cycle degree and these charts are fixed. Preparation in the one-sided normal variable gives an analytic limit map on that stratum and convergence uniform on each smaller compact wall box. Restrict this map to the real interval of a transverse analytic complex disc. Its real analytic coefficients complexify holomorphically in the disc variable, jointly real analytically in the other wall parameters. The equations defining the relative Chow space vanish on the real interval, so continue to vanish by the holomorphic identity theorem. Pulling back its universal cycle gives a relative divisor on the smooth pulled-back family. The analytic extensions exist on a common small disc after restriction to a compact smaller wall box. This is the claimed locally uniform continued container; no holomorphic extension in all complex base variables at once has been asserted.
+\emph{Limits at a wall.} Restrict to a full-dimensional real analytic stratum of the wall on which the cycle degree and the charts are fixed. Applying \cref{lem:prep-puiseux} to the normal wall variable in projective charts gives an analytic limit map on this stratum, with convergence uniform on compact wall boxes. Restrict the limit map to the real interval of a transverse analytic complex disc; its real analytic coefficients complexify holomorphically in the disc variable, jointly real analytically in the other wall parameters. The equations of the relative Chow space vanish on the real interval, hence on the disc by the identity theorem, and pulling back the universal cycle gives a relative divisor on the pulled-back smooth family. After restriction to a smaller compact wall box, these extensions exist on a common small disc. No holomorphic extension in all complex base variables at once is claimed.
 \end{proof}
 
 \begin{proposition}
 \label{prop:holes-projective-propagation}
-Let $q:Q\to B$ be smooth, proper, and projective, with connected smooth fibres. Let $G\subset Q$ be open, subanalytic, locally pseudoconvex, and fibrewise semialgebraic with bounded data. Put $S=q(G)$, and let $S_0$ be a connected component of $S$. If $G_b$ contains a Zariski open dense subset of $Q_b$ for every $b$ in some nonempty open subset of $S_0$, then
+Let $q:Q\to B$ be smooth, proper and projective, with connected smooth fibres. Let $G\subset Q$ be open, subanalytic, locally pseudoconvex and fibrewise semialgebraic with bounded data. Put $S=q(G)$ and let $S_0$ be a connected component of $S$. If $G_b$ contains a Zariski open dense subset of $Q_b$ for every $b$ in a nonempty open subset of $S_0$, then
 \[
  J=q^{-1}(S_0)\setminus G
 \]
-is an analytic divisor, possibly empty. Its intersection with each fibre is proper, so every $G_b$, $b\in S_0$, contains a Zariski open dense subset of $Q_b$.
+is an analytic divisor, possibly empty, whose intersection with each fibre is proper. In particular every $G_b$, $b\in S_0$, contains a Zariski open dense subset of $Q_b$.
 \end{proposition}
 
 \begin{proof}
-Call a parameter good when its holes have proper complex Zariski closure. \Cref{lem:holes-bounded-containers} makes the good locus subanalytic. Choose a finite local stratification of it and its complement. We first show that no generic real hypersurface wall can separate an open good region from an open bad region inside $S_0$.
+Call a parameter \emph{good} when its holes have proper complex Zariski closure. By \cref{lem:holes-bounded-containers} the good locus is subanalytic; choose a finite local stratification of it and its complement.
 
-At a generic point of a proposed wall choose transverse analytic complex discs, with their real arcs in the wall. Concretely, choose a real analytic tangent vector field on the wall which is not in its complex tangent hyperplane, take its local real integral curves, and complexify those curves. Their imaginary directions are transverse to the wall, and the resulting family fills a neighborhood. \Cref{lem:holes-bounded-containers} gives on each arc a limiting proper divisor from the good side and its holomorphic continuation on the disc. All limiting holes on that side are in its support. The central fibre has a point in $G$, since the wall lies in $S$. The complement of a proper divisor in a connected smooth projective variety is connected: a path between two points can be perturbed off its real-codimension-two strata. \Cref{lem:holes-tangency-propagation} therefore puts that entire complement in the wall fibre of $G$.
+\emph{Step 1: no generic wall separates good from bad.} Suppose that a generic real hypersurface wall in $S_0$ separates an open good region from an open bad region. At a generic wall point, choose transverse analytic complex discs whose real arcs lie in the wall: take a real analytic vector field tangent to the wall but not to its complex tangent hyperplane, and complexify its integral curves; their imaginary directions are transverse to the wall and the discs fill a neighbourhood. \Cref{lem:holes-bounded-containers} gives on each arc a limiting proper divisor from the good side, with a holomorphic continuation to the disc, containing all limiting holes from that side. The wall fibre meets $G$, since the wall lies in $S$, and the complement of a proper divisor in a connected smooth projective variety is connected, since paths can be moved off real codimension two. Hence \cref{lem:holes-tangency-propagation} puts that whole complement in the wall fibre of $G$. By compactness and properness, every compact subset of the wall fibre outside the divisor has a neighbourhood in $G$, uniformly on smaller arc intervals, so holes on both sides near the wall are confined near the continued divisor. In Weierstrass cylinders for the continued divisor, the holes over the real interval lie in the divisor, and \cref{lem:holes-interior-trapping} in the transverse disc confines them to the divisor on both sides. Varying the discs through generic wall points gives an open good region on the supposedly bad side, a contradiction.
 
-This also confines holes on both sides near the limiting divisor. Indeed, any compact subset of the wall fibre outside the divisor has a neighborhood in $G$; finite coverings and properness make this uniform on smaller arc intervals. We can now choose Weierstrass cylinders for the continued divisor. On the real interval their holes belong to the divisor. \Cref{lem:holes-interior-trapping}, in the transverse disc, confines the holes to that divisor on both sides. Varying the transverse discs through generic wall points yields an open good region on the proposed bad side, a contradiction.
+\emph{Step 2: the bad set is thin.} A connected open real manifold cannot be separated by a subanalytic subset of codimension at least two, since compact paths can be perturbed to meet only hypersurface strata. So Step~1 shows that the open good locus is dense in $S_0$, and the same argument applied to generic hypersurface strata with good regions on both sides makes their generic points good. What remains is a subanalytic set $E\subset S_0$ of real codimension at least two.
 
-A connected open real manifold cannot be separated by a subanalytic subset of real codimension at least two: a compact path can be perturbed to meet only the hypersurface strata of a finite stratification. Thus the preceding wall argument shows that the open good locus is dense in $S_0$. Apply the same argument to generic hypersurface strata whose two neighboring open regions are good. It makes their generic parameters good as well. What remains is a subanalytic subset $E\subset S_0$ of real codimension at least two.
-
-Write $n=\dim_{\mathbb{C}}Q$ and $f=\dim_{\mathbb{C}}Q_b$. Outside $E$ the fibre holes have real dimension at most $2f-2$; over $E$ they have dimension at most $2f$. The dimension theorem for subanalytic fibres therefore gives $\dim_{\mathbb{R}}J\leq2n-2$. \Cref{thm:holes-thin-analyticity} makes $J$ an analytic divisor. No fibre is contained in $J$, because every parameter of $S_0$ has a point in $G$. Its intersection with a fibre is consequently a proper analytic subset of a projective variety, and is algebraic by Chow's theorem. This proves the final assertion.
+\emph{Step 3: analyticity.} Let $n=\dim_{\mathbb{C}}Q$ and $f=\dim_{\mathbb{C}}Q_b$. Over $S_0\setminus E$ the holes have real dimension at most $2f-2$, and over $E$ at most $2f$, so $\dim_{\mathbb{R}}J\leq2n-2$ by the dimension theorem for subanalytic fibrations. By \cref{thm:holes-thin-analyticity}, $J$ is an analytic divisor. It contains no fibre, since every parameter of $S_0$ has a point in $G$, so its intersection with each fibre is a proper analytic, hence algebraic, subset.
 \end{proof}
 
 \begin{corollary}
 \label{cor:holes-container-propagation}
-In \cref{prop:holes-projective-propagation}, let $D$ be a relative analytic divisor defined on the full parameter box and proper in every fibre. If $J\subset D$ over a nonempty open subregion of $S_0$, then $J\subset D$ over all of $S_0$. The same conclusion holds for any relative proper analytic subset in place of $D$.
+In \cref{prop:holes-projective-propagation}, let $D$ be a relative analytic divisor, or more generally a relative proper analytic subset, defined over the full parameter box and proper in every fibre. If $J\subset D$ over a nonempty open subset of $S_0$, then $J\subset D$ over all of $S_0$.
 \end{corollary}
 
 \begin{proof}
-Every irreducible component $H$ of $J$ dominates $S_0$. To check this, $q|_H$ is proper, so its image is analytic. If that image were proper, dimension of $H$ would force it to be a hypersurface in $S_0$ with full-dimensional generic fibres in $Q_b$. Those fibres would equal $Q_b$, contradicting $G_b\ne\varnothing$. Thus $H$ meets the stated open subregion. The local equations of $D$ vanish on a nonempty open subset of $H$, and hence on $H$ by the analytic identity theorem. Apply this to every component.
+Every irreducible component $H$ of $J$ dominates $S_0$. Indeed, $q|_H$ is proper, so its image is analytic; if the image were proper, then by dimension it would be a hypersurface in $S_0$ over which $H$ has fibres of full dimension, that is, whole fibres $Q_b$, contradicting $G_b\ne\varnothing$. So $H$ meets the given open set, the local equations of $D$ vanish on a nonempty open subset of $H$, and by the identity theorem on all of $H$.
 \end{proof}
 
 \begin{corollary}
 \label{cor:holes-section-test}
-Suppose a full-box container $D$ as in \cref{cor:holes-container-propagation} is available. A local holomorphic section $\sigma$ of $q$ avoiding $D$ lies in $G$ at every parameter of $S_0$. Near a boundary point of $S_0$ that lies in the parameter box, $S_0$ is locally pseudoconvex wherever such a section exists.
+Suppose that a full-box container $D$ as in \cref{cor:holes-container-propagation} is available. Then a local holomorphic section $\sigma$ of $q$ avoiding $D$ lies in $G$ over every parameter of $S_0$, and $S_0$ is locally pseudoconvex at every boundary point in the parameter box near which such a section exists.
 \end{corollary}
 
 \begin{proof}
-The first assertion is immediate from containment of the holes. Since $S=q(G)$ is open, a boundary point of its component $S_0$ cannot belong to $S$: a small connected neighborhood within $S$ would otherwise join it to $S_0$. In submersion coordinates near $\sigma(b_0)$ choose a connected vertical patch disjoint from $D$. Over $S_0$ this whole patch is in $G$, while over the boundary it is disjoint from $G$.
-
-More explicitly, $\sigma^{-1}(G)$ is locally pseudoconvex, since holomorphic pullback preserves the local Hartogs criterion, and it is contained in $S$. In a sufficiently small parameter ball, each component of $S_0$ intersected with that ball is a component of $\sigma^{-1}(G)$ there: a path in the latter is a path in $S$ and hence cannot leave $S_0$, while every point of $S_0$ belongs to the pullback. Thus the local pieces of $S_0$ satisfy the same criterion. This proves the assertion at $b_0$.
+The first assertion follows from the containment of the holes. Since $S=q(G)$ is open, a boundary point $b_0$ of its component $S_0$ does not belong to $S$, for a small connected neighbourhood in $S$ would join it to $S_0$. The pullback $\sigma^{-1}(G)$ is locally pseudoconvex, as holomorphic pullback preserves the local Hartogs criterion, and it is contained in $S$. In a small ball about $b_0$, each component of $S_0\cap(\text{ball})$ is a component of $\sigma^{-1}(G)\cap(\text{ball})$: paths in the latter are paths in $S$ and cannot leave $S_0$, while every point of $S_0$ lies in the pullback. So $S_0$ satisfies the same local criterion at $b_0$.
 \end{proof}

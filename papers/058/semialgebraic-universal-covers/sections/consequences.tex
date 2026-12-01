@@ -1,0 +1,79 @@
+% Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
+\section{Proof of the main theorem and consequences}\label{sec:assembly}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:main}}{Theorem A}}
+Assume condition~\textup{(i)}. \Cref{thm:quo-projection} provides a contractible Stein manifold $M$, biholomorphic to the Siegel tower $P$, and an equivariant holomorphic map $f_X:\widetilde X\to M$ with connected fibres. By \cref{thm:grp-discrete-symmetric}, the image $\Lambda$ of $\pi_1(X)$ in $\Aut(M)$ is discrete, a finite-index subgroup acts freely, and $M$ is a bounded symmetric domain. Replace $X$ by the corresponding finite \'etale cover of \cref{lem:grp-free-finite-index}; this does not change $\widetilde X$. The kernel of the transverse action is then virtually abelian by \cref{thm:grp-kernel-abelian}, and \cref{prop:cmp-product} gives $\widetilde X\simeq M\times\mathbb{C}^a\times F$ with $F$ a simply connected normal projective variety. This is condition~\textup{(ii)} with $D=M$ and $m=a$. The converse implication is \cref{prop:cmp-converse}.\qed
+
+\subsection{Remmert reduction and quasi-projectivity}
+
+\begin{proof}[Proof of \cref{cor:main}]
+Write $U=\widetilde X\simeq B\times F$ with $B=D\times\mathbb{C}^m$, and let $p:U\to B$ be the projection. Holomorphic functions are constant on compact connected reduced complex spaces, by the maximum principle on each irreducible component. Applied to the coordinates of the bounded domain $D$ and of $\mathbb{C}^m$, this shows that every compact connected analytic subset of $U$ lies in a fibre of $p$. Hence the fibres of $p$ are exactly the maximal compact connected analytic subsets of $U$, and $B$ is determined by $U$ up to biholomorphism: for two such decompositions, each projection is constant on the fibres of the other, and composing local holomorphic sections of one projection with the other projection gives mutually inverse holomorphic maps between the bases. In particular $B$ is biholomorphic to the base $T\simeq M\times\mathbb{C}^a$ of \cref{prop:cmp-affine-base}, which is Stein.
+
+(a) Fix $z_0\in F$. For every open $W\subset B$ and $h\in\mathcal{O}(W\times F)$, constancy on the fibres \cite[Corollary~II.5.8]{DemaillyCADG} gives $h(b,z)=h(b,z_0)$. Restriction along the section $b\mapsto(b,z_0)$ therefore inverts pullback, so $\mathcal{O}_B\to p_*\mathcal{O}_U$ is an isomorphism; equality on points suffices because $U$ is reduced. For every compact $L\subset U$ it follows that
+\[
+ \widehat L_{\mathcal{O}(U)}
+   =p^{-1}\bigl(\widehat{p(L)}_{\mathcal{O}(B)}\bigr),
+\]
+which is compact because $B$ is Stein and $p$ is proper. Thus $U$ is holomorphically convex, and the proper surjection $p$ onto a Stein space, with connected fibres and $p_*\mathcal{O}_U=\mathcal{O}_B$, is its Remmert reduction. If $F$ is a point, $U\simeq B$ is Stein. If $F$ has two distinct points, holomorphic functions on $U$ do not separate the corresponding points of a fibre, so $U$ is not Stein. A connected zero-dimensional normal projective variety is a reduced point, so this covers all cases.
+
+(b) Suppose that $U$ is biholomorphic to a quasi-projective variety. This variety is normal, so it is a Zariski open subset of the normalization $\overline U$ of its projective closure. A bounded holomorphic function on $U$ extends across the regular part of $\overline U\setminus U$ by the Riemann extension theorem, then across the singular locus by normality \cite[Chapter~II, Remark~4.2 and Definition~7.4]{DemaillyCADG}, and is therefore constant \cite[Corollary~II.5.8]{DemaillyCADG}. A coordinate of the bounded realization of $D$ is a bounded holomorphic function on $U$, so $D$ is a point. Conversely, $\mathbb{C}^m\times F$ is quasi-projective.
+\end{proof}
+
+\subsection{\texorpdfstring{$L^2$}{L2}-Betti numbers}
+
+\begin{corollary}
+\label{cor:singer-semialgebraic}
+Let $X$ be a smooth connected closed aspherical projective complex $n$-fold whose universal cover has a semialgebraic open presentation. Its $L^2$-Betti numbers, computed from the reduced $L^2$-cohomology of the universal cover, satisfy
+\[
+                 b_j^{(2)}(X)=0\qquad(j\geq0,\ j\ne n).
+\]
+If the affine factor $\mathbb{C}^m$ in the decomposition constructed in the proof of \cref{thm:main} has $m>0$, then $b_j^{(2)}(X)=0$ for every $j\geq0$.
+\end{corollary}
+
+\begin{proof}
+The case $n=0$ is immediate. Since $\widetilde X$ is contractible and the factors $D$ and $\mathbb{C}^m$ are contractible, so is $F$. A positive-dimensional compact irreducible complex space has a nonzero top-dimensional fundamental class, so $F$ is a point and $\dim_{\mathbb{C}}D=n-m$.
+
+Let $X'\to X$ be the finite cover used in \cref{sec:cmp-section} and put $\Gamma=\pi_1(X')$. By \cref{lem:cmp-characteristic,lem:cmp-albanese}, with $m=a$, there is a normal subgroup $K'\lhd\Gamma$ with $K'\simeq\mathbb{Z}^{2m}$. If $m>0$, this is an infinite normal amenable subgroup, so the Cheeger--Gromov theorem \cite[Theorem~0.3(3) and the proof of Corollary~0.6]{CheegerGromov1986} makes every $L^2$-Betti number of $\Gamma$ vanish. Asphericity identifies these with the $b_j^{(2)}(X')$, and finite-cover proportionality gives $b_j^{(2)}(X')=[\pi_1(X):\Gamma]\,b_j^{(2)}(X)$.
+
+If $m=0$, then $\widetilde X\simeq D$ has real dimension $2n$. Its Bergman metric is complete and symmetric of noncompact type, and the deck group acts freely and cocompactly by Bergman isometries. Olbrich's theorem \cite[Proposition~1.2 and \S4]{Olbrich2002} gives $\ker\Delta_j(D)=0$ for $j\ne n$, and the $L^2$-de Rham theorem for cocompact actions identifies $b_j^{(2)}(X)$ with the von Neumann dimension of this harmonic kernel.
+\end{proof}
+
+\subsection{Quasi-projective covers}\label{sec:quasiprojective}
+
+The quasi-projective case has a finer description after a finite \'etale cover. Here the log abundance theorem enters. We use the same symbol for an algebraic variety and its analytification.
+
+\begin{corollary}\label{cor:quasiprojective}
+Let $X$ be a connected normal projective variety over $\mathbb{C}$, with universal cover $U$. The following are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $U$ is biholomorphic to a quasi-projective variety.
+\item There are a finite \'etale Galois cover $X'\to X$, an abelian
+variety $A$, and a morphism $\alpha:X'\to A$ that is a locally trivial holomorphic fibre bundle with simply connected projective fibre.
+\item For some integer $m\geq0$ and some simply connected projective
+variety $F$, there is a biholomorphism
+\[
+                         U\simeq\mathbb{C}^m\times F.
+\]
+\end{enumerate}
+A point is allowed as the abelian variety or the fibre.
+
+More generally, let $V\to X$ be a connected infinite \'etale Galois covering of complex spaces, with $V$ biholomorphic to a quasi-projective variety. There are an intermediate finite \'etale Galois cover $X'\to X$, a morphism $\alpha:X'\to A$ to an abelian variety that is a locally trivial holomorphic fibre bundle, and an \'etale cover $\widetilde A\to A$, where $\widetilde A$ has no positive-dimensional compact analytic subvariety, such that $V\to X'$ is isomorphic as a covering to
+\[
+                    X'\times_A\widetilde A\longrightarrow X'.
+\]
+No algebraicity of the deck transformations is assumed.
+\end{corollary}
+
+\begin{proof}
+For every smooth projective complex variety $Y$ with nef $K_Y$, the pair $(Y,0)$ satisfies the hypotheses of \cite[Theorem~1.1]{OpenAILogAbundance2026}, so $K_Y$ is semiample. This is exactly the premise of \cite[Conjecture~1.2]{ClaudonHoeringKollar2013}, and \cite[Theorem~1.1 and Corollary~1.5]{ClaudonHoeringKollar2013} give the two assertions.
+\end{proof}
+
+The bundle $X'\to A$ in~(ii) need not be a product, and for general covers the corollary asserts only that $V$ is the displayed pullback.
+
+\begin{corollary}
+\label{cor:affine-uniformization}
+Let $X$ be a connected smooth projective complex $n$-fold, where $n\geq0$. If its universal cover is biholomorphic to $\mathbb{C}^n$, then there is a finite \'etale Galois cover $A\to X$ with $A$ an abelian variety.
+\end{corollary}
+
+\begin{proof}
+Let $\alpha:X'\to A$ be as in \cref{cor:quasiprojective}\textup{(ii)}. Its simply connected fibre $F$ lifts to a holomorphic embedding in the universal cover $\mathbb{C}^n$ of $X'$. Every coordinate function is constant on the connected compact complex space $F$, so $F$ is a point and $\alpha$ is an isomorphism.
+\end{proof}

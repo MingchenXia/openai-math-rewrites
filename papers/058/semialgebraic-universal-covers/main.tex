@@ -2,8 +2,11 @@
 % Adapted from an OpenAI Math manuscript. See PROVENANCE.md.
 
 \usepackage{cgeometry}
+\newtheorem{maincorollary}[maintheorem]{Corollary}
 \crefname{maintheorem}{Theorem}{Theorems}
 \Crefname{maintheorem}{Theorem}{Theorems}
+\crefname{maincorollary}{Corollary}{Corollaries}
+\Crefname{maincorollary}{Corollary}{Corollaries}
 
 \addbibresource{ComplexGeometry.bib}
 \defbibheading{bibliography}[\refname]{\section*{#1}}
@@ -32,14 +35,14 @@
 \begin{document}
 
 \begin{abstract}
-We prove that the universal cover of a connected normal projective complex variety admits a semialgebraic open presentation in a projective variety if and only if it is a product of a bounded symmetric domain, an affine space, and a simply connected normal projective variety. The universal cover is quasi-projective precisely when the bounded symmetric factor is a point.
+We prove that the universal cover of a connected normal projective complex variety is biholomorphic to a semialgebraic open subset of a projective variety if and only if it is a product of a bounded symmetric domain, an affine space and a simply connected normal projective variety, as conjectured by Koll\'ar and Pardon. In that case the universal cover is quasi-projective precisely when the bounded symmetric factor is a point.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}\label{sec:introduction}
 
-Let $X$ be a connected normal projective complex variety. We use the universal cover in the classical topology. A semialgebraic open presentation of a complex space is a biholomorphism with an open subset of a projective variety that is semialgebraic in real and imaginary coordinates in its algebraic charts. Openness refers to the complex topology. A bounded symmetric domain has at every point a holomorphic involution with that point as an isolated fixed point. We allow the zero-dimensional domain.
+Let $X$ be a connected normal projective variety over $\mathbb{C}$, and let $\widetilde X$ be its universal cover in the classical topology. Koll\'ar and Pardon asked when $\widetilde X$ is algebraic in the weakest reasonable sense. A subset of a projective variety is \emph{semialgebraic} if its intersection with every affine chart is semialgebraic in the real and imaginary parts of the coordinates. We say that a complex space has a \emph{semialgebraic open presentation} if it is biholomorphic to a semialgebraic open subset, in the classical topology, of a projective variety. Three kinds of universal covers obviously have one: simply connected projective varieties, affine spaces $\mathbb{C}^m$, which cover abelian varieties, and bounded symmetric domains, which cover compact locally symmetric varieties and are open orbits in their compact duals. Recall that a \emph{bounded symmetric domain} is a bounded domain $D\subset\mathbb{C}^d$ in which every point is an isolated fixed point of a holomorphic involution of $D$; we allow $d=0$. Koll\'ar and Pardon conjectured that products of these three kinds are the only examples \cite[Conjecture~2]{KollarPardon2012}. We prove this conjecture.
 
 \begin{maintheorem}\label{thm:main}
 Let $X$ be a connected normal projective variety over $\mathbb{C}$, and let $\widetilde X$ be its universal cover. The following conditions are equivalent:
@@ -55,19 +58,39 @@ and a simply connected normal projective variety $F$ such that
 A point is allowed as either $D$ or $F$.
 \end{maintheorem}
 
-This is the classification conjectured by Koll\'ar and Pardon \cite[Conjecture~2]{KollarPardon2012}. This exposition follows \cite{OpenAIMathSource}. The proof uses the abelianity theorem for special compact K\"ahler manifolds \cite[Theorem~1.1]{SpecialAbelianity}: the ordinary fundamental group of a smooth connected compact special K\"ahler manifold is virtually abelian. The input applies to the compact special fibres of Campana's core. The classification also identifies the quasi-projective covers and gives the finite étale abelian-cover conclusion when $X$ is smooth and its universal cover is affine space (\cref{sec:quasiprojective}).
+The implication (ii)$\Rightarrow$(i) is elementary (\cref{prop:cmp-converse}); the content of the theorem is the converse. The product decomposition has the following consequences, proved in \cref{sec:assembly}.
 
-\subsection{The transverse quotient}
+\begin{maincorollary}\label{cor:main}
+Suppose that $\widetilde X$ satisfies the conditions of \cref{thm:main}, so that $\widetilde X\simeq D\times\mathbb{C}^m\times F$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\widetilde X$ is holomorphically convex, and the projection $\widetilde X\to D\times\mathbb{C}^m$ is its Remmert reduction. In particular $\widetilde X$ is Stein if and only if $F$ is a point.
+\item $\widetilde X$ is biholomorphic to a quasi-projective variety if and only if $D$ is a point.
+\end{enumerate}
+\end{maincorollary}
 
-Write $U=\widetilde X$, and denote by $V\to U$ the restriction of a functorial projective resolution of its semialgebraic presentation. At successive boundary faces of $V$, the null directions of the Levi form yield complex plaques with projective closures. Scaling transversely to the plaques produces a finite tower of quadratic inequalities. Two uniformity statements allow the iteration. The holes in the projective fibres lie in a divisor defined over a full parameter box, and triangular recentering maps control the parameters along bounded paths. Attached discs supply the resulting upper containment for the limits of those paths (\cref{sec:prep-section,sec:loc-section,sec:win-section}).
+Since a quasi-projective variety is a semialgebraic open subset of its projective closure, part~(b) applies to every quasi-projective universal cover. For such covers, work of Claudon, H\"oring and Koll\'ar \cite{ClaudonHoeringKollar2013}, combined with the log abundance theorem \cite[Theorem~1.1]{OpenAILogAbundance2026}, gives a finer description by finite \'etale covers that are fibre bundles over abelian varieties; in particular, a smooth projective variety whose universal cover is $\mathbb{C}^n$ is finitely covered by an abelian variety (\cref{sec:quasiprojective}). We also compute the $L^2$-Betti numbers of aspherical manifolds with a semialgebraic universal cover (\cref{cor:singer-semialgebraic}).
 
-In each scaled region, a bounded plurisubharmonic test on the projective fibres with analytic holes is constant along those fibres. Strict plurisubharmonicity in the parameters then identifies intersecting fibres. Holomorphic cutoff functions control the boundaries of the translated charts, and compactness of the inverse charts gives a global quotient $V\to M$, with $M$ biholomorphic to the bounded realization of the limiting domain. The quotient is constant on the compact fibres of $V\to U$, hence descends to $U$. The preparation of the projective families is used here to retain normal compact fibres on $U$ (\cref{sec:quo-section}).
+\subsection*{External inputs}
+Besides classical results, the proof of \cref{thm:main} relies on one recent theorem, the \emph{compact special abelianity theorem} \cite[Theorem~1.1]{SpecialAbelianity}: the fundamental group of a smooth compact special K\"ahler manifold is virtually abelian. It is used twice, both times on fibres of Campana's core fibration \cite{Campana2004}. The description of quasi-projective covers by finite \'etale covers in \cref{sec:quasiprojective} uses in addition the log abundance theorem \cite[Theorem~1.1]{OpenAILogAbundance2026}. Both are independent research results, and their proofs are not part of this paper.
 
-\subsection{The deck action and the Albanese map}
+\subsection*{Strategy of the proof}
+Assume (i) and write $U=\widetilde X$. A functorial resolution of the projective ambient variety restricts to a proper modification $\mu:V\to U$, where $V$ is a smooth semialgebraic open subset of a smooth projective variety $Y$, invariant under the lifted action of $\Gamma=\pi_1(X)$, with compact quotient $X^+=V/\Gamma$, a resolution of $X$. By a theorem of Ivashkovich \cite{Ivashkovich2008}, $V$ is locally pseudoconvex in $Y$. The proof has five steps.
 
-Let $\Gamma=\pi_1(X)$, let $\Lambda$ be its image in $\Aut(M)$, and let $K$ be the kernel. Core fibres and compact special abelianity first give countable transverse images. Extension across the orbifold charts of the projective families makes the images locally finite, which forces $\Lambda$ to be discrete. The Nadel--Frankel splitting and the spanning vector fields on $M$ identify it as a bounded symmetric domain. A second application of compact special abelianity, to the fibre group, makes $K$ virtually abelian (\cref{sec:grp-section}).
+\emph{Step 1: boundary windows (\cref{sec:prep-section,sec:win-section}).} Unless $Y\setminus V$ is algebraic, the boundary of $V$ contains a patch of a real algebraic hypersurface whose Levi form is semidefinite of some constant rank $r$. Its Levi-null leaves are open pieces of algebraic varieties. Rescaling $V$ transversally to a leaf, with weight two in the normal direction $s$ and weight one in $r$ Legendrian directions $w$, produces in the limit a Siegel domain
+\[
+ \Im s>(\Im w)^{\mathsf T}\bigl(\Im H(z)\bigr)^{-1}\Im w,\qquad z\in V_2,
+\]
+fibred over a semialgebraic locally pseudoconvex domain $V_2$ in a projective model of the leaf, where $H$ is a symmetric period matrix. Applying the same analysis to $V_2$ and iterating, \cref{thm:win-construction} produces a smooth projective family of compact varieties $Z_b\subset Y$, parametrized by a domain $S\subset\mathbb{C}^d$ such that every $Z_b\cap V$ is Zariski open in $Z_b$, together with affine normalizations $R_t\to0$ under which $S$ converges to a \emph{Siegel tower} $P\subset\mathbb{C}^d$. This is a contractible, boundedly realizable domain defined by finitely many inequalities $\Im M_j(Z)>0$, where each $M_j$ is a symmetric matrix of polynomials whose lower right block depends only on later coordinates. Two kinds of tools from \cref{sec:prep-section} make this work: subanalytic preparation, which guarantees that the rescaled limits exist, are semialgebraic, and can be taken at generic real centres; and a pluripotential theory of algebraic holes, which shows that if a locally pseudoconvex family contains Zariski open subsets of the fibres of a projective family over some open set of parameters, then it does so over the whole parameter component (\cref{prop:holes-projective-propagation}). The second point is what keeps \emph{whole} projective fibres in $V$.
 
-After replacing $K$ by a characteristic finite-index free-abelian subgroup, the relative Albanese construction gives the affine factor. More precisely, the full Albanese pullback gives a proper map $U\to M\times\mathbb{C}^m$ with simply connected normal projective fibres. Polarized fibre isomorphism classes define invariant semialgebraic loci in the projective parameter space. The topological rigidity of the family forces each class to be dense in the base, so there is a single class. Local holomorphic triviality and the Oka principle on the contractible Stein base then give the product (\cref{sec:cmp-section}). The three maps are shown in \cref{fig:classification}.
+\emph{Step 2: localization (\cref{sec:loc-section}).} The limit $P$ controls only compact subsets of the rescaled domains. The quotient construction also needs the converse: points reached from a seed point by bounded paths in the rescaled domains accumulate only on $\overline P$ (\cref{thm:loc-theorem}). The proof uses recentering. Moving the real centre of the rescaling acts on normalized coordinates by $Z\mapsto u+C_t(u)Z$, where the matrices $C_t$ converge to a block triangular polynomial matrix $G$. A path $F$ in the rescaled domains therefore sweeps out real families $u+G(u)F(a)$, and analytic discs attached to these families, obtained by solving Bishop's equation one block at a time, connect the seed through the limit domain to points near the endpoint of $F$.
+
+\emph{Step 3: the intrinsic quotient (\cref{sec:quo-section}).} Deck transformations move the boundary windows back into a fixed compact part of $V$, by cocompactness. To compare the varieties $Z_b\cap V$ we use a strictly plurisubharmonic guard function $u$ on the parameter space: for $y\in V$, the sum of the suitably truncated values of $u$ over the parameters $b$ with $y\in Z_b$ is a bounded plurisubharmonic function of $y$. It is therefore constant on each compact variety $Z_c$, and strict plurisubharmonicity forces two of these varieties that meet to coincide. Thus they are the fibres of a holomorphic submersion $f:V\to M$. Holomorphic guard functions built from the matrices $M_j$, together with a normal-families lemma for holomorphic functions that are small near the boundaries of their domains (\cref{lem:quo-cutoff-normal}), show that $M\simeq P$. Normality of $U$ lets $f$ descend to $f_X:U\to M$ (\cref{thm:quo-projection}).
+
+\emph{Step 4: the deck action (\cref{sec:grp-section}).} Let $\Lambda$ be the image of $\Gamma$ in $\Aut(M)$ and $K$ the kernel. By compact special abelianity, the deck group of the cover of each core fibre of $X^+$ induced by $V$ is virtually abelian, so $f$ is constant on the components of the inverse image of each very general core fibre (a Liouville theorem). This gives countable $\Lambda$-invariant subsets of $M$ with dense union. The orbifold Kobayashi--Ochiai extension theorem for the core makes them locally finite. Hence the closure of $\Lambda$ has trivial identity component, so $\Lambda$ is discrete. A finite-index subgroup acts freely, and its compact quotient has ample canonical bundle. The Nadel--Frankel splitting theorem, together with the holomorphic vector fields spanning $TM$ that come from the recentering, shows that $M$ is a bounded symmetric domain. A second application of special abelianity, to the compactifiable fibres of $f$, shows that $K$ is virtually abelian.
+
+\emph{Step 5: the compact factor (\cref{sec:cmp-section}).} After replacing $K$ by a characteristic free abelian subgroup $K'\simeq\mathbb{Z}^{2m}$, the relative Albanese map of $U/K'\to M$ lifts to a proper map $j:U\to T\simeq M\times\mathbb{C}^m$ whose fibres are simply connected normal projective varieties; here the Koll\'ar--Pardon bundle theorem is applied fibrewise. The fibres of $j$ are parametrized by a semialgebraic locus in a Chow variety, in which every polarized isomorphism class is semialgebraic and $\Gamma$-invariant. A proper homotopy argument shows that a nonempty closed invariant semialgebraic subset of $T$ is all of $T$. Hence all fibres are isomorphic, and the Oka principle on the contractible Stein manifold $T$ makes $j$ a product.
+
+\Cref{fig:classification} shows the maps involved.
 
 \begin{figure}[htbp]
 \centering
@@ -76,14 +99,17 @@ After replacing $K$ by a characteristic finite-index free-abelian subgroup, the 
 intrinsic quotient on a resolution and descends it to the normal
 cover. The bottom row separates its affine and compact directions.
 Solid arrows are geometric maps; the dashed arrow records the
-theorem identifying the same base as symmetric. After the quotient
-is constructed, compact special abelianity is used both to prove
-transverse discreteness and to control the kernel $K$ needed for $j$.}
+theorem identifying the same base as symmetric. Compact special
+abelianity is used both for the discreteness of the transverse action
+and for the kernel $K$ needed to construct $j$.}
 \label{fig:classification}
 \end{figure}
 
-\subsection{Conventions}
-All projective varieties are reduced and irreducible unless stated otherwise; a connected normal variety has one irreducible component. A domain is connected and open. Local pseudoconvexity means local Steinness at the boundary in the indicated ambient complex manifold. Families with projective fibres may be analytic pullbacks of algebraic families; bounded algebraic data in their projective variables are specified when needed. Generic real parameters are chosen on relatively compact boxes after removing the exceptional subanalytic sets of the particular construction. The precise convention, including countable families of tests, is \cref{def:prep-generic}.
+\subsection*{Organization}
+\Cref{sec:prep-section} collects the preparation results and the theory of holes in projective families. \Cref{sec:loc-section} proves the localization theorem, and \cref{sec:win-section} constructs the boundary windows and the Siegel tower. \Cref{sec:quo-section} builds the quotient $f_X:\widetilde X\to M$. \Cref{sec:grp-section} identifies $M$ as a bounded symmetric domain and proves that the kernel is virtually abelian, and \cref{sec:cmp-section} splits off the affine and compact factors. \Cref{sec:assembly} assembles the proof of \cref{thm:main} and proves the corollaries. The argument follows \cite{OpenAIMathSource}.
+
+\subsection*{Conventions}
+Projective varieties are reduced and irreducible unless stated otherwise. A domain is a connected open set. An open subset of a complex manifold is \emph{locally pseudoconvex} if it is locally Stein at each of its boundary points. Families with projective fibres may be analytic pullbacks of algebraic families; bounded algebraic data in their projective variables are specified in \cref{sec:prep-section}. Generic real parameters are chosen in relatively compact boxes after removing exceptional subanalytic sets of smaller dimension; the precise convention is \cref{def:prep-generic}. Since a totally real box of maximal dimension is not contained in a proper complex analytic subset of its complexification, such generic choices can always avoid a given proper analytic subset.
 
 \tableofcontents
 
@@ -93,42 +119,7 @@ All projective varieties are reduced and irreducible unless stated otherwise; a 
 \input{sections/quotient}
 \input{sections/groups}
 \input{sections/compact}
-
-\section{Assembly of the classification}\label{sec:assembly}
-Starting from condition~\textup{(i)} of \cref{thm:main}, take a functorial projective resolution of the normal uniformizing model. The quotient construction of \cref{thm:quo-projection} gives the intrinsic transverse domain and its equivariant projection, including the descended normal-source family. \Cref{thm:grp-discrete-symmetric} proves that the transverse deck action is discrete, makes it free after the indicated finite-index passage, and identifies its simply connected domain with a bounded symmetric domain. The fiber kernel is virtually abelian by \cref{thm:grp-kernel-abelian}. \Cref{prop:cmp-product} then separates the affine and compact factors and proves condition~\textup{(ii)}, with $D=M$ and $m=a$ in its notation. The converse is \cref{prop:cmp-converse}. Every passage to finite index preserves the universal cover of $X$.
-
-\begin{corollary}
-\label{cor:remmert-semialgebraic}
-Let $X$ be a connected normal projective complex variety whose ordinary universal cover $U$ has a semialgebraic projective-open presentation. Write $U\simeq B\times F$, where $B=D\times\mathbb{C}^m$, as in \cref{thm:main}. Then $U$ is holomorphically convex and the projection $p:U\to B$ is its Remmert reduction: $B$ is Stein, $p$ is proper with connected compact normal projective fibres, and the canonical map $\mathcal{O}_B\to p_*\mathcal{O}_U$ is an isomorphism. Moreover, $U$ is Stein if and only if $F$ is a point.
-\end{corollary}
-
-\begin{proof}
-The base $B$ is the Stein base $T$ in the proof of \cref{prop:cmp-affine-base}. The factor $F$ is connected, normal and projective, possibly singular. Since $F$ is compact, $p$ is proper and surjective. Holomorphic functions on $F$ are constant by \cite[Corollary~II.5.8]{DemaillyCADG}. Fix $z_0\in F$. For every open $V\subset B$ and $h\in\mathcal{O}_U(V\times F)$, fibrewise constancy gives $h(b,z)=h(b,z_0)$. Restriction along the holomorphic section $b\mapsto(b,z_0)$ therefore inverts pullback, proving $\mathcal{O}_B\simeq p_*\mathcal{O}_U$; equality on points suffices because $U$ is reduced. For every compact $K\subset U$, this gives
-\[
- \widehat K_{\mathcal{O}(U)}
-   =p^{-1}\bigl(\widehat{p(K)}_{\mathcal{O}(B)}\bigr).
-\]
-The right side is compact since $B$ is Stein and $p$ is proper. Thus $U$ is holomorphically convex, and the proper Stein-target map with this sheaf identity is its Remmert reduction. If $F$ is a point, then $U\simeq B$ is Stein; if $F$ has two distinct points, global holomorphic functions on $U$ cannot separate the corresponding points of a fibre, so $U$ is not Stein. A connected zero-dimensional normal projective variety is a single reduced point, so this criterion includes the zero-dimensional case.
-\end{proof}
-
-\begin{corollary}
-\label{cor:singer-semialgebraic}
-Let $X$ be a smooth connected closed aspherical projective complex $n$-fold whose ordinary universal cover has a semialgebraic projective-open presentation. Its $L^2$-Betti numbers, computed from the reduced $L^2$-cohomology of the universal cover, satisfy
-\[
-                 b_j^{(2)}(X)=0\qquad(j\geq0,\ j\ne n).
-\]
-If $m>0$ for the affine factor in the product constructed in the proof of \cref{thm:main}, then $b_j^{(2)}(X)=0$ for every $j\geq0$.
-\end{corollary}
-
-\begin{proof}
-The case $n=0$ is immediate. Since $\widetilde X$ is contractible, so is $F$: the other two factors are contractible. A positive-dimensional normal projective variety has a nonzero top fundamental class. Hence $F$ is a point and $\dim_{\mathbb{C}}D=n-m$.
-
-Put $\Gamma=\pi_1(X')$ for the finite cover $X'\to X$ used in \cref{sec:cmp-section}. \Cref{lem:cmp-characteristic,lem:cmp-albanese}, with $m=a$ as above, give $K'\lhd\Gamma$ with $K'\simeq\mathbb{Z}^{2m}$. If $m>0$, this is an infinite normal amenable subgroup, so the Cheeger--Gromov theorem \cite[Theorem~0.3(3) and the proof of Corollary~0.6]{CheegerGromov1986} makes every group $L^2$-Betti number of $\Gamma$ vanish. Asphericity identifies these with $b_j^{(2)}(X')$, and finite-cover proportionality gives $b_j^{(2)}(X')=[\pi_1(X):\Gamma]b_j^{(2)}(X)$, proving the claim.
-
-If $m=0$, then $\widetilde X\simeq D$ has real dimension $2n$. As in the proof of \cref{thm:grp-discrete-symmetric}, its Bergman metric is complete and symmetric of noncompact type. The deck group acts freely and cocompactly by Bergman isometries. Olbrich's theorem on the universal symmetric space \cite[Proposition~1.2 and \S4]{Olbrich2002} gives $\ker\Delta_j(D)=0$ for $j\ne n$. The cocompact $L^2$-de Rham identification of $b_j^{(2)}(X)$ with the von Neumann dimension of this harmonic kernel completes the proof.
-\end{proof}
-
-\input{sections/quasiprojective}
+\input{sections/consequences}
 
 \printbibliography
 
